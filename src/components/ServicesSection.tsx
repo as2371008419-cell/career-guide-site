@@ -3,7 +3,7 @@ import { Check, ChevronDown, Flame, HelpCircle } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
 
 interface ServicesSectionProps {
-  onOpenWeChat: (source?: string) => void;
+  onOpenWeChat: (source?: string, keyword?: string) => void;
   showFaq?: boolean;
 }
 
@@ -93,7 +93,15 @@ export function ServicesSection({ onOpenWeChat, showFaq = true }: ServicesSectio
 
               <button
                 type="button"
-                onClick={() => onOpenWeChat(service.name)}
+                onClick={() => {
+                  const kw =
+                    service.id === 'resume-polish'
+                      ? '【简历精修】'
+                      : service.id === 'vertical-coaching'
+                        ? '【求职陪跑】'
+                        : '【模拟面试】';
+                  onOpenWeChat(service.name, kw);
+                }}
                 className={`w-full min-h-[44px] px-4 rounded-xl text-sm font-bold transition-all active:scale-[0.99] ${
                   isHighlight
                     ? 'bg-[#F97316] hover:bg-[#EA580C] text-white shadow-md'

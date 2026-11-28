@@ -16,7 +16,7 @@ import { ResumeBeforeAfter } from '../components/ResumeBeforeAfter';
 import { ServicesSection } from '../components/ServicesSection';
 
 interface HomePageProps {
-  onOpenWeChat: (source?: string) => void;
+  onOpenWeChat: (source?: string, keyword?: string) => void;
 }
 
 export function HomePage({ onOpenWeChat }: HomePageProps) {
@@ -149,34 +149,40 @@ export function HomePage({ onOpenWeChat }: HomePageProps) {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
-          {FREE_RESOURCES.map((res) => (
-            <div
-              key={res.id}
-              className="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between"
-            >
-              <div>
-                <span className="inline-block text-[11px] font-semibold text-[#1E40AF] bg-blue-50 px-2.5 py-0.5 rounded-md mb-2">
-                  {res.formatBadge}
-                </span>
-                <h3 className="text-sm sm:text-base font-bold text-slate-900 leading-snug">
-                  {res.title}
-                </h3>
-                <p className="text-xs text-slate-500 mt-1.5 leading-relaxed line-clamp-2">
-                  {res.subtitle}
-                </p>
+          {FREE_RESOURCES.map((res) => {
+            const primaryDownload = res.downloads[0];
+            return (
+              <div
+                key={res.id}
+                className="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-2">
+                    <span className="inline-block text-[11px] font-semibold text-[#1E40AF] bg-blue-50 px-2.5 py-0.5 rounded-md">
+                      {res.formatBadge}
+                    </span>
+                    <span className="text-[11px] text-slate-400 font-medium">{primaryDownload.size}</span>
+                  </div>
+                  <h3 className="text-sm sm:text-base font-bold text-slate-900 leading-snug">
+                    {res.title}
+                  </h3>
+                  <p className="text-xs text-slate-500 mt-1.5 leading-relaxed line-clamp-2">
+                    {res.subtitle}
+                  </p>
+                </div>
+                <div className="mt-4 flex items-center gap-2">
+                  <a
+                    href={primaryDownload.url}
+                    download={primaryDownload.fileName}
+                    className="flex-1 min-h-[44px] px-3 rounded-xl bg-slate-900 hover:bg-[#1E40AF] text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-1.5 transition-colors"
+                  >
+                    <Download className="w-4 h-4 shrink-0" />
+                    立即免费下载
+                  </a>
+                </div>
               </div>
-              <div className="mt-4 flex items-center gap-2">
-                <a
-                  href={res.downloadUrl}
-                  download={res.downloadFileName}
-                  className="flex-1 min-h-[44px] px-3 rounded-xl bg-slate-900 hover:bg-[#1E40AF] text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-1.5 transition-colors"
-                >
-                  <Download className="w-4 h-4 shrink-0" />
-                  立即免费下载
-                </a>
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </section>
 

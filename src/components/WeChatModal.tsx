@@ -1,14 +1,15 @@
 import { useEffect, useState } from 'react';
-import { X, Copy, CheckCircle2, Sparkles, ShieldCheck } from 'lucide-react';
+import { X, Copy, CheckCircle2, Sparkles, ShieldCheck, KeyRound } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
 
 interface WeChatModalProps {
   open: boolean;
   source?: string;
+  keyword?: string;
   onClose: () => void;
 }
 
-export function WeChatModal({ open, source, onClose }: WeChatModalProps) {
+export function WeChatModal({ open, source, keyword, onClose }: WeChatModalProps) {
   const [copied, setCopied] = useState(false);
   const [toastVisible, setToastVisible] = useState(false);
 
@@ -23,12 +24,15 @@ export function WeChatModal({ open, source, onClose }: WeChatModalProps) {
 
   if (!open) return null;
 
+  const toastText = keyword
+    ? `微信号已复制，打开微信粘贴添加，回复${keyword}免费领取`
+    : '微信号已复制，打开微信粘贴添加，备注岗位+年级优先通过';
+
   const handleCopyWeChat = async () => {
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         await navigator.clipboard.writeText(siteConfig.wechatId);
       } else {
-        // 兼容部分内置浏览器不支持 Clipboard API 的场景
         const textarea = document.createElement('textarea');
         textarea.value = siteConfig.wechatId;
         textarea.style.position = 'fixed';
@@ -44,7 +48,6 @@ export function WeChatModal({ open, source, onClose }: WeChatModalProps) {
       setTimeout(() => setCopied(false), 2500);
       setTimeout(() => setToastVisible(false), 4000);
     } catch {
-      // 兜底提示
       setToastVisible(true);
       setTimeout(() => setToastVisible(false), 4000);
     }
@@ -63,7 +66,7 @@ export function WeChatModal({ open, source, onClose }: WeChatModalProps) {
         <div className="fixed top-4 inset-x-4 z-[60] flex justify-center pointer-events-none">
           <div className="max-w-md w-full bg-emerald-600 text-white px-4 py-3 rounded-xl shadow-xl flex items-start gap-2.5 text-sm font-medium">
             <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5" />
-            <span>微信号已复制，打开微信粘贴添加，备注岗位+年级优先通过</span>
+            <span>{toastText}</span>
           </div>
         </div>
       )}
@@ -80,11 +83,9 @@ export function WeChatModal({ open, source, onClose }: WeChatModalProps) {
               1v1 真人沟通 · 不做刷屏群发
             </div>
             <h3 id="wechat-modal-title" className="text-lg font-bold text-slate-900">
-              添加微信 · 获取辅导与进阶资料
+              {keyword ? `添加微信 · 回复${keyword}领取` : '添加微信 · 获取辅导与完整资料'}
             </h3>
-            {source && (
-              <p className="text-xs text-slate-500 mt-0.5">当前咨询：{source}</p>
-            )}
+            {source && <p className="text-xs text-slate-500 mt-0.5">当前来源：{source}</p>}
           </div>
           <button
             type="button"
@@ -98,6 +99,18 @@ export function WeChatModal({ open, source, onClose }: WeChatModalProps) {
 
         {/* 主体内容 */}
         <div className="p-5 flex flex-col items-center text-center">
+          {/* 动态暗号高亮提示 */}
+          {keyword ? (
+            <div className="w-full bg-orange-50 border border-orange-200 rounded-xl px-3.5 py-2.5 mb-3.5 flex items-center justify-center gap-2 text-xs sm:text-sm text-orange-800 font-bold">
+              <KeyRound className="w-4 h-4 text-[#F97316] shrink-0" />
+              <span>通过后直接回复暗号：{keyword}</span>
+            </div>
+          ) : (
+            <div className="w-full bg-blue-50/80 border border-blue-100 rounded-xl px-3.5 py-2.5 text-xs text-[#1E40AF] font-medium mb-3.5">
+              {siteConfig.wechatNoteTip}
+            </div>
+          )}
+
           {/* 二维码卡片 */}
           <div className="p-2.5 bg-slate-50 border border-slate-200 rounded-2xl mb-3">
             <img
@@ -112,11 +125,6 @@ export function WeChatModal({ open, source, onClose }: WeChatModalProps) {
               站长提示：当前为占位二维码，上线前请将真实微信二维码覆盖到 <code className="font-mono">public/wechat-qr.png</code>
             </p>
           )}
-
-          {/* 备注提示 */}
-          <div className="w-full bg-blue-50/80 border border-blue-100 rounded-xl px-3.5 py-2.5 text-xs text-[#1E40AF] font-medium mb-4">
-            {siteConfig.wechatNoteTip}
-          </div>
 
           {/* 解决抖音/小红书内置浏览器无法长按识别二维码的大号复制按钮 */}
           <div className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 mb-3 flex items-center justify-between gap-2">

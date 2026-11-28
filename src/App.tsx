@@ -20,9 +20,11 @@ function ScrollToTop() {
 export function App() {
   const [weChatOpen, setWeChatOpen] = useState(false);
   const [weChatSource, setWeChatSource] = useState<string | undefined>(undefined);
+  const [weChatKeyword, setWeChatKeyword] = useState<string | undefined>(undefined);
 
-  const openWeChat = (source?: string) => {
+  const openWeChat = (source?: string, keyword?: string) => {
     setWeChatSource(source);
+    setWeChatKeyword(keyword);
     setWeChatOpen(true);
   };
 
@@ -56,6 +58,7 @@ export function App() {
         <WeChatModal
           open={weChatOpen}
           source={weChatSource}
+          keyword={weChatKeyword}
           onClose={() => setWeChatOpen(false)}
         />
       </div>
