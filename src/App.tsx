@@ -7,6 +7,8 @@ import { HomePage } from './pages/HomePage';
 import { RoleDetailPage } from './pages/RoleDetailPage';
 import { CoachingPage } from './pages/CoachingPage';
 import { ResourcesPage } from './pages/ResourcesPage';
+import { QuizPage } from './pages/QuizPage';
+import { ServicesPage } from './pages/ServicesPage';
 import { siteConfig } from './config/siteConfig';
 
 function ScrollToTop() {
@@ -39,15 +41,17 @@ export function App() {
           <Routes>
             <Route path="/" element={<HomePage onOpenWeChat={openWeChat} />} />
             <Route path="/role/:slug" element={<RoleDetailPage onOpenWeChat={openWeChat} />} />
+            <Route path="/quiz" element={<QuizPage onOpenWeChat={openWeChat} />} />
             <Route path="/coaching" element={<CoachingPage onOpenWeChat={openWeChat} />} />
             <Route path="/resources" element={<ResourcesPage onOpenWeChat={openWeChat} />} />
+            <Route path="/services" element={<ServicesPage onOpenWeChat={openWeChat} />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
 
           {/* Apple 极简注脚页脚 */}
           <footer className="mt-16 pt-6 border-t border-black/5 text-xs text-[#86868B] flex flex-col sm:flex-row items-center justify-between gap-2">
             <p className="font-medium text-[#6E6E73]">{siteConfig.brandName}</p>
-            <p>专注海外投放 · 海外达人媒介运营 · 电商运营 · 商务销售</p>
+            <p>互联网全链路 12 岗百科 · 4 大垂类 1v1 求职陪跑</p>
           </footer>
         </main>
 

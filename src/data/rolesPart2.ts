@@ -9,7 +9,10 @@ export const ROLES_PART_2: RoleData[] = [
     tagline: '操盘店铺流量、转化与活动大促，直接对 GMV 和利润负责',
     entrySalaryBadge: '应届 7k–12k',
     iconName: 'ShoppingBag',
+    stage: 'operations',
+    isFeaturedCoaching: true,
     coachingAvailable: true,
+    zeroInternFriendly: true,
     heroSummary:
       '电商运营（覆盖天猫/京东/抖音电商，以及亚马逊/TikTok Shop 等跨境平台）是互联网行业岗位基数最大、最容易建立“完整商业闭环思维”的岗位。从选品定价、视觉详情页优化，到付费推广、大促冲刺和库存周转，你就像一家线上门店的“小老板”，极其锻炼赚钱的真本事。',
     dailyTasks: [
@@ -239,7 +242,10 @@ export const ROLES_PART_2: RoleData[] = [
     tagline: '开拓企业客户与商业合作，高提成天花板、凭成交结果拿高薪',
     entrySalaryBadge: '应届 8k–15k+提成',
     iconName: 'Handshake',
+    stage: 'monetization',
+    isFeaturedCoaching: true,
     coachingAvailable: true,
+    zeroInternFriendly: true,
     heroSummary:
       '商务销售（包含互联网 BD、SaaS/广告代理大客户销售、出海渠道商务等）是全行业最不看学历门槛、却最容易让普通大学生在毕业 1–2 年内实现月入 2W+ 跃迁的岗位。它早已不是传统印象里的“低声下气推销”，而是帮企业客户解决增长或降本难题的“商业顾问”。',
     dailyTasks: [

@@ -114,16 +114,32 @@ export function RoleDetailPage({ onOpenWeChat }: RoleDetailPageProps) {
         </div>
       </div>
 
-      {/* Apple 极简暗黑头图概要卡 */}
-      <section className="rounded-[28px] bg-[#1D1D1F] text-white p-6 sm:p-8 shadow-[0_12px_32px_rgba(0,0,0,0.1)]">
+      {/* Apple 极简头图概要卡（4 大深耕陪跑岗采用深黑反色焦点，其余 8 岗采用纯白极简卡） */}
+      <section
+        className={`rounded-[28px] p-6 sm:p-8 ${
+          role.isFeaturedCoaching
+            ? 'bg-[#1D1D1F] text-white shadow-[0_12px_32px_rgba(0,0,0,0.1)]'
+            : 'bg-white text-[#1D1D1F] shadow-[0_4px_24px_rgba(0,0,0,0.04)]'
+        }`}
+      >
         <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
           <span className="text-xs font-medium text-[#86868B]">{role.englishTitle}</span>
-          <span className="text-xs font-semibold text-[#2997FF] bg-white/10 px-3 py-1 rounded-full tabular-nums">
-            {role.entrySalaryBadge} · 可 1v1 陪跑
-          </span>
+          {role.isFeaturedCoaching ? (
+            <span className="text-xs font-semibold text-white bg-[#0071E3] px-3 py-1 rounded-full tabular-nums">
+              {role.entrySalaryBadge} · 主理人深耕 · 可 1v1 陪跑
+            </span>
+          ) : (
+            <span className="text-xs font-semibold text-[#0071E3] bg-[#0071E3]/[0.08] px-3 py-1 rounded-full tabular-nums">
+              {role.entrySalaryBadge} · 含全岗位知识包
+            </span>
+          )}
         </div>
         <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight">{role.name}。</h1>
-        <p className="mt-3 text-sm sm:text-base text-[#A1A1A6] leading-relaxed max-w-3xl">
+        <p
+          className={`mt-3 text-sm sm:text-base leading-relaxed max-w-3xl ${
+            role.isFeaturedCoaching ? 'text-[#A1A1A6]' : 'text-[#6E6E73]'
+          }`}
+        >
           {role.heroSummary}
         </p>
       </section>

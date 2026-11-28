@@ -9,7 +9,10 @@ export const ROLES_PART_1: RoleData[] = [
     tagline: '帮出海 App / 跨境电商品牌在海外花钱买量、赚取正 ROI',
     entrySalaryBadge: '应届 9k–15k',
     iconName: 'TrendingUp',
+    stage: 'growth',
+    isFeaturedCoaching: true,
     coachingAvailable: true,
+    zeroInternFriendly: true,
     heroSummary:
       '海外投放（UA / 广告优化师）是出海工具 App、短剧、游戏和跨境独立站最核心的增长引擎。你直接操盘 Google Ads、Meta、TikTok 等全球流量平台的预算，用数据和素材撬动百万级海外用户增长，是一个“离钱最近、凭 ROI 说话”的高回报岗位。',
     dailyTasks: [
@@ -240,7 +243,10 @@ export const ROLES_PART_1: RoleData[] = [
     tagline: '建联 TikTok / YouTube / IG 海外网红，谈价合作带货与品牌曝光',
     entrySalaryBadge: '应届 8k–13k',
     iconName: 'Users',
+    stage: 'growth',
+    isFeaturedCoaching: true,
     coachingAvailable: true,
+    zeroInternFriendly: true,
     heroSummary:
       '海外达人媒介（海外 KOL / KOC 运营）是跨境电商品牌（TikTok Shop、独立站、亚马逊）和出海 App 最抢手的增长岗位之一。你的核心工作是找到精准的海外红人、用英文高效建联谈价、把控内容脚本并推动出单转化，非常适合外语不错、爱刷海外社媒、擅长沟通的同学。',
     dailyTasks: [

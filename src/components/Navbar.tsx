@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Compass, Menu, X } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
-import { ROLES } from '../data/roles';
+import { FEATURED_ROLES } from '../data/roles';
 
 interface NavbarProps {
   onOpenWeChat: (source?: string, keyword?: string) => void;
@@ -14,9 +14,11 @@ export function Navbar({ onOpenWeChat }: NavbarProps) {
 
   const navLinks = [
     { to: '/', label: '首页' },
-    { to: `/role/${ROLES[0].slug}`, label: '岗位百科', matchPrefix: '/role' },
+    { to: `/role/${FEATURED_ROLES[0].slug}`, label: '岗位百科', matchPrefix: '/role' },
+    { to: '/quiz', label: '30秒测岗位' },
     { to: '/coaching', label: '辅导案例' },
     { to: '/resources', label: '免费资料' },
+    { to: '/services', label: '服务方案' },
   ];
 
   const isActive = (to: string, matchPrefix?: string) => {
@@ -27,7 +29,6 @@ export function Navbar({ onOpenWeChat }: NavbarProps) {
   return (
     <header className="sticky top-0 z-40 h-12 bg-[#F5F5F7]/80 backdrop-blur-md border-b border-black/5">
       <div className="max-w-5xl mx-auto px-4 h-full flex items-center justify-between gap-2">
-        {/* 左侧极简品牌标识 */}
         <Link
           to="/"
           onClick={() => setMenuOpen(false)}
@@ -40,7 +41,7 @@ export function Navbar({ onOpenWeChat }: NavbarProps) {
         </Link>
 
         {/* 桌面端极简导航 */}
-        <nav className="hidden md:flex items-center gap-6">
+        <nav className="hidden md:flex items-center gap-5">
           {navLinks.map((item) => {
             const active = isActive(item.to, item.matchPrefix);
             return (
@@ -57,21 +58,21 @@ export function Navbar({ onOpenWeChat }: NavbarProps) {
           })}
           <button
             type="button"
-            onClick={() => onOpenWeChat('顶部导航-服务与联系')}
+            onClick={() => onOpenWeChat('顶部导航-联系我')}
             className="min-h-[44px] inline-flex items-center text-xs font-medium text-[#0071E3] hover:text-[#0077ED] transition-colors"
           >
-            服务与联系
+            加微信
           </button>
         </nav>
 
         {/* 移动端右侧精简入口 */}
         <div className="flex items-center gap-1 md:hidden">
           <Link
-            to="/resources"
+            to="/quiz"
             onClick={() => setMenuOpen(false)}
             className="px-2 min-h-[44px] inline-flex items-center text-xs font-medium text-[#0071E3]"
           >
-            免费资料
+            30秒测岗
           </Link>
           <button
             type="button"
@@ -107,26 +108,26 @@ export function Navbar({ onOpenWeChat }: NavbarProps) {
               type="button"
               onClick={() => {
                 setMenuOpen(false);
-                onOpenWeChat('移动端菜单-服务与联系');
+                onOpenWeChat('移动端菜单-加微信联系');
               }}
               className="min-h-[46px] flex items-center text-base font-semibold text-[#0071E3] text-left"
             >
-              服务与联系
+              加微信联系
             </button>
           </div>
 
           <div className="mt-3 pt-3 border-t border-black/5">
-            <p className="text-[11px] font-medium text-[#86868B] mb-2">4 大核心岗位直达</p>
+            <p className="text-[11px] font-medium text-[#86868B] mb-2">4 大主理人深耕陪跑岗</p>
             <div className="grid grid-cols-2 gap-2">
-              {ROLES.map((role) => (
+              {FEATURED_ROLES.map((role) => (
                 <Link
                   key={role.slug}
                   to={`/role/${role.slug}`}
                   onClick={() => setMenuOpen(false)}
-                  className="px-3.5 min-h-[44px] rounded-2xl bg-white text-[#1D1D1F] text-xs font-medium flex items-center justify-between shadow-[0_2px_10px_rgba(0,0,0,0.03)]"
+                  className="px-3.5 min-h-[44px] rounded-2xl bg-[#1D1D1F] text-white text-xs font-medium flex items-center justify-between"
                 >
                   <span className="truncate">{role.shortName}</span>
-                  <span className="text-[#86868B]">›</span>
+                  <span className="text-[#2997FF]">›</span>
                 </Link>
               ))}
             </div>
