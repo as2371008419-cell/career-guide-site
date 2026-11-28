@@ -6,26 +6,30 @@
   html {
     scroll-behavior: smooth;
     overflow-x: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   }
 
   body {
-    background-color: #F8FAFC;
-    color: #0F172A;
+    background-color: #F5F5F7;
+    color: #1D1D1F;
     overflow-x: hidden;
     -webkit-tap-highlight-color: transparent;
+    letter-spacing: -0.01em;
   }
 }
 
-/* 隐藏横向滑动导航条滚动条，保持手机端清爽观感 */
+/* 隐藏横向滑动滚动条，保持 Apple Store 极简观感 */
+.scrollbar-none::-webkit-scrollbar,
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+.scrollbar-none,
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
 
-/* 锚点跳转时为顶部导航留出安全偏移 */
+/* 锚点跳转时为顶部 48px 导航与吸顶分段条留出安全偏移 */
 .scroll-anchor {
-  scroll-margin-top: 120px;
+  scroll-margin-top: 116px;
 }

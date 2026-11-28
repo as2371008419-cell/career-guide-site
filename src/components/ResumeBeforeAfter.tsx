@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { AlertCircle, CheckCircle2, Sparkles, ArrowRight } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 import { RESUME_CASES } from '../data/coaching';
 
 interface ResumeBeforeAfterProps {
-  onOpenWeChat?: (source?: string) => void;
+  onOpenWeChat?: (source?: string, keyword?: string) => void;
 }
 
 export function ResumeBeforeAfter({ onOpenWeChat }: ResumeBeforeAfterProps) {
@@ -13,10 +13,10 @@ export function ResumeBeforeAfter({ onOpenWeChat }: ResumeBeforeAfterProps) {
   const currentCase = RESUME_CASES[activeCaseIdx];
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-      {/* 案例切换 Tabs */}
-      <div className="bg-slate-50 border-b border-slate-200 p-2.5">
-        <div className="flex gap-2 overflow-x-auto no-scrollbar">
+    <div className="bg-white rounded-[28px] shadow-[0_4px_24px_rgba(0,0,0,0.04)] overflow-hidden">
+      {/* 案例切换横向胶囊 */}
+      <div className="px-5 sm:px-6 pt-5 pb-4 border-b border-black/5">
+        <div className="flex gap-2 overflow-x-auto scrollbar-none">
           {RESUME_CASES.map((c, idx) => {
             const active = idx === activeCaseIdx;
             return (
@@ -27,10 +27,10 @@ export function ResumeBeforeAfter({ onOpenWeChat }: ResumeBeforeAfterProps) {
                   setActiveCaseIdx(idx);
                   setViewMode('after');
                 }}
-                className={`shrink-0 min-h-[44px] px-3.5 rounded-xl text-xs sm:text-sm font-semibold transition-all border ${
+                className={`shrink-0 min-h-[44px] px-4 rounded-full text-xs sm:text-sm font-medium transition-all ${
                   active
-                    ? 'bg-[#1E40AF] text-white border-[#1E40AF] shadow-sm'
-                    : 'bg-white text-slate-600 border-slate-200 hover:border-blue-300 hover:text-[#1E40AF]'
+                    ? 'bg-[#1D1D1F] text-white'
+                    : 'bg-[#F5F5F7] text-[#6E6E73] hover:text-[#1D1D1F]'
                 }`}
               >
                 {c.tabLabel}
@@ -38,71 +38,63 @@ export function ResumeBeforeAfter({ onOpenWeChat }: ResumeBeforeAfterProps) {
             );
           })}
         </div>
-      </div>
 
-      {/* 学员背景摘要 */}
-      <div className="p-4 sm:p-5 border-b border-slate-100">
-        <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-          <span className="text-xs font-semibold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-md">
-            {currentCase.studentBg}
-          </span>
-          <span className="text-xs font-bold text-[#F97316] bg-orange-50 border border-orange-200 px-2.5 py-1 rounded-md">
+        {/* 学员背景摘要 */}
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
+          <span className="text-xs font-medium text-[#6E6E73]">{currentCase.studentBg}</span>
+          <span className="text-xs font-semibold text-[#0071E3] bg-[#0071E3]/[0.08] px-3 py-1 rounded-full">
             {currentCase.resultBadge}
           </span>
         </div>
-        <p className="text-sm font-bold text-slate-900">目标岗位：{currentCase.targetRole}</p>
-        <p className="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">{currentCase.summary}</p>
+        <p className="text-base font-semibold text-[#1D1D1F] mt-1.5">
+          目标岗位：{currentCase.targetRole}
+        </p>
+        <p className="text-xs sm:text-sm text-[#6E6E73] mt-1 leading-relaxed">
+          {currentCase.summary}
+        </p>
       </div>
 
-      {/* 手机端一键切换：修改前 vs 修改后 */}
-      <div className="px-4 sm:px-5 pt-4">
-        <div className="grid grid-cols-2 gap-2 p-1 bg-slate-100 rounded-xl">
+      {/* iOS Segmented Control 丝滑分段控制器 */}
+      <div className="px-5 sm:px-6 pt-4">
+        <div className="relative grid grid-cols-2 p-1 bg-[#F5F5F7] rounded-full">
           <button
             type="button"
             onClick={() => setViewMode('before')}
-            className={`min-h-[44px] rounded-lg text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-1.5 transition-all ${
+            className={`min-h-[44px] rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 ${
               viewMode === 'before'
-                ? 'bg-white text-rose-600 shadow-sm'
-                : 'text-slate-500 hover:text-slate-800'
+                ? 'bg-white text-[#1D1D1F] shadow-[0_2px_8px_rgba(0,0,0,0.08)]'
+                : 'text-[#6E6E73] hover:text-[#1D1D1F]'
             }`}
           >
-            <AlertCircle className="w-4 h-4 shrink-0" />
-            修改前（原简历痛点）
+            修改前 · 原简历痛点
           </button>
           <button
             type="button"
             onClick={() => setViewMode('after')}
-            className={`min-h-[44px] rounded-lg text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-1.5 transition-all ${
+            className={`min-h-[44px] rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 ${
               viewMode === 'after'
-                ? 'bg-white text-emerald-700 shadow-sm'
-                : 'text-slate-500 hover:text-slate-800'
+                ? 'bg-white text-[#0071E3] shadow-[0_2px_8px_rgba(0,0,0,0.08)]'
+                : 'text-[#6E6E73] hover:text-[#1D1D1F]'
             }`}
           >
-            <CheckCircle2 className="w-4 h-4 shrink-0" />
-            修改后（STAR 量化版）
+            修改后 · STAR 量化版
           </button>
         </div>
       </div>
 
       {/* 对比展示区 */}
-      <div className="p-4 sm:p-5">
+      <div className="p-5 sm:p-6">
         {viewMode === 'before' ? (
           <div className="space-y-3">
             {currentCase.beforeBullets.map((item, idx) => (
-              <div
-                key={idx}
-                className="rounded-xl bg-rose-50/70 border border-rose-200/80 p-3.5 space-y-2"
-              >
-                <p className="text-sm text-slate-800 leading-relaxed line-through decoration-rose-400/70">
+              <div key={idx} className="rounded-2xl bg-[#F5F5F7] p-4 space-y-2">
+                <p className="text-sm text-[#6E6E73] leading-relaxed line-through decoration-black/25">
                   “{item.text}”
                 </p>
-                <div className="flex items-start gap-1.5 text-xs text-rose-700 bg-white/80 rounded-lg p-2.5 border border-rose-100">
-                  <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-500" />
-                  <span>
-                    <strong>痛点诊断：</strong>
-                    {item.issue}
-                  </span>
-                </div>
+                <p className="text-xs text-[#1D1D1F] bg-white rounded-xl p-3 leading-relaxed">
+                  <span className="font-semibold text-[#86868B] mr-1">痛点诊断：</span>
+                  {item.issue}
+                </p>
               </div>
             ))}
           </div>
@@ -111,11 +103,11 @@ export function ResumeBeforeAfter({ onOpenWeChat }: ResumeBeforeAfterProps) {
             {currentCase.afterBullets.map((item, idx) => (
               <div
                 key={idx}
-                className="rounded-xl bg-emerald-50/60 border border-emerald-200/80 p-3.5 text-sm text-slate-800 leading-relaxed"
+                className="rounded-2xl bg-[#F5F5F7] p-4 text-sm text-[#1D1D1F] leading-relaxed"
               >
-                <span className="font-bold text-[#1E40AF]">{item.tag}</span>
+                <span className="font-semibold text-[#0071E3]">{item.tag}</span>
                 <span>{item.text}</span>
-                <span className="bg-emerald-100/90 text-emerald-950 font-semibold px-1 rounded">
+                <span className="bg-[#0071E3]/[0.1] text-[#1D1D1F] font-semibold px-1.5 py-0.5 rounded-md">
                   {item.highlight}
                 </span>
               </div>
@@ -123,24 +115,23 @@ export function ResumeBeforeAfter({ onOpenWeChat }: ResumeBeforeAfterProps) {
           </div>
         )}
 
-        {/* 导师批注思路 */}
-        <div className="mt-4 rounded-xl bg-blue-50/80 border border-blue-100 p-3.5 flex items-start gap-2.5">
-          <Sparkles className="w-4 h-4 text-[#2563EB] shrink-0 mt-0.5" />
-          <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
-            <strong className="text-[#1E40AF]">我的修改思路：</strong>
-            {currentCase.mentorTakeaway}
-          </p>
+        {/* 导师极简批注 */}
+        <div className="mt-4 rounded-2xl bg-[#F5F5F7]/70 px-4 py-3.5 text-xs sm:text-sm text-[#6E6E73] leading-relaxed">
+          <span className="font-semibold text-[#1D1D1F]">重构思路：</span>
+          {currentCase.mentorTakeaway}
         </div>
 
         {onOpenWeChat && (
-          <div className="mt-4 flex justify-end">
+          <div className="mt-5 flex justify-end">
             <button
               type="button"
-              onClick={() => onOpenWeChat(`简历精修咨询（参考案例：${currentCase.tabLabel}）`)}
-              className="w-full sm:w-auto min-h-[44px] px-4 rounded-xl bg-[#2563EB] hover:bg-[#1E40AF] text-white text-sm font-semibold inline-flex items-center justify-center gap-1.5 transition-colors"
+              onClick={() =>
+                onOpenWeChat(`简历精修咨询（参考案例：${currentCase.tabLabel}）`, '【简历精修】')
+              }
+              className="w-full sm:w-auto min-h-[44px] px-5 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-sm font-medium inline-flex items-center justify-center gap-1 transition-colors"
             >
-              想让你的简历也这样重构？预约 ¥99.9 精修
-              <ArrowRight className="w-4 h-4" />
+              预约 ¥99.9 简历深度精修
+              <ChevronRight className="w-4 h-4" />
             </button>
           </div>
         )}

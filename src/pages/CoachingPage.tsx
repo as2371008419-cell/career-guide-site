@@ -1,132 +1,105 @@
-import { Award, MapPin, Quote, ShieldCheck } from 'lucide-react';
 import { COACHING_STEPS, OFFER_WALL } from '../data/coaching';
 import { ResumeBeforeAfter } from '../components/ResumeBeforeAfter';
 import { ServicesSection } from '../components/ServicesSection';
 
 interface CoachingPageProps {
-  onOpenWeChat: (source?: string) => void;
+  onOpenWeChat: (source?: string, keyword?: string) => void;
 }
 
 export function CoachingPage({ onOpenWeChat }: CoachingPageProps) {
   return (
-    <div className="space-y-10">
-      {/* 头部说明 */}
-      <section className="rounded-3xl bg-gradient-to-br from-[#1E40AF] to-[#2563EB] text-white p-5 sm:p-8 shadow-md">
-        <div className="inline-flex items-center gap-1.5 bg-white/15 px-3 py-1 rounded-full text-xs font-semibold mb-3">
-          <ShieldCheck className="w-4 h-4 text-emerald-300" />
-          实战派 1v1 辅导 · 只接自己跑通的 4 个垂类岗位
-        </div>
-        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-          简历优化案例、辅导方法论与学员 Offer 墙
+    <div className="space-y-12 sm:space-y-16">
+      {/* Apple Store 双色主标题 */}
+      <section className="pt-2">
+        <h1 className="text-3xl sm:text-[40px] font-semibold tracking-tight leading-tight text-[#1D1D1F]">
+          辅导案例与方法论。
+          <span className="text-[#6E6E73]">不讲空洞鸡汤，直接看改简历前后对比与 Offer 战绩。</span>
         </h1>
-        <p className="mt-2.5 text-sm text-blue-100 leading-relaxed max-w-2xl">
-          不讲空洞大道理，直接看“普通经历怎么改出高回复率简历”，以及从选岗、简历、模拟面试到谈薪避坑的完整 4 步实战体系。
-        </p>
       </section>
 
       {/* 1. 简历优化 Before / After 对比 */}
-      <section>
-        <div className="mb-4">
-          <h2 className="text-xl font-extrabold text-slate-900">
-            3 组真实感简历改造对比（Before / After）
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-500 mt-1">
-            点击上方标签切换不同背景案例，支持手机端一键切换修改前/后对照
-          </p>
-        </div>
+      <section className="space-y-4">
+        <h2 className="text-2xl font-semibold tracking-tight text-[#1D1D1F]">
+          简历重构对比。
+          <span className="text-[#6E6E73]">一键切换修改前与 STAR 量化版。</span>
+        </h2>
         <ResumeBeforeAfter onOpenWeChat={onOpenWeChat} />
       </section>
 
-      {/* 2. 我的求职辅导 4 步法 */}
-      <section>
-        <div className="mb-4">
-          <h2 className="text-xl font-extrabold text-slate-900">我的求职辅导 4 步法</h2>
-          <p className="text-xs sm:text-sm text-slate-500 mt-1">
-            每一步都有清晰交付物，不让你在迷茫海投中消耗信心
-          </p>
-        </div>
+      {/* 2. 辅导 4 步法 */}
+      <section className="space-y-4">
+        <h2 className="text-2xl font-semibold tracking-tight text-[#1D1D1F]">
+          辅导 4 步法。
+          <span className="text-[#6E6E73]">每一步都有清晰交付物。</span>
+        </h2>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {COACHING_STEPS.map((item) => (
             <div
               key={item.step}
-              className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-col"
+              className="bg-white rounded-[24px] p-5 sm:p-6 shadow-[0_4px_24px_rgba(0,0,0,0.04)] flex flex-col"
             >
-              <span className="text-2xl font-black text-[#2563EB]/25 font-mono leading-none mb-2">
-                {item.step}
+              <span className="text-xs font-semibold text-[#0071E3] tabular-nums mb-2">
+                STEP {item.step}
               </span>
-              <h3 className="text-base font-bold text-slate-900 mb-1.5">{item.title}</h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{item.desc}</p>
+              <h3 className="text-base font-semibold text-[#1D1D1F] mb-1.5">{item.title}</h3>
+              <p className="text-xs sm:text-sm text-[#6E6E73] leading-relaxed">{item.desc}</p>
             </div>
           ))}
         </div>
       </section>
 
-      {/* 3. 学员战绩墙（预留真实微信截图字段） */}
-      <section>
-        <div className="mb-4">
-          <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#F97316] bg-orange-50 border border-orange-200 px-2.5 py-1 rounded-full mb-2">
-            <Award className="w-3.5 h-3.5" />
-            脱敏学员战绩参考
-          </div>
-          <h2 className="text-xl font-extrabold text-slate-900">学员上岸 Offer 墙</h2>
-          <p className="text-xs sm:text-sm text-slate-500 mt-1">
-            涵盖双非本科、零实习跨专业及毕业 1 年转岗同学的真实上岸路径
-          </p>
-        </div>
+      {/* 3. 学员 Offer 战绩墙 */}
+      <section className="space-y-4">
+        <h2 className="text-2xl font-semibold tracking-tight text-[#1D1D1F]">
+          学员 Offer 战绩墙。
+          <span className="text-[#6E6E73]">双非、零实习与转行同学的真实参考。</span>
+        </h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {OFFER_WALL.map((offer) => (
             <div
               key={offer.id}
-              className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-col justify-between gap-3"
+              className="bg-white rounded-[24px] p-6 shadow-[0_4px_24px_rgba(0,0,0,0.04)] flex flex-col justify-between gap-4"
             >
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                  <span className="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-md">
+                  <span className="text-xs font-medium text-[#6E6E73] bg-[#F5F5F7] px-3 py-1 rounded-full">
                     {offer.eduTag}
                   </span>
-                  <span className="text-xs font-bold bg-orange-50 text-[#F97316] border border-orange-200 px-2.5 py-1 rounded-md">
+                  <span className="text-xs font-semibold text-[#0071E3] tabular-nums">
                     {offer.salaryRange}
                   </span>
                 </div>
 
-                <h3 className="text-base font-extrabold text-slate-900">{offer.role}</h3>
-                <div className="mt-1 flex items-center gap-3 text-xs text-slate-500">
-                  <span className="inline-flex items-center gap-1">
-                    <MapPin className="w-3.5 h-3.5 text-[#2563EB]" />
-                    {offer.city}
-                  </span>
-                  <span>·</span>
-                  <span>{offer.bgNote}</span>
-                </div>
+                <h3 className="text-lg font-semibold text-[#1D1D1F]">{offer.role}</h3>
+                <p className="mt-1 text-xs text-[#86868B]">
+                  {offer.city} · {offer.bgNote}
+                </p>
 
                 {offer.screenshotUrl && (
                   <img
                     src={offer.screenshotUrl}
                     alt={`${offer.role} Offer 截图`}
-                    className="mt-3 w-full rounded-xl border border-slate-200 object-cover"
+                    className="mt-3 w-full rounded-2xl object-cover"
                   />
                 )}
               </div>
 
-              <div className="rounded-xl bg-slate-50 border border-slate-100 p-3 flex items-start gap-2">
-                <Quote className="w-4 h-4 text-[#2563EB] shrink-0 mt-0.5" />
-                <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">{offer.quote}</p>
+              <div className="rounded-2xl bg-[#F5F5F7] p-4">
+                <p className="text-xs sm:text-sm text-[#1D1D1F] leading-relaxed">“{offer.quote}”</p>
               </div>
             </div>
           ))}
         </div>
       </section>
 
-      {/* 4. 深度服务与透明 FAQ */}
-      <section>
-        <div className="mb-4">
-          <h2 className="text-xl font-extrabold text-slate-900">服务方案与透明收费</h2>
-          <p className="text-xs sm:text-sm text-slate-500 mt-1">
-            所有服务均在沟通评估后自愿报名，不强行推销
-          </p>
-        </div>
+      {/* 4. 深度服务阶梯 */}
+      <section className="space-y-4">
+        <h2 className="text-2xl font-semibold tracking-tight text-[#1D1D1F]">
+          深度求职辅导。
+          <span className="text-[#6E6E73]">按需选择，结果导向。</span>
+        </h2>
         <ServicesSection onOpenWeChat={onOpenWeChat} showFaq={true} />
       </section>
     </div>

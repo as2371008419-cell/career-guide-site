@@ -31,11 +31,11 @@ export function App() {
   return (
     <BrowserRouter basename={import.meta.env.BASE_URL}>
       <ScrollToTop />
-      <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-slate-900 overflow-x-hidden">
+      <div className="min-h-screen flex flex-col bg-[#F5F5F7] text-[#1D1D1F] overflow-x-hidden">
         <Navbar onOpenWeChat={openWeChat} />
 
-        {/* 预留 pb-24（>= pb-20）确保底部常驻悬浮栏绝不遮挡页面最底部内容 */}
-        <main className="flex-1 w-full max-w-5xl mx-auto px-4 pt-5 sm:pt-7 pb-24">
+        {/* 预留 pb-24（>= pb-20）防底部悬浮栏遮挡 */}
+        <main className="flex-1 w-full max-w-5xl mx-auto px-4 pt-6 sm:pt-10 pb-24">
           <Routes>
             <Route path="/" element={<HomePage onOpenWeChat={openWeChat} />} />
             <Route path="/role/:slug" element={<RoleDetailPage onOpenWeChat={openWeChat} />} />
@@ -44,17 +44,17 @@ export function App() {
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
 
-          {/* 极简页脚 */}
-          <footer className="mt-12 pt-6 border-t border-slate-200 text-center text-xs text-slate-400 space-y-1">
-            <p className="font-medium text-slate-500">{siteConfig.brandName}</p>
-            <p>专注海外投放 · 海外达人媒介运营 · 电商运营 · 商务销售 4 大垂类求职辅导</p>
+          {/* Apple 极简注脚页脚 */}
+          <footer className="mt-16 pt-6 border-t border-black/5 text-xs text-[#86868B] flex flex-col sm:flex-row items-center justify-between gap-2">
+            <p className="font-medium text-[#6E6E73]">{siteConfig.brandName}</p>
+            <p>专注海外投放 · 海外达人媒介运营 · 电商运营 · 商务销售</p>
           </footer>
         </main>
 
-        {/* 底部全站常驻悬浮转化栏 */}
+        {/* 底部全站常驻毛玻璃悬浮转化栏 */}
         <StickyBottomBar onOpenWeChat={openWeChat} />
 
-        {/* 全局微信联系弹窗 */}
+        {/* iOS Sheet 风格微信联系弹窗 */}
         <WeChatModal
           open={weChatOpen}
           source={weChatSource}

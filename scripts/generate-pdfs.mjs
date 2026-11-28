@@ -53,11 +53,12 @@ function formatSize(bytes) {
   return `${(kb / 1024).toFixed(2)} MB`;
 }
 
+// Apple 极简风全局基础样式
 const COMMON_CSS = `
   * { box-sizing: border-box; }
   body {
-    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
-    color: #0F172A;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    color: #1D1D1F;
     margin: 0;
     padding: 0;
     line-height: 1.55;
@@ -70,7 +71,7 @@ const COMMON_CSS = `
 
 function makeFooterTemplate(brandName) {
   return `
-    <div style="width:100%;font-size:9px;color:#64748B;font-family:'PingFang SC','Microsoft YaHei',sans-serif;padding:0 14mm;display:flex;justify-content:space-between;align-items:center;border-top:0.5px solid #E2E8F0;padding-top:4px;">
+    <div style="width:100%;font-size:9px;color:#86868B;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;padding:0 14mm;display:flex;justify-content:space-between;align-items:center;border-top:0.5px solid #E5E5EA;padding-top:4px;">
       <span>${brandName}</span>
       <span>第 <span class="pageNumber"></span> / <span class="totalPages"></span> 页</span>
     </div>
@@ -78,7 +79,7 @@ function makeFooterTemplate(brandName) {
 }
 
 // ============================================================================
-// PDF 1：互联网求职通用面试高频问题（前 30 道精选版）
+// PDF 1：互联网求职通用面试高频问题（前 30 道精选版 — Apple 极简风）
 // ============================================================================
 function buildInterview30Html({ brandName, wechatId, qrDataUri }) {
   const sections = [
@@ -141,7 +142,7 @@ function buildInterview30Html({ brandName, wechatId, qrDataUri }) {
               (q) => `
             <div class="q-item avoid-break">
               <span class="checkbox">☐</span>
-              <span class="q-num">${String(qIndex++).padStart(2, '0')}.</span>
+              <span class="q-num">${String(qIndex++).padStart(2, '0')}</span>
               <span class="q-text">${q}</span>
             </div>
           `
@@ -161,118 +162,108 @@ function buildInterview30Html({ brandName, wechatId, qrDataUri }) {
       ${COMMON_CSS}
       @page { size: A4 portrait; margin: 14mm 14mm 16mm 14mm; }
       .banner {
-        background: linear-gradient(135deg, #1E40AF 0%, #2563EB 100%);
+        background: #1D1D1F;
         color: #FFFFFF;
-        border-radius: 12px;
-        padding: 18px 22px;
+        border-radius: 18px;
+        padding: 20px 24px;
         margin-bottom: 14px;
       }
       .banner-tag {
         display: inline-block;
-        background: rgba(255,255,255,0.18);
-        border: 1px solid rgba(255,255,255,0.3);
+        color: #2997FF;
         font-size: 10px;
         font-weight: 600;
-        padding: 3px 10px;
-        border-radius: 999px;
-        margin-bottom: 8px;
+        letter-spacing: 0.4px;
+        margin-bottom: 6px;
       }
-      .banner h1 { margin: 0 0 6px; font-size: 20px; letter-spacing: 0.5px; }
-      .banner p { margin: 0; font-size: 11.5px; color: #DBEAFE; }
+      .banner h1 { margin: 0 0 6px; font-size: 20px; font-weight: 600; letter-spacing: -0.2px; }
+      .banner p { margin: 0; font-size: 11px; color: #A1A1A6; }
       .star-card {
-        background: #EFF6FF;
-        border: 1px solid #BFDBFE;
-        border-left: 4px solid #2563EB;
-        border-radius: 8px;
+        background: #F5F5F7;
+        border-radius: 12px;
         padding: 10px 14px;
         margin-bottom: 14px;
         font-size: 11px;
-        color: #1E3A8A;
+        color: #6E6E73;
       }
-      .star-card strong { color: #1E40AF; }
+      .star-card strong { color: #1D1D1F; }
       .section { margin-bottom: 14px; }
       .section-title {
-        background: #F1F5F9;
-        color: #1E40AF;
+        color: #1D1D1F;
         font-size: 13px;
-        font-weight: 700;
-        padding: 6px 12px;
-        border-radius: 6px;
-        border-left: 4px solid #F97316;
+        font-weight: 600;
+        padding: 6px 2px;
+        border-bottom: 1px solid #E5E5EA;
         margin-bottom: 8px;
       }
       .q-list { display: flex; flex-direction: column; gap: 5px; }
       .q-item {
         display: flex;
         align-items: flex-start;
-        gap: 6px;
+        gap: 8px;
         font-size: 11.5px;
-        padding: 5px 8px;
-        background: #FFFFFF;
-        border: 1px solid #E2E8F0;
-        border-radius: 6px;
+        padding: 6px 10px;
+        background: #F5F5F7;
+        border-radius: 10px;
       }
-      .checkbox { color: #2563EB; font-size: 13px; line-height: 1.3; }
-      .q-num { font-weight: 700; color: #1E40AF; min-width: 22px; }
-      .q-text { color: #1E293B; flex: 1; }
+      .checkbox { color: #0071E3; font-size: 13px; line-height: 1.3; }
+      .q-num { font-weight: 600; color: #86868B; min-width: 18px; font-variant-numeric: tabular-nums; }
+      .q-text { color: #1D1D1F; flex: 1; }
       .unlock-card {
         margin-top: 12px;
-        border: 2px solid #2563EB;
-        border-radius: 14px;
+        border-radius: 18px;
         overflow: hidden;
-        background: #FFFFFF;
+        background: #F5F5F7;
       }
       .unlock-head {
-        background: linear-gradient(135deg, #1E40AF 0%, #2563EB 100%);
+        background: #1D1D1F;
         color: #FFFFFF;
-        padding: 14px 18px;
+        padding: 18px 22px;
       }
-      .unlock-head h2 { margin: 0 0 4px; font-size: 16px; }
-      .unlock-head p { margin: 0; font-size: 11.5px; color: #DBEAFE; }
-      .unlock-body { padding: 16px 18px; }
+      .unlock-head h2 { margin: 0 0 4px; font-size: 17px; font-weight: 600; }
+      .unlock-head p { margin: 0; font-size: 11.5px; color: #A1A1A6; }
+      .unlock-body { padding: 18px 22px; }
       .mod-grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 8px;
-        margin-bottom: 14px;
+        gap: 10px;
+        margin-bottom: 16px;
       }
       .mod-item {
-        background: #F8FAFC;
-        border: 1px solid #E2E8F0;
-        border-radius: 8px;
-        padding: 8px 10px;
+        background: #FFFFFF;
+        border-radius: 12px;
+        padding: 10px 12px;
         font-size: 11px;
+        color: #6E6E73;
       }
-      .mod-item b { color: #1E40AF; display: block; margin-bottom: 2px; }
+      .mod-item b { color: #1D1D1F; display: block; margin-bottom: 3px; font-size: 11.5px; }
       .cta-box {
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 16px;
-        background: #FFF7ED;
-        border: 1.5px solid #FDBA74;
-        border-radius: 10px;
-        padding: 12px 16px;
+        background: #FFFFFF;
+        border-radius: 14px;
+        padding: 14px 18px;
       }
-      .cta-left h3 { margin: 0 0 6px; font-size: 14px; color: #C2410C; }
-      .cta-left p { margin: 0 0 4px; font-size: 11.5px; color: #334155; }
+      .cta-left h3 { margin: 0 0 6px; font-size: 14px; color: #1D1D1F; }
+      .cta-left p { margin: 0 0 4px; font-size: 11.5px; color: #6E6E73; }
       .code-pill {
         display: inline-block;
-        background: #F97316;
+        background: #0071E3;
         color: #FFFFFF;
-        font-weight: 700;
-        font-size: 12px;
-        padding: 3px 10px;
-        border-radius: 6px;
-        margin-top: 4px;
+        font-weight: 600;
+        font-size: 11.5px;
+        padding: 5px 14px;
+        border-radius: 999px;
+        margin-top: 6px;
       }
       .qr-img {
         width: 96px;
         height: 114px;
         object-fit: contain;
-        background: #FFFFFF;
-        border: 1px solid #E2E8F0;
-        border-radius: 8px;
+        background: #F5F5F7;
+        border-radius: 12px;
         padding: 4px;
       }
     </style>
@@ -281,7 +272,7 @@ function buildInterview30Html({ brandName, wechatId, qrDataUri }) {
     <div class="banner">
       <div class="banner-tag">${brandName} · 免费自用试读版</div>
       <h1>互联网求职通用面试高频问题（前 30 道精选版）</h1>
-      <p>适用人群：在读大学生（实习/校招）及毕业 2 年内职场新人 ｜ 建议打印勾画，每题用 3 个关键词演练</p>
+      <p>适用人群：在读大学生（实习 / 校招）及毕业 2 年内职场新人 ｜ 建议打印勾画，每题用 3 个关键词演练</p>
     </div>
 
     <div class="star-card avoid-break">
@@ -292,8 +283,8 @@ function buildInterview30Html({ brandName, wechatId, qrDataUri }) {
 
     <div class="unlock-card page-break avoid-break">
       <div class="unlock-head">
-        <h2>🔓 解锁第 31–100 题完整版 + 逐字高分思路</h2>
-        <p>完整版共收录 100 道真实校招/社招高频追问，覆盖业务实操、压力测试与谈薪反问全流程</p>
+        <h2>解锁第 31–100 题完整版 + 逐字高分思路</h2>
+        <p>完整版共收录 100 道真实校招 / 社招高频追问，覆盖业务实操、压力测试与谈薪反问全流程</p>
       </div>
       <div class="unlock-body">
         <div class="mod-grid">
@@ -307,7 +298,7 @@ function buildInterview30Html({ brandName, wechatId, qrDataUri }) {
         <div class="cta-box">
           <div class="cta-left">
             <h3>免费领取第 31–100 题完整版 PDF</h3>
-            <p>添加微信号：<strong>${wechatId}</strong>（或微信扫描右侧二维码）</p>
+            <p>添加微信号：<strong style="color:#1D1D1F;">${wechatId}</strong>（或微信扫描右侧二维码）</p>
             <p>通过后发送暗号，人工免费发送完整 100 题资料包：</p>
             <span class="code-pill">加微信回复【面试100题】免费领</span>
           </div>
@@ -320,9 +311,9 @@ function buildInterview30Html({ brandName, wechatId, qrDataUri }) {
 }
 
 // ============================================================================
-// PDF 2：互联网求职简洁高效简历模板（PDF 参考版，严格 3 页）
+// PDF 2：互联网求职简洁高效简历模板（PDF 参考版，严格 3 页 — Apple 极简风）
 // ============================================================================
-function buildResumeTemplateHtml({ brandName, wechatId, qrDataUri }) {
+function buildResumeTemplateHtml({ wechatId, qrDataUri }) {
   return `<!DOCTYPE html>
   <html lang="zh-CN">
   <head>
@@ -331,36 +322,36 @@ function buildResumeTemplateHtml({ brandName, wechatId, qrDataUri }) {
       ${COMMON_CSS}
       @page { size: A4 portrait; margin: 12mm 14mm 15mm 14mm; }
       .notice-bar {
-        background: #FFF7ED;
-        border: 1px solid #FDBA74;
-        color: #9A3412;
+        background: #F5F5F7;
+        color: #1D1D1F;
         font-size: 10.5px;
-        font-weight: 600;
-        padding: 6px 12px;
-        border-radius: 6px;
+        font-weight: 500;
+        padding: 7px 14px;
+        border-radius: 999px;
         margin-bottom: 10px;
         text-align: center;
       }
+      .notice-bar strong { color: #0071E3; }
       .resume-sheet {
-        border: 1px solid #CBD5E1;
-        border-radius: 8px;
+        border: 1px solid #E5E5EA;
+        border-radius: 14px;
         padding: 16px 20px;
         background: #FFFFFF;
       }
       .r-header {
         text-align: center;
-        border-bottom: 2px solid #1E40AF;
+        border-bottom: 1.5px solid #1D1D1F;
         padding-bottom: 8px;
         margin-bottom: 10px;
       }
-      .r-header h1 { margin: 0 0 4px; font-size: 19px; letter-spacing: 2px; color: #0F172A; }
-      .r-header .sub { font-size: 10.5px; color: #475569; }
+      .r-header h1 { margin: 0 0 4px; font-size: 19px; letter-spacing: 1.5px; color: #1D1D1F; font-weight: 600; }
+      .r-header .sub { font-size: 10.5px; color: #6E6E73; }
       .r-sec { margin-bottom: 10px; }
       .r-sec-title {
         font-size: 12.5px;
-        font-weight: 700;
-        color: #1E40AF;
-        border-bottom: 1px solid #CBD5E1;
+        font-weight: 600;
+        color: #1D1D1F;
+        border-bottom: 1px solid #E5E5EA;
         padding-bottom: 3px;
         margin-bottom: 6px;
       }
@@ -368,24 +359,24 @@ function buildResumeTemplateHtml({ brandName, wechatId, qrDataUri }) {
         display: flex;
         justify-content: space-between;
         font-size: 11px;
-        font-weight: 700;
-        color: #0F172A;
+        font-weight: 600;
+        color: #1D1D1F;
         margin-bottom: 3px;
       }
-      .r-sub { font-size: 10.5px; color: #475569; margin-bottom: 4px; }
+      .r-sub { font-size: 10.5px; color: #6E6E73; margin-bottom: 4px; }
       .r-ul { margin: 0 0 6px; padding-left: 16px; }
-      .r-ul li { font-size: 10.5px; margin-bottom: 3px; color: #1E293B; }
-      .hl { color: #1E40AF; font-weight: 700; }
+      .r-ul li { font-size: 10.5px; margin-bottom: 3px; color: #1D1D1F; }
+      .hl { color: #0071E3; font-weight: 600; }
 
       .page-h {
-        background: linear-gradient(135deg, #1E40AF 0%, #2563EB 100%);
+        background: #1D1D1F;
         color: #FFFFFF;
-        padding: 12px 16px;
-        border-radius: 10px;
-        margin-bottom: 12px;
+        padding: 14px 18px;
+        border-radius: 14px;
+        margin-bottom: 14px;
       }
-      .page-h h2 { margin: 0 0 3px; font-size: 16px; }
-      .page-h p { margin: 0; font-size: 11px; color: #DBEAFE; }
+      .page-h h2 { margin: 0 0 3px; font-size: 16px; font-weight: 600; }
+      .page-h p { margin: 0; font-size: 11px; color: #A1A1A6; }
 
       table.guide-table {
         width: 100%;
@@ -394,79 +385,80 @@ function buildResumeTemplateHtml({ brandName, wechatId, qrDataUri }) {
         margin-bottom: 14px;
       }
       table.guide-table th {
-        background: #EFF6FF;
-        color: #1E40AF;
+        background: #F5F5F7;
+        color: #1D1D1F;
         text-align: left;
         padding: 8px 10px;
-        border: 1px solid #CBD5E1;
+        border-bottom: 1px solid #D2D2D7;
+        font-weight: 600;
       }
       table.guide-table td {
         padding: 8px 10px;
-        border: 1px solid #E2E8F0;
+        border-bottom: 1px solid #E5E5EA;
         vertical-align: top;
+        color: #1D1D1F;
       }
       .pitfall-box {
-        background: #FEF2F2;
-        border: 1px solid #FECACA;
-        border-radius: 10px;
-        padding: 12px 14px;
+        background: #F5F5F7;
+        border-radius: 14px;
+        padding: 14px 16px;
         font-size: 11px;
       }
-      .pitfall-box h3 { margin: 0 0 6px; font-size: 12.5px; color: #B91C1C; }
+      .pitfall-box h3 { margin: 0 0 6px; font-size: 12.5px; color: #1D1D1F; }
       .pitfall-box ul { margin: 0; padding-left: 16px; }
-      .pitfall-box li { margin-bottom: 4px; color: #7F1D1D; }
+      .pitfall-box li { margin-bottom: 4px; color: #6E6E73; }
+      .pitfall-box li strong { color: #1D1D1F; }
 
       .case-card {
-        border: 1px solid #E2E8F0;
-        border-radius: 10px;
-        padding: 10px 12px;
+        background: #F5F5F7;
+        border-radius: 14px;
+        padding: 12px 14px;
         margin-bottom: 10px;
-        background: #FFFFFF;
       }
       .case-title {
         font-size: 12px;
-        font-weight: 700;
-        color: #1E40AF;
-        margin-bottom: 6px;
+        font-weight: 600;
+        color: #1D1D1F;
+        margin-bottom: 7px;
       }
       .ba-grid { display: grid; grid-template-columns: 1fr 1.35fr; gap: 8px; }
       .ba-before {
-        background: #FFF1F2;
-        border: 1px solid #FECDD3;
-        border-radius: 6px;
-        padding: 7px 9px;
+        background: #FFFFFF;
+        border-radius: 10px;
+        padding: 8px 10px;
         font-size: 10.5px;
-        color: #881337;
+        color: #6E6E73;
       }
       .ba-after {
-        background: #ECFDF5;
-        border: 1px solid #A7F3D0;
-        border-radius: 6px;
-        padding: 7px 9px;
+        background: #FFFFFF;
+        border-radius: 10px;
+        padding: 8px 10px;
         font-size: 10.5px;
-        color: #064E3B;
+        color: #1D1D1F;
+        border-left: 3px solid #0071E3;
       }
-      .ba-label { font-weight: 700; display: block; margin-bottom: 3px; }
+      .ba-label { font-weight: 600; display: block; margin-bottom: 3px; font-size: 10px; color: #86868B; }
+      .ba-after .ba-label { color: #0071E3; }
       .cta-footer {
         margin-top: 10px;
-        background: #FFF7ED;
-        border: 1.5px solid #FDBA74;
-        border-radius: 10px;
-        padding: 10px 14px;
+        background: #1D1D1F;
+        color: #FFFFFF;
+        border-radius: 14px;
+        padding: 12px 16px;
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 12px;
       }
-      .cta-footer h3 { margin: 0 0 4px; font-size: 13px; color: #C2410C; }
-      .cta-footer p { margin: 0; font-size: 11px; color: #334155; }
+      .cta-footer h3 { margin: 0 0 4px; font-size: 13px; color: #FFFFFF; font-weight: 600; }
+      .cta-footer p { margin: 0; font-size: 11px; color: #A1A1A6; }
+      .cta-footer strong { color: #2997FF; }
       .qr-sm {
         width: 78px;
         height: 92px;
         object-fit: contain;
         background: #FFFFFF;
-        border: 1px solid #E2E8F0;
-        border-radius: 6px;
+        border-radius: 10px;
         padding: 3px;
       }
     </style>
@@ -474,7 +466,7 @@ function buildResumeTemplateHtml({ brandName, wechatId, qrDataUri }) {
   <body>
     <!-- 第 1 页：标准单栏 1 页简历成品样板 -->
     <div class="notice-bar">
-      本文件为 PDF 版式参考版（不可直接修改）｜加微信 ${wechatId} 回复【简历模板】免费领可编辑 Word（.docx）源文件
+      本文件为 PDF 版式参考版（不可直接修改）｜ 加微信 <strong>${wechatId}</strong> 回复 <strong>【简历模板】</strong> 免费领可编辑 Word（.docx）源文件
     </div>
 
     <div class="resume-sheet">
@@ -506,7 +498,7 @@ function buildResumeTemplateHtml({ brandName, wechatId, qrDataUri }) {
       </div>
 
       <div class="r-sec">
-        <div class="r-sec-title">自建岗位作品集 Demo（零实习/跨专业强加分区）</div>
+        <div class="r-sec-title">自建岗位作品集 Demo（零实习 / 跨专业强加分区）</div>
         <ul class="r-ul">
           <li><span class="hl">《出海工具 App 素材拆解报告》：</span>针对目标公司及 3 款头部竞品整理 15 条常青素材钩子、落地页痛点及优化建议（面试可现场展示）。</li>
           <li><span class="hl">《美区 TikTok 20 位高互动达人评估表》：</span>剔除刷粉账号，涵盖均播中位数、互动率、联系方式及定制英文开发信模板。</li>
@@ -542,12 +534,12 @@ function buildResumeTemplateHtml({ brandName, wechatId, qrDataUri }) {
           <tr class="avoid-break">
             <td><strong>1. 页面与页边距</strong></td>
             <td>A4 纵向，严格控制 <strong>1 页纸</strong>；页边距上下 1.2–1.5cm，左右 1.4–1.6cm</td>
-            <td>应届生/2 年内新人切忌写成 2 页！留白过窄显得压抑，留白过宽显得经历单薄。</td>
+            <td>应届生/2 年内新人切忌写成 2 页；留白过窄显得压抑，留白过宽显得经历单薄。</td>
           </tr>
           <tr class="avoid-break">
             <td><strong>2. 字体与字号</strong></td>
             <td>微软雅黑 / 苹方 / 思源黑体；正文 <strong>9.5–10.5pt</strong>，模块标题 12pt 加粗，姓名 18–20pt</td>
-            <td>不要用宋体以外的艺术字或花体字，也不要全文超过 2 种颜色（主色深海蓝+正文深灰最佳）。</td>
+            <td>不要用艺术字或花体字，也不要全文超过 2 种颜色（深炭黑 + 克制蓝最佳）。</td>
           </tr>
           <tr class="avoid-break">
             <td><strong>3. 行距与段距</strong></td>
@@ -573,7 +565,7 @@ function buildResumeTemplateHtml({ brandName, wechatId, qrDataUri }) {
       </table>
 
       <div class="pitfall-box avoid-break">
-        <h3>⚠️ 投递前必查 5 大秒拒雷区</h3>
+        <h3>投递前必查 5 大秒拒雷区</h3>
         <ul>
           <li><strong>雷区 1：</strong>一份通投简历投 4 个完全不同的岗位（海外投放、电商、行政全写在同一份简历里）。</li>
           <li><strong>雷区 2：</strong>大段“自我评价”堆满“吃苦耐劳、抗压能力强、学习能力好”，没有任何数据与事实支撑。</li>
@@ -588,18 +580,18 @@ function buildResumeTemplateHtml({ brandName, wechatId, qrDataUri }) {
     <div class="page-break">
       <div class="page-h">
         <h2>3 大热门岗位：简历 Before / After 高分写法对比</h2>
-        <p>学会把“校园杂活/零散兼职”翻译成企业业务负责人一眼看懂的商业量化语言</p>
+        <p>学会把“校园杂活 / 零散兼职”翻译成企业业务负责人一眼看懂的商业量化语言</p>
       </div>
 
       <div class="case-card avoid-break">
         <div class="case-title">岗位一：海外投放（User Acquisition / Media Buyer）</div>
         <div class="ba-grid">
           <div class="ba-before">
-            <span class="ba-label">❌ 修改前（流水账痛点）</span>
+            <span class="ba-label">修改前 · 原简历痛点</span>
             负责学院公众号排版和视频剪辑，平时爱刷 TikTok，英语六级，对海外广告投放很感兴趣，学习能力强。
           </div>
           <div class="ba-after">
-            <span class="ba-label">✅ 修改后（STAR 量化版）</span>
+            <span class="ba-label">修改后 · STAR 量化版</span>
             <strong>【素材拆解与测试】</strong>使用 Meta Ad Library 拆解 25+ 款出海工具 App 爆款素材，提炼 4 套前 3 秒痛点钩子模板；同步在个人短视频号做封面 A/B 测试，将点击率从 3.2% 提升至 6.8%，用 Excel 透视表周度复盘流量漏斗。
           </div>
         </div>
@@ -609,11 +601,11 @@ function buildResumeTemplateHtml({ brandName, wechatId, qrDataUri }) {
         <div class="case-title">岗位二：海外达人媒介运营（Overseas KOL / Influencer Ops）</div>
         <div class="ba-grid">
           <div class="ba-before">
-            <span class="ba-label">❌ 修改前（流水账痛点）</span>
+            <span class="ba-label">修改前 · 原简历痛点</span>
             暑假在亲戚跨境网店帮忙回英文邮件和处理售后问题，性格开朗，擅长与外国人沟通。
           </div>
           <div class="ba-after">
-            <span class="ba-label">✅ 修改后（STAR 量化版）</span>
+            <span class="ba-label">修改后 · STAR 量化版</span>
             <strong>【英文商务沟通与建联】</strong>独立处理 150+ 封欧美买家英文邮件，重构 3 套共情与补偿话术将差评挽回率提至 38%；并模拟跨境品牌工作流筛选 20 位美区高互动 KOC，沉淀完整《达人数据鉴真与英文开发信表》。
           </div>
         </div>
@@ -623,11 +615,11 @@ function buildResumeTemplateHtml({ brandName, wechatId, qrDataUri }) {
         <div class="case-title">岗位三：电商运营（国内天猫/抖音 & 跨境 Amazon/TikTok Shop）</div>
         <div class="ba-grid">
           <div class="ba-before">
-            <span class="ba-label">❌ 修改前（流水账痛点）</span>
+            <span class="ba-label">修改前 · 原简历痛点</span>
             在电商公司实习 2 个月，负责商品上架、核对表格、回复客服消息和配合老板做活动。
           </div>
           <div class="ba-after">
-            <span class="ba-label">✅ 修改后（STAR 量化版）</span>
+            <span class="ba-label">修改后 · STAR 量化版</span>
             <strong>【转化漏斗与大促协同】</strong>梳理主力店铺 12 个核心 SKU 差评痛点并协同美工重构详情页前 3 屏，推动主力单品转化率由 4.1% 提升至 5.6%；用 Excel 搭建单品盈亏测算表，大促期协助盯盘将付费投产比稳定在 3.2 以上。
           </div>
         </div>
@@ -635,8 +627,8 @@ function buildResumeTemplateHtml({ brandName, wechatId, qrDataUri }) {
 
       <div class="cta-footer avoid-break">
         <div>
-          <h3>🎁 免费领取可编辑 Word（.docx）源文件 + 岗位定制版</h3>
-          <p>本 PDF 仅供版式与写法参考。添加微信号 <strong>${wechatId}</strong>（或扫码），发送暗号 <strong>【简历模板】</strong> 免费获取 100% 可直接修改的 Word 源文件；如需 1v1 简历深度精修（¥99.9）也可直接备注咨询。</p>
+          <h3>免费领取可编辑 Word（.docx）源文件 + 岗位定制版</h3>
+          <p>本 PDF 仅供版式与写法参考。添加微信号 <strong>${wechatId}</strong>（或扫码），发送暗号 <strong>【简历模板】</strong> 免费获取可直接修改的 Word 源文件；如需 1v1 简历深度精修（¥99.9）也可直接备注咨询。</p>
         </div>
         ${qrDataUri ? `<img class="qr-sm" src="${qrDataUri}" alt="微信二维码" />` : ''}
       </div>
@@ -720,22 +712,23 @@ function buildTrackerPdfHtml({ brandName, wechatId }) {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        background: linear-gradient(135deg, #1E40AF 0%, #2563EB 100%);
+        background: #1D1D1F;
         color: #FFFFFF;
-        padding: 10px 16px;
-        border-radius: 10px;
+        padding: 12px 18px;
+        border-radius: 14px;
         margin-bottom: 10px;
       }
-      .top-bar h1 { margin: 0 0 2px; font-size: 16px; }
-      .top-bar p { margin: 0; font-size: 10px; color: #DBEAFE; }
+      .top-bar h1 { margin: 0 0 2px; font-size: 16px; font-weight: 600; }
+      .top-bar p { margin: 0; font-size: 10px; color: #A1A1A6; }
       .top-right {
         font-size: 10px;
-        background: rgba(255,255,255,0.16);
-        border: 1px solid rgba(255,255,255,0.3);
-        padding: 5px 10px;
-        border-radius: 8px;
+        background: rgba(255,255,255,0.1);
+        padding: 6px 12px;
+        border-radius: 10px;
         text-align: right;
+        color: #F5F5F7;
       }
+      .top-right strong { color: #2997FF; }
       table.tracker {
         width: 100%;
         border-collapse: collapse;
@@ -743,24 +736,24 @@ function buildTrackerPdfHtml({ brandName, wechatId }) {
         font-size: 8.5px;
       }
       table.tracker th {
-        background: #EFF6FF;
-        color: #1E40AF;
-        border: 1px solid #94A3B8;
+        background: #F5F5F7;
+        color: #1D1D1F;
+        border: 1px solid #D2D2D7;
         padding: 6px 4px;
         text-align: center;
-        font-weight: 700;
+        font-weight: 600;
         word-break: break-word;
       }
       table.tracker td {
-        border: 1px solid #CBD5E1;
+        border: 1px solid #E5E5EA;
         padding: 5px 4px;
         vertical-align: top;
         word-break: break-word;
         line-height: 1.4;
       }
       tr.demo-row td {
-        background: #F8FAFC;
-        color: #1E293B;
+        background: #FAFAFC;
+        color: #1D1D1F;
       }
       tr.blank-row td {
         height: 26px;
@@ -769,7 +762,7 @@ function buildTrackerPdfHtml({ brandName, wechatId }) {
       .tip-footer {
         margin-top: 8px;
         font-size: 9.5px;
-        color: #475569;
+        color: #6E6E73;
         display: flex;
         justify-content: space-between;
       }
@@ -779,11 +772,11 @@ function buildTrackerPdfHtml({ brandName, wechatId }) {
     <div class="top-bar">
       <div>
         <h1>个人求职投递与面经复盘记录表（A4 横向打印版）</h1>
-        <p>海投不复盘等于白投！每次面试完 30 分钟内记下“核心问题 + 卡壳问题 + 优化思路”，3 场面试后通过率翻倍</p>
+        <p>海投不复盘等于白投。每次面试完 30 分钟内记下“核心问题 + 卡壳问题 + 优化思路”，3 场面试后通过率翻倍。</p>
       </div>
       <div class="top-right">
         <div>${brandName}</div>
-        <div>1v1 简历精修/陪跑微信：<strong>${wechatId}</strong></div>
+        <div>1v1 简历精修 / 陪跑微信：<strong>${wechatId}</strong></div>
       </div>
     </div>
 
@@ -814,7 +807,7 @@ function buildTrackerPdfHtml({ brandName, wechatId }) {
 
     <div class="tip-footer">
       <span>说明：前 2 行为「海外投放-深圳」与「海外达人媒介-广州」填写示范，下方预留 12 行空白供打印手写复盘。</span>
-      <span>同款电子可编辑版（CSV/Excel）可在网站 /resources 页面免费直下。</span>
+      <span>同款电子可编辑版（CSV / Excel）可在网站 /resources 页面免费直下。</span>
     </div>
   </body>
   </html>`;
@@ -841,7 +834,7 @@ async function main() {
   const qrDataUri = getQrDataUri();
   const executablePath = findChromeExecutable();
 
-  console.log(`正在生成 PDF 资源包... 品牌：${brandName} ｜ 微信号：${wechatId}`);
+  console.log(`正在生成 Apple 极简风 PDF 资源包... 品牌：${brandName} ｜ 微信号：${wechatId}`);
   if (executablePath) {
     console.log(`使用本地浏览器引擎：${executablePath}`);
   }
@@ -867,7 +860,7 @@ async function main() {
       {
         key: 'resumeTemplatePdf',
         fileName: '互联网求职简洁高效简历模板-PDF参考版.pdf',
-        html: buildResumeTemplateHtml({ brandName, wechatId, qrDataUri }),
+        html: buildResumeTemplateHtml({ wechatId, qrDataUri }),
         landscape: false,
       },
       {

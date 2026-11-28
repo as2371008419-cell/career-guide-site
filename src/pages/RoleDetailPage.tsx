@@ -1,23 +1,12 @@
 import { useEffect, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
-import {
-  Briefcase,
-  Target,
-  ThumbsUp,
-  AlertTriangle,
-  CheckSquare,
-  Square,
-  ChevronDown,
-  MessageCircle,
-  Sparkles,
-  RotateCcw,
-} from 'lucide-react';
+import { Check, ChevronDown, ChevronRight, RotateCcw } from 'lucide-react';
 import { ROLES, getRoleBySlug } from '../data/roles';
 import { RoleIcon } from '../components/RoleIcon';
 import { SalaryBarChart } from '../components/SalaryBarChart';
 
 interface RoleDetailPageProps {
-  onOpenWeChat: (source?: string) => void;
+  onOpenWeChat: (source?: string, keyword?: string) => void;
 }
 
 const STORAGE_PREFIX = 'career_guide_checklist_v1_';
@@ -29,18 +18,13 @@ export function RoleDetailPage({ onOpenWeChat }: RoleDetailPageProps) {
   const [checkedIds, setCheckedIds] = useState<string[]>([]);
   const [openQIds, setOpenQIds] = useState<number[]>([1]);
 
-  // 切换岗位时读取对应 localStorage 勾选进度
   useEffect(() => {
     if (!role) return;
     try {
       const saved = localStorage.getItem(`${STORAGE_PREFIX}${role.slug}`);
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed)) {
-          setCheckedIds(parsed);
-        } else {
-          setCheckedIds([]);
-        }
+        setCheckedIds(Array.isArray(parsed) ? parsed : []);
       } else {
         setCheckedIds([]);
       }
@@ -60,7 +44,7 @@ export function RoleDetailPage({ onOpenWeChat }: RoleDetailPageProps) {
       try {
         localStorage.setItem(`${STORAGE_PREFIX}${role.slug}`, JSON.stringify(next));
       } catch {
-        // 忽略隐私模式下 localStorage 写入异常
+        // ignore
       }
       return next;
     });
@@ -83,12 +67,6 @@ export function RoleDetailPage({ onOpenWeChat }: RoleDetailPageProps) {
   const donePrep = checkedIds.filter((id) => role.prepChecklist.some((p) => p.id === id)).length;
   const progressPct = totalPrep > 0 ? Math.round((donePrep / totalPrep) * 100) : 0;
 
-  const difficultyBadge = (diff: '基础' | '高频' | '进阶') => {
-    if (diff === '高频') return 'bg-orange-50 text-[#F97316] border-orange-200';
-    if (diff === '进阶') return 'bg-purple-50 text-purple-700 border-purple-200';
-    return 'bg-blue-50 text-[#1E40AF] border-blue-200';
-  };
-
   const anchorLinks = [
     { href: '#overview', label: '工作内容' },
     { href: '#salary', label: '薪资前景' },
@@ -97,20 +75,20 @@ export function RoleDetailPage({ onOpenWeChat }: RoleDetailPageProps) {
   ];
 
   return (
-    <div className="space-y-6">
-      {/* 顶部岗位快速切换条 */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-2 shadow-sm">
-        <div className="flex gap-1.5 overflow-x-auto no-scrollbar">
+    <div className="space-y-8 sm:space-y-10">
+      {/* 顶部岗位横向胶囊切换 */}
+      <div className="-mx-4 px-4 overflow-x-auto scrollbar-none">
+        <div className="flex gap-2 w-max py-0.5">
           {ROLES.map((item) => {
             const active = item.slug === role.slug;
             return (
               <Link
                 key={item.slug}
                 to={`/role/${item.slug}`}
-                className={`shrink-0 min-h-[44px] px-3.5 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 transition-all ${
+                className={`shrink-0 min-h-[44px] px-4 rounded-full text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 transition-all ${
                   active
-                    ? 'bg-[#1E40AF] text-white shadow-sm'
-                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                    ? 'bg-[#1D1D1F] text-white shadow-[0_4px_14px_rgba(0,0,0,0.12)]'
+                    : 'bg-white text-[#6E6E73] hover:text-[#1D1D1F] shadow-[0_2px_10px_rgba(0,0,0,0.03)]'
                 }`}
               >
                 <RoleIcon name={item.iconName} className="w-4 h-4 shrink-0" />
@@ -121,14 +99,14 @@ export function RoleDetailPage({ onOpenWeChat }: RoleDetailPageProps) {
         </div>
       </div>
 
-      {/* 吸顶锚点子导航 */}
-      <div className="sticky top-14 z-30 -mx-4 px-4 py-2 bg-[#F8FAFC]/95 backdrop-blur border-b border-slate-200/80">
-        <div className="grid grid-cols-4 gap-1.5 max-w-5xl mx-auto">
+      {/* iOS 风格毛玻璃分段吸顶条 */}
+      <div className="sticky top-12 z-30 -mx-4 px-4 py-2.5 bg-[#F5F5F7]/85 backdrop-blur-md border-b border-black/5">
+        <div className="max-w-5xl mx-auto p-1 bg-black/[0.05] rounded-full grid grid-cols-4 gap-1">
           {anchorLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="min-h-[44px] rounded-xl bg-white border border-slate-200 hover:border-[#2563EB] hover:text-[#1E40AF] text-slate-700 text-xs sm:text-sm font-semibold inline-flex items-center justify-center transition-colors shadow-sm"
+              className="min-h-[40px] rounded-full text-xs sm:text-sm font-medium text-[#1D1D1F] hover:bg-white/90 hover:shadow-[0_2px_8px_rgba(0,0,0,0.06)] inline-flex items-center justify-center transition-all"
             >
               {link.label}
             </a>
@@ -136,60 +114,54 @@ export function RoleDetailPage({ onOpenWeChat }: RoleDetailPageProps) {
         </div>
       </div>
 
-      {/* 岗位头图概要卡 */}
-      <section className="rounded-3xl bg-gradient-to-br from-[#1E40AF] to-[#2563EB] text-white p-5 sm:p-7 shadow-md">
+      {/* Apple 极简暗黑头图概要卡 */}
+      <section className="rounded-[28px] bg-[#1D1D1F] text-white p-6 sm:p-8 shadow-[0_12px_32px_rgba(0,0,0,0.1)]">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold bg-white/15 px-3 py-1 rounded-full">
-            <RoleIcon name={role.iconName} className="w-3.5 h-3.5" />
-            {role.englishTitle}
-          </span>
-          <span className="text-xs font-bold bg-[#F97316] text-white px-3 py-1 rounded-full">
+          <span className="text-xs font-medium text-[#86868B]">{role.englishTitle}</span>
+          <span className="text-xs font-semibold text-[#2997FF] bg-white/10 px-3 py-1 rounded-full tabular-nums">
             {role.entrySalaryBadge} · 可 1v1 陪跑
           </span>
         </div>
-        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">{role.name}全景百科</h1>
-        <p className="mt-2.5 text-sm text-blue-100 leading-relaxed">{role.heroSummary}</p>
+        <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight">{role.name}。</h1>
+        <p className="mt-3 text-sm sm:text-base text-[#A1A1A6] leading-relaxed max-w-3xl">
+          {role.heroSummary}
+        </p>
       </section>
 
       {/* 模块一：工作内容与未来前景 */}
-      <section id="overview" className="scroll-anchor space-y-4">
-        <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm">
-          <div className="flex items-center gap-2 mb-4">
-            <Briefcase className="w-5 h-5 text-[#2563EB]" />
-            <h2 className="text-lg font-extrabold text-slate-900">核心日常 3 件事（拒绝官话）</h2>
-          </div>
+      <section id="overview" className="scroll-anchor space-y-5">
+        <h2 className="text-2xl font-semibold tracking-tight text-[#1D1D1F]">
+          工作内容与前景。
+          <span className="text-[#6E6E73]">看清日常真相，不盲目入行。</span>
+        </h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
-            {role.dailyTasks.map((task, idx) => (
-              <div
-                key={task.title}
-                className="rounded-xl bg-slate-50 border border-slate-200/80 p-4 space-y-2"
-              >
-                <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#1E40AF] text-white text-xs font-bold">
-                  {idx + 1}
-                </span>
-                <h3 className="text-sm font-bold text-slate-900 leading-snug">{task.title}</h3>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  {task.description}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          {/* 核心考核 KPI */}
-          <div className="mt-5 pt-5 border-t border-slate-100">
-            <div className="flex items-center gap-2 mb-3">
-              <Target className="w-4 h-4 text-[#F97316]" />
-              <h3 className="text-sm font-bold text-slate-900">入职后老板最看重的核心考核 KPI</h3>
+        <div className="bg-white rounded-[28px] p-5 sm:p-7 shadow-[0_4px_24px_rgba(0,0,0,0.04)] space-y-6">
+          <div>
+            <p className="text-xs font-semibold text-[#86868B] mb-3">核心日常 3 件事</p>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {role.dailyTasks.map((task, idx) => (
+                <div key={task.title} className="rounded-2xl bg-[#F5F5F7] p-4 sm:p-5 space-y-2">
+                  <span className="text-xs font-semibold text-[#0071E3] tabular-nums">
+                    0{idx + 1}
+                  </span>
+                  <h3 className="text-sm sm:text-base font-semibold text-[#1D1D1F] leading-snug">
+                    {task.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[#6E6E73] leading-relaxed">
+                    {task.description}
+                  </p>
+                </div>
+              ))}
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          </div>
+
+          <div className="pt-5 border-t border-black/5">
+            <p className="text-xs font-semibold text-[#86868B] mb-3">核心考核 KPI</p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {role.kpis.map((kpi) => (
-                <div
-                  key={kpi.name}
-                  className="rounded-xl bg-blue-50/50 border border-blue-100 p-3"
-                >
-                  <div className="text-xs sm:text-sm font-bold text-[#1E40AF]">{kpi.name}</div>
-                  <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">{kpi.meaning}</p>
+                <div key={kpi.name} className="rounded-2xl bg-[#F5F5F7] p-4">
+                  <div className="text-sm font-semibold text-[#1D1D1F]">{kpi.name}</div>
+                  <p className="text-xs text-[#6E6E73] mt-1 leading-relaxed">{kpi.meaning}</p>
                 </div>
               ))}
             </div>
@@ -197,41 +169,33 @@ export function RoleDetailPage({ onOpenWeChat }: RoleDetailPageProps) {
         </div>
 
         {/* 行业红利点 vs 真实劝退点 */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="bg-white rounded-2xl border border-emerald-200 p-4 sm:p-5 shadow-sm">
-            <div className="flex items-center gap-2 mb-3">
-              <span className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
-                <ThumbsUp className="w-4 h-4" />
-              </span>
-              <div>
-                <h3 className="text-base font-bold text-slate-900">行业红利点</h3>
-                <p className="text-xs text-slate-500">为什么 2026 年依然值得入行</p>
-              </div>
-            </div>
-            <ul className="space-y-2.5">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div className="bg-white rounded-[24px] p-5 sm:p-6 shadow-[0_4px_24px_rgba(0,0,0,0.04)]">
+            <p className="text-xs font-semibold text-[#0071E3] mb-1">行业红利点</p>
+            <h3 className="text-lg font-semibold text-[#1D1D1F] mb-4">为什么值得入行</h3>
+            <ul className="space-y-3">
               {role.pros.map((p, i) => (
-                <li key={i} className="flex items-start gap-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0 mt-2" />
+                <li
+                  key={i}
+                  className="flex items-start gap-2.5 text-xs sm:text-sm text-[#1D1D1F] leading-relaxed"
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#0071E3] shrink-0 mt-2" />
                   <span>{p}</span>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="bg-white rounded-2xl border border-amber-200 p-4 sm:p-5 shadow-sm">
-            <div className="flex items-center gap-2 mb-3">
-              <span className="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center">
-                <AlertTriangle className="w-4 h-4" />
-              </span>
-              <div>
-                <h3 className="text-base font-bold text-slate-900">真实劝退点</h3>
-                <p className="text-xs text-slate-500">入行前必须知道的坑</p>
-              </div>
-            </div>
-            <ul className="space-y-2.5">
+          <div className="bg-white rounded-[24px] p-5 sm:p-6 shadow-[0_4px_24px_rgba(0,0,0,0.04)]">
+            <p className="text-xs font-semibold text-[#86868B] mb-1">反滤镜 · 真实劝退点</p>
+            <h3 className="text-lg font-semibold text-[#1D1D1F] mb-4">入行前必须知道的坑</h3>
+            <ul className="space-y-3">
               {role.cons.map((c, i) => (
-                <li key={i} className="flex items-start gap-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
-                  <span className="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0 mt-2" />
+                <li
+                  key={i}
+                  className="flex items-start gap-2.5 text-xs sm:text-sm text-[#6E6E73] leading-relaxed"
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#86868B] shrink-0 mt-2" />
                   <span>{c}</span>
                 </li>
               ))}
@@ -240,20 +204,18 @@ export function RoleDetailPage({ onOpenWeChat }: RoleDetailPageProps) {
         </div>
       </section>
 
-      {/* 模块二：城市薪资 & 年限薪资（可视化横向区间条） */}
-      <section id="salary" className="scroll-anchor space-y-4">
+      {/* 模块二：城市薪资 & 年限薪资 */}
+      <section id="salary" className="scroll-anchor space-y-5">
         <div>
-          <h2 className="text-lg sm:text-xl font-extrabold text-slate-900">
-            薪资行情透视（2026 市场参考）
+          <h2 className="text-2xl font-semibold tracking-tight text-[#1D1D1F]">
+            薪资行情透视。
+            <span className="text-[#6E6E73]">2026 市场参考区间（人民币税前月薪）。</span>
           </h2>
-          <p className="text-xs text-slate-500 mt-0.5">
-            口径说明：人民币税前月薪参考区间，实际受公司规模与绩效/提成结构影响
-          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           <SalaryBarChart
-            title="不同城市应届/新人薪资对比"
+            title="不同城市应届 / 新人薪资对比"
             subtitle="按城市梯队与典型雇主类型划分"
             items={role.citySalaries}
             maxScaleK={20}
@@ -261,26 +223,29 @@ export function RoleDetailPage({ onOpenWeChat }: RoleDetailPageProps) {
           />
           <SalaryBarChart
             title="不同工作年限薪资阶梯"
-            subtitle="从 0–1 年新人到 3–5 年资深/主管的涨幅轨迹"
+            subtitle="0–1 年新人至 3–5 年资深 / 主管涨幅"
             items={role.expSalaries}
             maxScaleK={55}
-            variant="orange"
+            variant="dark"
           />
         </div>
       </section>
 
-      {/* 模块三：技能树与交互式备考准备清单 */}
-      <section id="skills" className="scroll-anchor space-y-4">
+      {/* 模块三：技能树 + 仿 Apple Reminders 备考清单 */}
+      <section id="skills" className="scroll-anchor space-y-5">
+        <h2 className="text-2xl font-semibold tracking-tight text-[#1D1D1F]">
+          技能树与备考清单。
+          <span className="text-[#6E6E73]">按清单逐项打卡，自动保存进度。</span>
+        </h2>
+
         {/* 必会硬技能标签云 */}
-        <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
-          <h2 className="text-base sm:text-lg font-extrabold text-slate-900 mb-3">
-            必会硬技能与工具清单
-          </h2>
+        <div className="bg-white rounded-[24px] p-5 sm:p-6 shadow-[0_4px_24px_rgba(0,0,0,0.04)]">
+          <p className="text-xs font-semibold text-[#86868B] mb-3">必会硬技能与工具</p>
           <div className="flex flex-wrap gap-2">
             {role.hardSkills.map((skill) => (
               <span
                 key={skill}
-                className="text-xs sm:text-sm font-medium bg-blue-50/80 text-[#1E40AF] border border-blue-200/70 px-3 py-1.5 rounded-xl"
+                className="text-xs sm:text-sm font-medium bg-[#F5F5F7] text-[#1D1D1F] px-3.5 py-1.5 rounded-full"
               >
                 {skill}
               </span>
@@ -288,38 +253,38 @@ export function RoleDetailPage({ onOpenWeChat }: RoleDetailPageProps) {
           </div>
         </div>
 
-        {/* 从 0 到 1 交互式备考 Checklist（自动存入 localStorage） */}
-        <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm">
+        {/* Apple Reminders 极简圆圈勾选清单 */}
+        <div className="bg-white rounded-[28px] p-5 sm:p-7 shadow-[0_4px_24px_rgba(0,0,0,0.04)]">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
             <div>
-              <h2 className="text-base sm:text-lg font-extrabold text-slate-900">
-                从 0 到 1 备考准备清单（点击勾选，自动保存进度）
-              </h2>
-              <p className="text-xs text-slate-500 mt-0.5">
-                已完成 {donePrep} / {totalPrep} 项 · 准备进度 {progressPct}%
+              <h3 className="text-lg font-semibold text-[#1D1D1F] tracking-tight">
+                从 0 到 1 备考提醒事项
+              </h3>
+              <p className="text-xs text-[#6E6E73] mt-0.5 tabular-nums">
+                已完成 {donePrep} / {totalPrep} 项 · 进度 {progressPct}%
               </p>
             </div>
             {donePrep > 0 && (
               <button
                 type="button"
                 onClick={resetChecklist}
-                className="min-h-[44px] px-3 rounded-xl text-xs font-semibold text-slate-500 hover:text-slate-800 hover:bg-slate-100 inline-flex items-center gap-1"
+                className="min-h-[44px] px-3.5 rounded-full text-xs font-medium text-[#6E6E73] hover:text-[#1D1D1F] hover:bg-[#F5F5F7] inline-flex items-center gap-1 transition-colors"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
-                重置勾选
+                重置进度
               </button>
             )}
           </div>
 
-          {/* 顶部进度条 */}
-          <div className="h-2.5 bg-slate-100 rounded-full overflow-hidden mb-4">
+          {/* 平滑进度条 */}
+          <div className="h-1.5 bg-[#F5F5F7] rounded-full overflow-hidden mb-5">
             <div
-              className="h-full bg-gradient-to-r from-[#2563EB] to-[#F97316] rounded-full transition-all duration-300"
+              className="h-full bg-[#0071E3] rounded-full transition-all duration-300 ease-out"
               style={{ width: `${progressPct}%` }}
             />
           </div>
 
-          <div className="space-y-2.5">
+          <div className="divide-y divide-black/5">
             {role.prepChecklist.map((item) => {
               const checked = checkedIds.includes(item.id);
               return (
@@ -327,31 +292,37 @@ export function RoleDetailPage({ onOpenWeChat }: RoleDetailPageProps) {
                   key={item.id}
                   type="button"
                   onClick={() => toggleCheck(item.id)}
-                  className={`w-full text-left rounded-xl p-3.5 border transition-all flex items-start gap-3 min-h-[44px] ${
-                    checked
-                      ? 'bg-emerald-50/60 border-emerald-200'
-                      : 'bg-slate-50/60 border-slate-200 hover:border-blue-300'
-                  }`}
+                  className="w-full text-left py-3.5 flex items-start gap-3.5 min-h-[48px] group transition-colors"
                 >
-                  {checked ? (
-                    <CheckSquare className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
-                  ) : (
-                    <Square className="w-5 h-5 text-slate-400 shrink-0 mt-0.5" />
-                  )}
+                  {/* 仿 Apple Reminders 圆圈勾选控件 */}
+                  <span
+                    className={`w-5 h-5 rounded-full flex items-center justify-center shrink-0 mt-0.5 transition-all ${
+                      checked
+                        ? 'bg-[#0071E3] text-white'
+                        : 'border-2 border-[#C7C7CC] group-hover:border-[#0071E3]'
+                    }`}
+                  >
+                    {checked && <Check className="w-3 h-3" strokeWidth={3} />}
+                  </span>
+
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
                       <span
-                        className={`text-sm font-bold ${
-                          checked ? 'text-emerald-900 line-through' : 'text-slate-900'
+                        className={`text-sm font-semibold transition-colors ${
+                          checked ? 'text-[#86868B] line-through' : 'text-[#1D1D1F]'
                         }`}
                       >
                         {item.title}
                       </span>
-                      <span className="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-600">
+                      <span className="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-[#F5F5F7] text-[#6E6E73]">
                         {item.tag}
                       </span>
                     </div>
-                    <p className="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                    <p
+                      className={`text-xs sm:text-sm mt-1 leading-relaxed ${
+                        checked ? 'text-[#86868B]' : 'text-[#6E6E73]'
+                      }`}
+                    >
                       {item.detail}
                     </p>
                   </div>
@@ -362,17 +333,13 @@ export function RoleDetailPage({ onOpenWeChat }: RoleDetailPageProps) {
         </div>
       </section>
 
-      {/* 模块四：高频面试 10 题（手风琴折叠交互） */}
-      <section id="interview" className="scroll-anchor space-y-3">
+      {/* 模块四：高频面试 10 题（极简细分割线手风琴） */}
+      <section id="interview" className="scroll-anchor space-y-5">
         <div className="flex flex-wrap items-end justify-between gap-2">
-          <div>
-            <h2 className="text-lg sm:text-xl font-extrabold text-slate-900">
-              {role.name} · 真实高频面试 10 题
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
-              点击任意题目，展开查看“面试官考察意图 + 高分答题框架”
-            </p>
-          </div>
+          <h2 className="text-2xl font-semibold tracking-tight text-[#1D1D1F]">
+            高频面试 10 题。
+            <span className="text-[#6E6E73]">点击展开考察意图与高分框架。</span>
+          </h2>
           <button
             type="button"
             onClick={() =>
@@ -382,77 +349,72 @@ export function RoleDetailPage({ onOpenWeChat }: RoleDetailPageProps) {
                   : role.interviewQuestions.map((q) => q.id)
               )
             }
-            className="min-h-[44px] px-3 rounded-xl text-xs font-semibold text-[#2563EB] hover:bg-blue-50"
+            className="min-h-[44px] px-3 rounded-full text-xs font-medium text-[#0071E3] hover:bg-[#0071E3]/[0.08] transition-colors"
           >
             {openQIds.length === role.interviewQuestions.length ? '全部收起' : '全部展开'}
           </button>
         </div>
 
-        <div className="space-y-2.5">
+        <div className="bg-white rounded-[28px] px-5 sm:px-7 py-2 shadow-[0_4px_24px_rgba(0,0,0,0.04)] divide-y divide-black/5">
           {role.interviewQuestions.map((q) => {
             const isOpen = openQIds.includes(q.id);
             return (
-              <div
-                key={q.id}
-                className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm"
-              >
+              <div key={q.id}>
                 <button
                   type="button"
                   onClick={() => toggleQuestion(q.id)}
-                  className="w-full min-h-[52px] px-4 py-3.5 flex items-start justify-between gap-3 text-left hover:bg-slate-50/80 transition-colors"
+                  className="w-full min-h-[56px] py-4 flex items-start justify-between gap-3 text-left group"
                 >
-                  <div className="flex items-start gap-2.5 min-w-0">
-                    <span className="w-6 h-6 rounded-lg bg-[#1E40AF] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
-                      {q.id}
+                  <div className="flex items-start gap-3 min-w-0">
+                    <span className="text-xs font-semibold text-[#86868B] tabular-nums pt-0.5 shrink-0">
+                      {String(q.id).padStart(2, '0')}
                     </span>
                     <div className="min-w-0">
-                      <p className="text-sm font-bold text-slate-900 leading-snug">{q.question}</p>
-                      <span
-                        className={`inline-block mt-1.5 text-[11px] font-semibold px-2 py-0.5 rounded-md border ${difficultyBadge(
-                          q.difficulty
-                        )}`}
-                      >
+                      <p className="text-sm sm:text-[15px] font-semibold text-[#1D1D1F] group-hover:text-[#0071E3] transition-colors leading-snug">
+                        {q.question}
+                      </p>
+                      <span className="inline-block mt-1.5 text-[11px] font-medium text-[#6E6E73] bg-[#F5F5F7] px-2.5 py-0.5 rounded-full">
                         {q.difficulty}
                       </span>
                     </div>
                   </div>
                   <ChevronDown
-                    className={`w-5 h-5 text-slate-400 shrink-0 mt-0.5 transition-transform ${
-                      isOpen ? 'rotate-180 text-[#2563EB]' : ''
+                    className={`w-4 h-4 text-[#86868B] shrink-0 mt-1 transition-transform duration-200 ${
+                      isOpen ? 'rotate-180 text-[#0071E3]' : ''
                     }`}
                   />
                 </button>
 
                 {isOpen && (
-                  <div className="px-4 pb-4 pt-1 border-t border-slate-100 space-y-3 bg-slate-50/50">
-                    <div className="rounded-xl bg-amber-50/70 border border-amber-200/80 p-3">
-                      <div className="text-xs font-bold text-amber-800 mb-1">面试官考察意图</div>
-                      <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
-                        {q.intent}
-                      </p>
+                  <div className="pb-5 pl-7 space-y-3">
+                    <div className="rounded-2xl bg-[#F5F5F7] p-4">
+                      <p className="text-[11px] font-semibold text-[#86868B] mb-1">面试官考察意图</p>
+                      <p className="text-xs sm:text-sm text-[#6E6E73] leading-relaxed">{q.intent}</p>
                     </div>
 
-                    <div className="rounded-xl bg-blue-50/70 border border-blue-200/80 p-3">
-                      <div className="text-xs font-bold text-[#1E40AF] mb-1">高分答题框架</div>
-                      <p className="text-xs sm:text-sm text-slate-800 leading-relaxed">
+                    <div className="rounded-2xl bg-[#F5F5F7] p-4">
+                      <p className="text-[11px] font-semibold text-[#0071E3] mb-1">高分答题框架</p>
+                      <p className="text-xs sm:text-sm text-[#1D1D1F] leading-relaxed">
                         {q.framework}
                       </p>
                     </div>
 
-                    {/* 第 6–10 题底部轻量引导条 */}
+                    {/* 第 6–10 题底部轻量加微引导 */}
                     {q.id >= 6 && (
-                      <div className="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl bg-white border border-dashed border-blue-300 px-3.5 py-2.5">
-                        <span className="text-xs text-slate-600 flex items-center gap-1.5">
-                          <Sparkles className="w-4 h-4 text-[#F97316] shrink-0" />
-                          想要【{role.name}】10 题完整逐字稿 + 面试反问清单？
-                        </span>
+                      <div className="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#6E6E73]">
+                        <span>想要【{role.name}】10 题完整逐字稿与反问话术？</span>
                         <button
                           type="button"
-                          onClick={() => onOpenWeChat(`领取《${role.name}》10 题完整逐字稿与反问清单`)}
-                          className="shrink-0 min-h-[44px] sm:min-h-[36px] px-3.5 rounded-lg bg-[#2563EB] hover:bg-[#1E40AF] text-white text-xs font-bold inline-flex items-center justify-center gap-1 transition-colors"
+                          onClick={() =>
+                            onOpenWeChat(
+                              `领取《${role.name}》10 题完整逐字稿`,
+                              `【${role.shortName}面经】`
+                            )
+                          }
+                          className="min-h-[44px] sm:min-h-[36px] inline-flex items-center gap-0.5 text-[#0071E3] hover:text-[#0077ED] font-medium"
                         >
-                          <MessageCircle className="w-3.5 h-3.5" />
                           加微信免费领取
+                          <ChevronRight className="w-3.5 h-3.5" />
                         </button>
                       </div>
                     )}
