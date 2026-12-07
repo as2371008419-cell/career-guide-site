@@ -21,7 +21,7 @@ export function SalaryBarChart({
       : 'bg-gradient-to-r from-[#1D1D1F] to-[#424245]';
 
   return (
-    <div className="bg-white rounded-[24px] p-5 sm:p-6 shadow-[0_4px_24px_rgba(0,0,0,0.04)]">
+    <div className="card-3d-light rounded-[24px] p-5 sm:p-6 transition-all duration-300">
       <div className="mb-5">
         <h3 className="text-lg font-semibold text-[#1D1D1F] tracking-tight">{title}</h3>
         <p className="text-xs text-[#6E6E73] mt-0.5">{subtitle}</p>

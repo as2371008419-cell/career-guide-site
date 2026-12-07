@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Download, Lock, ChevronDown, BookOpen, Check } from 'lucide-react';
 import { FREE_RESOURCES, INTERVIEW_PREVIEW_30 } from '../data/resources';
+import { Resource3DShowcase } from '../components/Resource3DShowcase';
 
 interface ResourcesPageProps {
   onOpenWeChat: (source?: string, keyword?: string) => void;
@@ -11,20 +12,22 @@ export function ResourcesPage({ onOpenWeChat }: ResourcesPageProps) {
 
   return (
     <div className="space-y-10">
-      {/* Apple Store 双色主标题 */}
-      <section className="pt-2">
+      {/* Apple Store 双色主标题 + 3D 悬浮实体手册展台 */}
+      <section className="pt-2 space-y-6">
         <h1 className="text-3xl sm:text-[40px] font-semibold tracking-tight leading-tight text-[#1D1D1F]">
           免费求职资源包。
           <span className="text-[#6E6E73]">先试读下载高清 A4 PDF，加微信回复暗号解锁完整版。</span>
         </h1>
+
+        <Resource3DShowcase onOpenWeChat={onOpenWeChat} />
       </section>
 
-      {/* 3 张纯白大圆角资源卡片 */}
+      {/* 3 张 3D 立体大圆角资源卡片 */}
       <section className="space-y-6">
         {FREE_RESOURCES.map((res, idx) => (
           <div
             key={res.id}
-            className="bg-white rounded-[28px] p-6 sm:p-7 shadow-[0_4px_24px_rgba(0,0,0,0.04)]"
+            className="card-3d-light rounded-[28px] p-6 sm:p-7 transition-all duration-300"
           >
             <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
               <div className="flex items-center gap-2">
@@ -139,7 +142,7 @@ export function ResourcesPage({ onOpenWeChat }: ResourcesPageProps) {
                 <button
                   type="button"
                   onClick={() => onOpenWeChat(res.title, res.unlockKeyword)}
-                  className="shrink-0 min-h-[44px] px-5 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-xs sm:text-sm font-medium inline-flex items-center justify-center transition-colors"
+                  className="shrink-0 min-h-[44px] px-5 rounded-full btn-3d-blue text-white text-xs sm:text-sm font-medium inline-flex items-center justify-center transition-all active:scale-[0.98]"
                 >
                   {res.unlockButtonText}
                 </button>

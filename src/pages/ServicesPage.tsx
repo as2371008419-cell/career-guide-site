@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { Sparkles, ChevronRight } from 'lucide-react';
 import { DualTrackMonetization } from '../components/DualTrackMonetization';
 import { ResumeBeforeAfter } from '../components/ResumeBeforeAfter';
+import { Coaching3DShowcase } from '../components/Coaching3DShowcase';
 
 interface ServicesPageProps {
   onOpenWeChat: (source?: string, keyword?: string) => void;
@@ -17,7 +18,7 @@ export function ServicesPage({ onOpenWeChat }: ServicesPageProps) {
           <span className="text-[#6E6E73]">广度自学拿全套资料，深度冲刺选 1v1 陪跑。</span>
         </h1>
 
-        <div className="bg-white rounded-[24px] p-5 shadow-[0_4px_24px_rgba(0,0,0,0.04)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="card-3d-light rounded-[24px] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-start gap-3">
             <div className="w-10 h-10 rounded-2xl bg-[#0071E3]/[0.08] text-[#0071E3] flex items-center justify-center shrink-0">
               <Sparkles className="w-5 h-5" />
@@ -40,8 +41,9 @@ export function ServicesPage({ onOpenWeChat }: ServicesPageProps) {
       </section>
 
       {/* 双轨变现对比卡片 + 透明 FAQ */}
-      <section>
+      <section className="space-y-8">
         <DualTrackMonetization onOpenWeChat={onOpenWeChat} showFaq={true} />
+        <Coaching3DShowcase onOpenWeChat={onOpenWeChat} />
       </section>
 
       {/* 简历优化前后对比佐证 */}

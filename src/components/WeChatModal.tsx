@@ -139,11 +139,11 @@ export function WeChatModal({ open, source, keyword, onClose }: WeChatModalProps
             </span>
           </div>
 
-          {/* Apple 蓝胶囊一键复制按钮 */}
+          {/* Apple 蓝立体胶囊一键复制按钮 */}
           <button
             type="button"
             onClick={handleCopyWeChat}
-            className="w-full min-h-[48px] px-5 rounded-full bg-[#0071E3] hover:bg-[#0077ED] active:scale-[0.98] text-white font-medium text-[15px] inline-flex items-center justify-center gap-2 transition-all shadow-[0_4px_16px_rgba(0,113,227,0.28)]"
+            className="w-full min-h-[48px] px-5 rounded-full btn-3d-blue active:scale-[0.98] text-white font-medium text-[15px] inline-flex items-center justify-center gap-2 transition-all"
           >
             {copied ? (
               <>

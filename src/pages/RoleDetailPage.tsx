@@ -16,6 +16,7 @@ import { getRoleImmersiveExtra } from '../data/roleImmersive';
 import { siteConfig } from '../config/siteConfig';
 import { RoleIcon } from '../components/RoleIcon';
 import { SalaryBarChart } from '../components/SalaryBarChart';
+import { Tilt3DCard } from '../components/Tilt3DCard';
 
 interface RoleDetailPageProps {
   onOpenWeChat: (source?: string, keyword?: string) => void;
@@ -131,54 +132,93 @@ export function RoleDetailPage({ onOpenWeChat }: RoleDetailPageProps) {
         </div>
       </div>
 
-      {/* Apple 极简头图概要卡 */}
-      <section
-        className={`rounded-[28px] p-6 sm:p-8 ${
-          role.isFeaturedCoaching
-            ? 'bg-[#1D1D1F] text-white shadow-[0_12px_32px_rgba(0,0,0,0.1)]'
-            : 'bg-white text-[#1D1D1F] shadow-[0_4px_24px_rgba(0,0,0,0.04)]'
-        }`}
-      >
-        <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <span className="text-xs font-medium text-[#86868B]">{role.englishTitle}</span>
-          {role.isFeaturedCoaching ? (
-            <span className="text-xs font-semibold text-white bg-[#0071E3] px-3 py-1 rounded-full tabular-nums">
-              {role.entrySalaryBadge} · 主理人深耕 · 可 1v1 陪跑
-            </span>
-          ) : (
-            <span className="text-xs font-semibold text-[#0071E3] bg-[#0071E3]/[0.08] px-3 py-1 rounded-full tabular-nums">
-              {role.entrySalaryBadge} · 含专属资料包
-            </span>
-          )}
-        </div>
-        <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight">{role.name}。</h1>
-        <p
-          className={`mt-3 text-sm sm:text-base leading-relaxed max-w-3xl ${
-            role.isFeaturedCoaching ? 'text-[#A1A1A6]' : 'text-[#6E6E73]'
-          }`}
-        >
-          {role.heroSummary}
-        </p>
+      {/* Apple Spatial 3D 岗位全息名片 Hero */}
+      <section className="relative overflow-hidden rounded-[32px] card-3d-dark text-white p-6 sm:p-8 lg:p-9">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-[#0071E3]/30 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-24 left-12 w-64 h-64 rounded-full bg-indigo-500/20 blur-3xl"
+        />
 
-        <div className="mt-5 flex flex-wrap gap-2.5">
-          <a
-            href="#pack-teaser"
-            className="min-h-[42px] px-4 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 transition-colors"
-          >
-            <FolderDown className="w-4 h-4" />
-            直达本岗位资料包剧透与下载
-          </a>
-          <Link
-            to="/jobs"
-            className={`min-h-[42px] px-4 rounded-full text-xs sm:text-sm font-medium inline-flex items-center gap-1 transition-colors ${
-              role.isFeaturedCoaching
-                ? 'bg-white/10 hover:bg-white/20 text-white'
-                : 'bg-[#F5F5F7] hover:bg-[#E8E8ED] text-[#1D1D1F]'
-            }`}
-          >
-            查看在招校招/实习公司
-            <ChevronRight className="w-4 h-4" />
-          </Link>
+        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+          <div className="lg:col-span-7 space-y-4">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-xs font-medium text-[#A1A1A6]">{role.englishTitle}</span>
+              {role.isFeaturedCoaching ? (
+                <span className="text-[11px] font-semibold text-white bg-[#0071E3] px-3 py-1 rounded-full">
+                  主理人深耕 · 可 1v1 陪跑
+                </span>
+              ) : (
+                <span className="text-[11px] font-semibold text-[#2997FF] bg-white/10 px-3 py-1 rounded-full">
+                  18 岗全链路百科 · 含专属资料包
+                </span>
+              )}
+            </div>
+
+            <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight">{role.name}。</h1>
+            <p className="text-sm sm:text-base text-[#A1A1A6] leading-relaxed">
+              {role.heroSummary}
+            </p>
+
+            <div className="pt-1 flex flex-wrap gap-2.5">
+              <a
+                href="#pack-teaser"
+                className="min-h-[44px] px-5 rounded-full btn-3d-blue text-white text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 transition-all active:scale-[0.98]"
+              >
+                <FolderDown className="w-4 h-4" />
+                直达本岗位资料包剧透与下载
+              </a>
+              <Link
+                to="/jobs"
+                className="min-h-[44px] px-4 rounded-full bg-white/12 hover:bg-white/20 border border-white/15 text-white text-xs sm:text-sm font-medium inline-flex items-center gap-1 transition-colors"
+              >
+                查看在招校招/实习公司
+                <ChevronRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </div>
+
+          {/* 右侧：3D 悬浮岗位全息数据棱镜卡 */}
+          <div className="lg:col-span-5 perspective-1200">
+            <Tilt3DCard maxTilt={7} className="rounded-[24px]">
+              <div className="relative rounded-[24px] bg-gradient-to-br from-white/[0.16] via-white/[0.1] to-white/[0.04] backdrop-blur-xl border border-white/20 p-5 shadow-[0_24px_48px_rgba(0,0,0,0.4)] space-y-4">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="w-11 h-11 rounded-2xl bg-[#0071E3] text-white flex items-center justify-center shadow-[0_6px_18px_rgba(0,113,227,0.45)]">
+                    <RoleIcon name={role.iconName} className="w-5 h-5" />
+                  </div>
+                  <div className="text-right">
+                    <span className="text-[10px] text-[#A1A1A6] block">应届起薪参考</span>
+                    <span className="text-lg font-bold text-[#2997FF] tabular-nums">
+                      {role.entrySalaryBadge}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-2.5">
+                  <div className="rounded-xl bg-black/30 border border-white/10 p-3">
+                    <span className="text-[10px] text-[#A1A1A6] block">一线城市月薪</span>
+                    <span className="text-sm font-semibold text-white tabular-nums mt-0.5 block">
+                      {role.citySalaries[0]?.minK}k–{role.citySalaries[0]?.maxK}k
+                    </span>
+                  </div>
+                  <div className="rounded-xl bg-black/30 border border-white/10 p-3">
+                    <span className="text-[10px] text-[#A1A1A6] block">3–5 年资深月薪</span>
+                    <span className="text-sm font-semibold text-emerald-400 tabular-nums mt-0.5 block">
+                      {role.expSalaries[2]?.minK}k–{role.expSalaries[2]?.maxK}k
+                    </span>
+                  </div>
+                </div>
+
+                <div className="rounded-xl bg-white/[0.07] px-3 py-2.5 text-[11px] text-[#F5F5F7]">
+                  <span className="text-[#2997FF] font-semibold">核心考核 KPI：</span>
+                  {role.kpis[0]?.name} · {role.kpis[1]?.name}
+                </div>
+              </div>
+            </Tilt3DCard>
+          </div>
         </div>
       </section>
 
@@ -190,7 +230,7 @@ export function RoleDetailPage({ onOpenWeChat }: RoleDetailPageProps) {
         </h2>
 
         {/* 沉浸式一天时间轴 */}
-        <div className="bg-white rounded-[28px] p-5 sm:p-7 shadow-[0_4px_24px_rgba(0,0,0,0.04)]">
+        <div className="card-3d-light rounded-[28px] p-5 sm:p-7">
           <div className="flex items-center gap-2 mb-4">
             <Clock className="w-4 h-4 text-[#0071E3]" />
             <p className="text-xs font-semibold text-[#0071E3]">
@@ -527,7 +567,7 @@ export function RoleDetailPage({ onOpenWeChat }: RoleDetailPageProps) {
         {/* 核心商业化转化模块：本岗位资料包实景目录 + 真题高分答案半隐藏剧透 */}
         <div
           id="pack-teaser"
-          className="scroll-anchor rounded-[28px] bg-[#1D1D1F] text-white p-6 sm:p-8 shadow-[0_12px_32px_rgba(0,0,0,0.14)] space-y-6"
+          className="scroll-anchor rounded-[28px] card-3d-dark text-white p-6 sm:p-8 space-y-6"
         >
           <div>
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2997FF] bg-white/10 px-3 py-1 rounded-full">

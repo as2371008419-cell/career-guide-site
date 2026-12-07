@@ -7,9 +7,9 @@ import {
   Building2,
   MapPin,
   Sparkles,
-  BookmarkCheck,
 } from 'lucide-react';
 import { JOB_COMPANIES, type CompanyCategory } from '../data/jobBoard';
+import { Jobs3DHero } from '../components/Jobs3DHero';
 
 interface JobsBoardPageProps {
   onOpenWeChat: (source?: string, keyword?: string) => void;
@@ -113,8 +113,8 @@ export function JobsBoardPage({ onOpenWeChat }: JobsBoardPageProps) {
 
   return (
     <div className="space-y-8 sm:space-y-10">
-      {/* 顶部双色主标题 */}
-      <section className="pt-2 space-y-5">
+      {/* 顶部双色主标题 + 3D 名企 Offer 通行证与实时打卡舞台 */}
+      <section className="pt-2 space-y-6">
         <h1 className="text-3xl sm:text-[40px] font-semibold tracking-tight leading-tight text-[#1D1D1F]">
           2026 校招与实习直投库。
           <span className="text-[#6E6E73]">
@@ -122,35 +122,12 @@ export function JobsBoardPage({ onOpenWeChat }: JobsBoardPageProps) {
           </span>
         </h1>
 
-        {/* 个人投递进度打卡栏（自动存 localStorage，核心 DAU 复访工具） */}
-        <div className="bg-white rounded-[24px] p-5 shadow-[0_4px_24px_rgba(0,0,0,0.04)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-2xl bg-[#0071E3]/[0.08] text-[#0071E3] flex items-center justify-center shrink-0">
-              <BookmarkCheck className="w-5 h-5" />
-            </div>
-            <div>
-              <p className="text-sm font-semibold text-[#1D1D1F]">我的个人投递打卡统计</p>
-              <p className="text-xs text-[#6E6E73] mt-0.5">
-                点击下方任意公司右上角状态标签，即可自动保存到本机（支持收藏每天回来更新）
-              </p>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-3 gap-2.5 shrink-0">
-            <div className="rounded-2xl bg-[#F5F5F7] px-3.5 py-2 text-center">
-              <div className="text-lg font-bold text-[#1D1D1F] tabular-nums">{stats.applied}</div>
-              <div className="text-[11px] text-[#86868B]">已投递</div>
-            </div>
-            <div className="rounded-2xl bg-[#F5F5F7] px-3.5 py-2 text-center">
-              <div className="text-lg font-bold text-[#0071E3] tabular-nums">{stats.interview}</div>
-              <div className="text-[11px] text-[#86868B]">面试中</div>
-            </div>
-            <div className="rounded-2xl bg-[#F5F5F7] px-3.5 py-2 text-center">
-              <div className="text-lg font-bold text-emerald-600 tabular-nums">{stats.offer}</div>
-              <div className="text-[11px] text-[#86868B]">已拿 Offer</div>
-            </div>
-          </div>
-        </div>
+        <Jobs3DHero
+          totalCompanies={JOB_COMPANIES.length}
+          appliedCount={stats.applied}
+          interviewCount={stats.interview}
+          offerCount={stats.offer}
+        />
       </section>
 
       {/* 搜索框 + 校招/实习切换 + 赛道筛选 */}
@@ -226,7 +203,7 @@ export function JobsBoardPage({ onOpenWeChat }: JobsBoardPageProps) {
           return (
             <div
               key={company.id}
-              className="bg-white rounded-[24px] p-5 sm:p-6 shadow-[0_4px_24px_rgba(0,0,0,0.04)] flex flex-col justify-between gap-4"
+              className="card-3d-light rounded-[24px] p-5 sm:p-6 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between gap-4"
             >
               <div>
                 <div className="flex items-start justify-between gap-2 mb-2.5">
@@ -280,7 +257,7 @@ export function JobsBoardPage({ onOpenWeChat }: JobsBoardPageProps) {
                   href={company.officialUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex-1 min-h-[42px] px-4 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-colors"
+                  className="flex-1 min-h-[42px] px-4 rounded-full btn-3d-blue text-white text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-all active:scale-[0.98]"
                 >
                   官方校招 / 投递入口
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -302,8 +279,8 @@ export function JobsBoardPage({ onOpenWeChat }: JobsBoardPageProps) {
         })}
       </section>
 
-      {/* 底部高转化承接：投递不回 -> 简历体检 / 实习陪跑 / 内推 */}
-      <section className="rounded-[28px] bg-[#1D1D1F] text-white p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-5">
+      {/* 底部高转化承接 */}
+      <section className="rounded-[28px] card-3d-dark text-white p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-5">
         <div className="max-w-xl">
           <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#2997FF]">
             <Sparkles className="w-3.5 h-3.5" />

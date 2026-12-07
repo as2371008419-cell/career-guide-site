@@ -16,6 +16,7 @@ import { QUIZ_QUESTIONS, calculateQuizResult } from '../data/quiz';
 import { MBTI_30_QUESTIONS, calculateMbtiResult } from '../data/mbtiQuiz';
 import { siteConfig } from '../config/siteConfig';
 import { RoleIcon } from '../components/RoleIcon';
+import { Tilt3DCard } from '../components/Tilt3DCard';
 
 interface QuizPageProps {
   onOpenWeChat: (source?: string, keyword?: string) => void;
@@ -170,9 +171,9 @@ export function QuizPage({ onOpenWeChat }: QuizPageProps) {
         </div>
       </div>
 
-      {/* 答题进行中 */}
+      {/* 答题进行中（3D 悬浮卡片质感） */}
       {!finished && (mbtiQ || quickQ) && (
-        <div className="bg-white rounded-[28px] p-6 sm:p-8 shadow-[0_4px_24px_rgba(0,0,0,0.04)] space-y-6">
+        <div className="card-3d-light rounded-[28px] p-6 sm:p-8 space-y-6 transition-all duration-300">
           <div>
             <h1 className="text-xl sm:text-[26px] font-semibold tracking-tight text-[#1D1D1F] leading-snug">
               {mbtiQ ? mbtiQ.title : quickQ?.title}
@@ -261,96 +262,107 @@ export function QuizPage({ onOpenWeChat }: QuizPageProps) {
             </button>
           </div>
 
-          {/* 30 题专属：MBTI 职场人格卡 + 四维百分比平衡条 */}
+          {/* 30 题专属：3D 全息 MBTI 职场人格棱镜卡 + 四维百分比平衡条 */}
           {mbtiResult && (
-            <div className="bg-white rounded-[28px] p-6 sm:p-7 shadow-[0_4px_24px_rgba(0,0,0,0.04)] space-y-5">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div>
-                  <span className="text-[11px] font-semibold text-[#0071E3] uppercase tracking-wider">
-                    MBTI 互联网职场人格
-                  </span>
-                  <div className="flex items-baseline gap-2.5 mt-1">
-                    <span className="text-3xl sm:text-4xl font-bold tracking-tight text-[#1D1D1F] tabular-nums">
-                      {mbtiResult.mbtiCode}
+            <Tilt3DCard maxTilt={5} className="rounded-[28px]">
+              <div className="relative overflow-hidden card-3d-dark text-white rounded-[28px] p-6 sm:p-7 space-y-5">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -top-20 -right-20 w-64 h-64 rounded-full bg-[#0071E3]/30 blur-3xl"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -bottom-20 -left-16 w-56 h-56 rounded-full bg-indigo-500/20 blur-3xl"
+                />
+
+                <div className="relative z-10 flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <span className="text-[11px] font-semibold text-[#2997FF] uppercase tracking-wider">
+                      3D 全息职场人格棱镜 · MBTI
                     </span>
-                    <span className="text-base sm:text-lg font-semibold text-[#6E6E73]">
-                      {mbtiResult.profile.archetype}
-                    </span>
+                    <div className="flex items-baseline gap-2.5 mt-1">
+                      <span className="text-4xl sm:text-5xl font-bold tracking-tight bg-gradient-to-r from-white via-[#E0F2FE] to-[#2997FF] bg-clip-text text-transparent tabular-nums">
+                        {mbtiResult.mbtiCode}
+                      </span>
+                      <span className="text-base sm:text-lg font-semibold text-[#F5F5F7]">
+                        {mbtiResult.profile.archetype}
+                      </span>
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => handleCopyShare(mbtiResult.shareText)}
+                    className="min-h-[42px] px-4 rounded-full bg-white/15 hover:bg-white/25 border border-white/15 text-white text-xs font-medium inline-flex items-center gap-1.5 transition-colors"
+                  >
+                    {copiedShare ? (
+                      <>
+                        <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                        已复制结果文案
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-3.5 h-3.5 text-[#2997FF]" />
+                        复制报告发给好友 / 主理人
+                      </>
+                    )}
+                  </button>
+                </div>
+
+                <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs leading-relaxed">
+                  <div className="rounded-2xl bg-white/[0.08] border border-white/10 p-3.5">
+                    <span className="font-semibold text-[#2997FF] block mb-1">核心职场优势</span>
+                    <span className="text-[#F5F5F7]">{mbtiResult.profile.superpower}</span>
+                  </div>
+                  <div className="rounded-2xl bg-white/[0.08] border border-white/10 p-3.5">
+                    <span className="font-semibold text-[#A1A1A6] block mb-1">求职避坑提醒</span>
+                    <span className="text-[#D2D2D7]">{mbtiResult.profile.blindspot}</span>
                   </div>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => handleCopyShare(mbtiResult.shareText)}
-                  className="min-h-[42px] px-4 rounded-full bg-[#F5F5F7] hover:bg-[#E8E8ED] text-[#1D1D1F] text-xs font-medium inline-flex items-center gap-1.5 transition-colors"
-                >
-                  {copiedShare ? (
-                    <>
-                      <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                      已复制结果文案
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-3.5 h-3.5 text-[#0071E3]" />
-                      复制报告发给好友 / 主理人
-                    </>
-                  )}
-                </button>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs leading-relaxed">
-                <div className="rounded-2xl bg-[#F5F5F7] p-3.5">
-                  <span className="font-semibold text-[#0071E3] block mb-1">核心职场优势</span>
-                  <span className="text-[#1D1D1F]">{mbtiResult.profile.superpower}</span>
-                </div>
-                <div className="rounded-2xl bg-[#F5F5F7] p-3.5">
-                  <span className="font-semibold text-[#86868B] block mb-1">求职避坑提醒</span>
-                  <span className="text-[#6E6E73]">{mbtiResult.profile.blindspot}</span>
-                </div>
-              </div>
-
-              {/* MBTI 四维度百分比平衡条 */}
-              <div className="space-y-3 pt-1">
-                {mbtiResult.axisStats.map((axis) => (
-                  <div key={axis.leftCode} className="space-y-1">
-                    <div className="flex justify-between text-xs tabular-nums">
-                      <span
-                        className={
-                          axis.winner === axis.leftCode
-                            ? 'font-semibold text-[#1D1D1F]'
-                            : 'text-[#86868B]'
-                        }
-                      >
-                        {axis.leftCode} {axis.leftName} {axis.leftPct}%
-                      </span>
-                      <span
-                        className={
-                          axis.winner === axis.rightCode
-                            ? 'font-semibold text-[#1D1D1F]'
-                            : 'text-[#86868B]'
-                        }
-                      >
-                        {axis.rightPct}% {axis.rightName} {axis.rightCode}
-                      </span>
+                {/* MBTI 四维度发光百分比平衡条 */}
+                <div className="relative z-10 space-y-3 pt-1">
+                  {mbtiResult.axisStats.map((axis) => (
+                    <div key={axis.leftCode} className="space-y-1">
+                      <div className="flex justify-between text-xs tabular-nums">
+                        <span
+                          className={
+                            axis.winner === axis.leftCode
+                              ? 'font-semibold text-white'
+                              : 'text-[#86868B]'
+                          }
+                        >
+                          {axis.leftCode} {axis.leftName} {axis.leftPct}%
+                        </span>
+                        <span
+                          className={
+                            axis.winner === axis.rightCode
+                              ? 'font-semibold text-white'
+                              : 'text-[#86868B]'
+                          }
+                        >
+                          {axis.rightPct}% {axis.rightName} {axis.rightCode}
+                        </span>
+                      </div>
+                      <div className="h-2 bg-white/10 rounded-full overflow-hidden flex">
+                        <div
+                          className={`h-full transition-all ${
+                            axis.winner === axis.leftCode ? 'bg-[#2997FF]' : 'bg-white/20'
+                          }`}
+                          style={{ width: `${axis.leftPct}%` }}
+                        />
+                        <div
+                          className={`h-full transition-all ${
+                            axis.winner === axis.rightCode ? 'bg-white' : 'bg-white/15'
+                          }`}
+                          style={{ width: `${axis.rightPct}%` }}
+                        />
+                      </div>
                     </div>
-                    <div className="h-2 bg-[#F5F5F7] rounded-full overflow-hidden flex">
-                      <div
-                        className={`h-full transition-all ${
-                          axis.winner === axis.leftCode ? 'bg-[#0071E3]' : 'bg-[#D2D2D7]'
-                        }`}
-                        style={{ width: `${axis.leftPct}%` }}
-                      />
-                      <div
-                        className={`h-full transition-all ${
-                          axis.winner === axis.rightCode ? 'bg-[#1D1D1F]' : 'bg-[#E5E5EA]'
-                        }`}
-                        style={{ width: `${axis.rightPct}%` }}
-                      />
-                    </div>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
-            </div>
+            </Tilt3DCard>
           )}
 
           {/* 最匹配 Top 1 大卡片 */}

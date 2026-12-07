@@ -23,7 +23,7 @@ export function StickyBottomBar({ onOpenWeChat }: StickyBottomBarProps) {
         <button
           type="button"
           onClick={() => onOpenWeChat('底部悬浮栏-加微信聊聊')}
-          className="flex-[1.35] sm:flex-none sm:min-w-[200px] min-h-[44px] px-5 rounded-full bg-[#0071E3] hover:bg-[#0077ED] active:scale-[0.98] text-white text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-all shadow-[0_4px_14px_rgba(0,113,227,0.28)]"
+          className="flex-[1.35] sm:flex-none sm:min-w-[200px] min-h-[44px] px-5 rounded-full btn-3d-blue active:scale-[0.98] text-white text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-all"
         >
           <MessageCircle className="w-4 h-4 shrink-0" />
           <span className="truncate">加微信聊聊</span>
