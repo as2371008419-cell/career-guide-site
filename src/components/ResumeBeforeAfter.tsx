@@ -13,7 +13,7 @@ export function ResumeBeforeAfter({ onOpenWeChat }: ResumeBeforeAfterProps) {
   const currentCase = RESUME_CASES[activeCaseIdx];
 
   return (
-    <div className="bg-white rounded-[28px] shadow-[0_4px_24px_rgba(0,0,0,0.04)] overflow-hidden">
+    <div className="card-3d-light rounded-[28px] overflow-hidden">
       {/* 案例切换横向胶囊 */}
       <div className="px-5 sm:px-6 pt-5 pb-4 border-b border-black/5">
         <div className="flex gap-2 overflow-x-auto scrollbar-none">

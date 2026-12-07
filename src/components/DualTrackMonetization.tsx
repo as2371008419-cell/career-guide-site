@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Check, ChevronDown, ChevronRight } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
+import { Tilt3DCard } from './Tilt3DCard';
 
 interface DualTrackMonetizationProps {
   onOpenWeChat: (source?: string, keyword?: string) => void;
@@ -17,10 +18,11 @@ export function DualTrackMonetization({
 
   return (
     <div className="space-y-8">
-      {/* Apple Store 标志性双大卡片对比布局（升级为全生命周期 4 档阶梯） */}
+      {/* Apple Store 标志性双大卡片对比布局（3D 立体景深 + 视差倾斜） */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* 变现路径 A：广度自学 + 单点破局（纯白大圆角卡片） */}
-        <div className="bg-white rounded-[28px] p-6 sm:p-8 shadow-[0_4px_24px_rgba(0,0,0,0.04)] hover:scale-[1.01] hover:shadow-[0_12px_32px_rgba(0,0,0,0.08)] transition-all duration-300 ease-out flex flex-col justify-between">
+        {/* 变现路径 A：广度自学 + 单点破局（3D 纯白大圆角卡片） */}
+        <Tilt3DCard maxTilt={4} className="rounded-[28px] h-full">
+        <div className="h-full card-3d-light rounded-[28px] p-6 sm:p-8 transition-all duration-300 ease-out flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between gap-2 mb-3">
               <span className="text-xs font-semibold text-[#0071E3]">路径 A · 广度自学 & 首单破局</span>
@@ -61,7 +63,7 @@ export function DualTrackMonetization({
             <button
               type="button"
               onClick={() => onOpenWeChat(`变现路径 A：${knowledgePack.name}`, knowledgePack.keyword)}
-              className="w-full min-h-[48px] px-5 rounded-full bg-[#0071E3] hover:bg-[#0077ED] active:scale-[0.98] text-white text-sm font-medium transition-all"
+              className="w-full min-h-[48px] px-5 rounded-full btn-3d-blue active:scale-[0.98] text-white text-sm font-medium transition-all"
             >
               {knowledgePack.ctaText}（暗号：{knowledgePack.keyword.replace(/[【】]/g, '')}）
             </button>
@@ -100,9 +102,11 @@ export function DualTrackMonetization({
             </div>
           </div>
         </div>
+        </Tilt3DCard>
 
-        {/* 变现路径 B：实习陪跑 ¥699 + 全职垂类陪跑（深黑 #1D1D1F 反色高光卡） */}
-        <div className="bg-[#1D1D1F] text-white rounded-[28px] p-6 sm:p-8 shadow-[0_12px_32px_rgba(0,0,0,0.12)] hover:scale-[1.01] transition-all duration-300 ease-out flex flex-col justify-between">
+        {/* 变现路径 B：实习陪跑 ¥699 + 全职垂类陪跑（3D 深黑反色高光卡） */}
+        <Tilt3DCard maxTilt={4} className="rounded-[28px] h-full">
+        <div className="h-full card-3d-dark text-white rounded-[28px] p-6 sm:p-8 transition-all duration-300 ease-out flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between gap-2 mb-3">
               <span className="text-xs font-semibold text-[#2997FF]">路径 B · 1v1 深度陪跑（7 大闭环）</span>
@@ -167,7 +171,7 @@ export function DualTrackMonetization({
                 <button
                   type="button"
                   onClick={() => onOpenWeChat('变现路径 B：4 大垂类全职 1v1 陪跑', '【求职陪跑】')}
-                  className="w-full min-h-[46px] px-4 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-sm font-medium transition-colors shadow-[0_4px_16px_rgba(0,113,227,0.35)]"
+                  className="w-full min-h-[46px] px-4 rounded-full btn-3d-blue text-white text-sm font-medium transition-all active:scale-[0.98]"
                 >
                   咨询全职垂类陪跑（暗号：求职陪跑）
                 </button>
@@ -186,6 +190,7 @@ export function DualTrackMonetization({
             </button>
           </div>
         </div>
+        </Tilt3DCard>
       </div>
 
       {/* Apple 极简 FAQ */}

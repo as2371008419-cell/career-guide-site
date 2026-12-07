@@ -18,10 +18,8 @@ function RoleCard({ role }: { role: RoleData }) {
   return (
     <Link
       to={`/role/${role.slug}`}
-      className={`group rounded-[22px] p-4 sm:p-5 flex flex-col justify-between transition-all duration-300 ease-out hover:scale-[1.015] ${
-        isFeatured
-          ? 'bg-[#1D1D1F] text-white shadow-[0_10px_28px_rgba(0,0,0,0.14)] hover:shadow-[0_16px_36px_rgba(0,0,0,0.2)]'
-          : 'bg-white text-[#1D1D1F] shadow-[0_4px_20px_rgba(0,0,0,0.04)] hover:shadow-[0_10px_28px_rgba(0,0,0,0.08)]'
+      className={`group rounded-[22px] p-4 sm:p-5 flex flex-col justify-between transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.015] ${
+        isFeatured ? 'card-3d-dark text-white' : 'card-3d-light text-[#1D1D1F]'
       }`}
     >
       <div>

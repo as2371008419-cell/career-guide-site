@@ -18,7 +18,7 @@
   }
 }
 
-/* 隐藏横向滑动滚动条，保持 Apple Store 极简观感 */
+/* 隐藏横向滑动滚动条 */
 .scrollbar-none::-webkit-scrollbar,
 .no-scrollbar::-webkit-scrollbar {
   display: none;
@@ -29,7 +29,151 @@
   scrollbar-width: none;
 }
 
-/* 锚点跳转时为顶部 48px 导航与吸顶分段条留出安全偏移 */
 .scroll-anchor {
   scroll-margin-top: 116px;
+}
+
+/* ==================== Apple Spatial 3D 立体动效系统 ==================== */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+@keyframes float3d {
+  0%, 100% {
+    transform: translateY(0px) rotateX(8deg) rotateY(-10deg);
+  }
+  50% {
+    transform: translateY(-10px) rotateX(11deg) rotateY(-6deg);
+  }
+}
+
+@keyframes float3dAfter {
+  0%, 100% {
+    transform: translateY(0px) rotateX(6deg) rotateY(8deg);
+  }
+  50% {
+    transform: translateY(-12px) rotateX(9deg) rotateY(4deg);
+  }
+}
+
+@keyframes floatChip {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes scanBeam {
+  0% {
+    top: -8%;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    top: 105%;
+    opacity: 0;
+  }
+}
+
+@keyframes eqPulse {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-float-3d-before {
+  animation: float3d 5.5s ease-in-out infinite;
+}
+
+.animate-float-3d-after {
+  animation: float3dAfter 5.5s ease-in-out infinite;
+}
+
+.animate-float-chip {
+  animation: floatChip 4s ease-in-out infinite;
+}
+
+.animate-float-chip-delayed {
+  animation: floatChip 4.6s ease-in-out 1.2s infinite;
+}
+
+.animate-scan-beam {
+  animation: scanBeam 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* 3D 立体白卡质感：顶边高光 + 多层真实景深阴影 */
+.card-3d-light {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FBFBFD 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 1px 2px rgba(0, 0, 0, 0.04),
+    0 12px 28px -8px rgba(15, 23, 42, 0.08),
+    0 24px 48px -16px rgba(15, 23, 42, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.card-3d-light:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 2px 4px rgba(0, 0, 0, 0.05),
+    0 18px 38px -8px rgba(15, 23, 42, 0.12),
+    0 32px 60px -18px rgba(0, 113, 227, 0.08);
+}
+
+/* 3D 立体深黑卡质感：微金属暗面渐变 + 顶部微亮描边 + 深邃悬浮投影 */
+.card-3d-dark {
+  background: radial-gradient(120% 100% at 15% 0%, #2C2C30 0%, #1D1D1F 52%, #141416 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 4px 12px rgba(0, 0, 0, 0.16),
+    0 20px 44px -10px rgba(0, 0, 0, 0.32);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.card-3d-dark:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 8px 20px rgba(0, 0, 0, 0.2),
+    0 28px 56px -12px rgba(0, 113, 227, 0.22);
+}
+
+/* 3D 立体按钮高光与按压回弹 */
+.btn-3d-blue {
+  background: linear-gradient(180deg, #1683F5 0%, #0071E3 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    0 6px 18px -4px rgba(0, 113, 227, 0.48),
+    0 2px 4px rgba(0, 113, 227, 0.25);
+}
+
+.btn-3d-blue:hover {
+  background: linear-gradient(180deg, #248CF9 0%, #0077ED 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 10px 24px -4px rgba(0, 113, 227, 0.55);
+}
+
+/* 减弱动态偏好降级支持 */
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-3d-before,
+  .animate-float-3d-after,
+  .animate-float-chip,
+  .animate-float-chip-delayed,
+  .animate-scan-beam {
+    animation: none !important;
+  }
 }

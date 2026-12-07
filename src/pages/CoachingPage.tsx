@@ -6,6 +6,7 @@ import {
   OFFER_WALL,
 } from '../data/coaching';
 import { DualTrackMonetization } from '../components/DualTrackMonetization';
+import { Coaching3DShowcase } from '../components/Coaching3DShowcase';
 
 interface CoachingPageProps {
   onOpenWeChat: (source?: string, keyword?: string) => void;
@@ -14,39 +15,44 @@ interface CoachingPageProps {
 export function CoachingPage({ onOpenWeChat }: CoachingPageProps) {
   return (
     <div className="space-y-12 sm:space-y-16">
-      {/* Apple Store 双色主标题 */}
-      <section className="pt-2 space-y-5">
-        <h1 className="text-3xl sm:text-[40px] font-semibold tracking-tight leading-tight text-[#1D1D1F]">
-          1v1 陪跑全流程服务。
-          <span className="text-[#6E6E73]">
-            从简历优化、定制面经、职业资料、模拟面试、复盘、谈薪到内推的 7 大完整闭环。
-          </span>
-        </h1>
+      {/* Apple Store 双色主标题 + 3D 陪跑服务立体舞台 */}
+      <section className="pt-2 space-y-6">
+        <div className="space-y-4">
+          <h1 className="text-3xl sm:text-[40px] font-semibold tracking-tight leading-tight text-[#1D1D1F]">
+            1v1 陪跑全流程服务。
+            <span className="text-[#6E6E73]">
+              从简历优化、定制面经、职业资料、模拟面试、复盘、谈薪到内推的 7 大完整闭环。
+            </span>
+          </h1>
 
-        <div className="flex flex-wrap gap-3">
-          <button
-            type="button"
-            onClick={() => onOpenWeChat('陪跑详情页-咨询¥699实习陪跑', '【实习陪跑】')}
-            className="min-h-[46px] px-6 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-sm font-medium inline-flex items-center gap-1.5 transition-colors shadow-[0_4px_16px_rgba(0,113,227,0.28)]"
-          >
-            <Sparkles className="w-4 h-4" />
-            咨询 ¥699 实习陪跑（0 尾款）
-          </button>
-          <button
-            type="button"
-            onClick={() => onOpenWeChat('陪跑详情页-咨询全职垂类陪跑', '【求职陪跑】')}
-            className="min-h-[46px] px-6 rounded-full bg-[#1D1D1F] hover:bg-[#323236] text-white text-sm font-medium inline-flex items-center gap-1.5 transition-colors"
-          >
-            咨询全职垂类陪跑（定金 ¥699 + 30%）
-          </button>
-          <Link
-            to="/resume-lab"
-            className="min-h-[46px] px-5 rounded-full bg-white hover:bg-[#E8E8ED] text-[#1D1D1F] text-sm font-medium inline-flex items-center gap-1 shadow-[0_2px_10px_rgba(0,0,0,0.04)] transition-colors"
-          >
-            先看简历是怎么改的
-            <ChevronRight className="w-4 h-4 text-[#0071E3]" />
-          </Link>
+          <div className="flex flex-wrap gap-3">
+            <button
+              type="button"
+              onClick={() => onOpenWeChat('陪跑详情页-咨询¥699实习陪跑', '【实习陪跑】')}
+              className="min-h-[46px] px-6 rounded-full btn-3d-blue text-white text-sm font-medium inline-flex items-center gap-1.5 transition-all active:scale-[0.98]"
+            >
+              <Sparkles className="w-4 h-4" />
+              咨询 ¥699 实习陪跑（0 尾款）
+            </button>
+            <button
+              type="button"
+              onClick={() => onOpenWeChat('陪跑详情页-咨询全职垂类陪跑', '【求职陪跑】')}
+              className="min-h-[46px] px-6 rounded-full bg-[#1D1D1F] hover:bg-[#323236] text-white text-sm font-medium inline-flex items-center gap-1.5 transition-colors shadow-[0_6px_18px_rgba(0,0,0,0.18)]"
+            >
+              咨询全职垂类陪跑（定金 ¥699 + 30%）
+            </button>
+            <Link
+              to="/resume-lab"
+              className="min-h-[46px] px-5 rounded-full card-3d-light text-[#1D1D1F] text-sm font-medium inline-flex items-center gap-1 transition-all"
+            >
+              看 3D 简历重构演示
+              <ChevronRight className="w-4 h-4 text-[#0071E3]" />
+            </Link>
+          </div>
         </div>
+
+        {/* 陪跑 7 大核心服务 3D 立体舞台 */}
+        <Coaching3DShowcase onOpenWeChat={onOpenWeChat} />
       </section>
 
       {/* 1. 陪跑 7 大核心交付服务详情 */}
@@ -60,7 +66,7 @@ export function CoachingPage({ onOpenWeChat }: CoachingPageProps) {
           {COACHING_7_SERVICES.map((item) => (
             <div
               key={item.num}
-              className="bg-white rounded-[24px] p-6 shadow-[0_4px_24px_rgba(0,0,0,0.04)] flex flex-col justify-between gap-3"
+              className="card-3d-light rounded-[24px] p-6 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between gap-3"
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-2">

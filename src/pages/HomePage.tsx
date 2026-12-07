@@ -19,6 +19,9 @@ import { JOB_COMPANIES } from '../data/jobBoard';
 import { RoleIcon } from '../components/RoleIcon';
 import { LifecycleRolesBoard } from '../components/LifecycleRolesBoard';
 import { ResumeBeforeAfter } from '../components/ResumeBeforeAfter';
+import { Resume3DShowcase } from '../components/Resume3DShowcase';
+import { Coaching3DShowcase } from '../components/Coaching3DShowcase';
+import { Tilt3DCard } from '../components/Tilt3DCard';
 import { DualTrackMonetization } from '../components/DualTrackMonetization';
 
 interface HomePageProps {
@@ -151,59 +154,63 @@ export function HomePage({ onOpenWeChat }: HomePageProps) {
           </div>
         </div>
 
-        {/* 高日活双引擎 Bento 入口卡：30 题 MBTI 深度测评 + 32 家名企校招/实习直投库 */}
+        {/* 高日活双引擎 Bento 3D 立体入口卡 */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
-          <Link
-            to="/quiz"
-            className="group bg-white rounded-[28px] p-6 shadow-[0_4px_24px_rgba(0,0,0,0.04)] hover:scale-[1.015] hover:shadow-[0_12px_32px_rgba(0,0,0,0.08)] transition-all duration-300 flex flex-col justify-between gap-4"
-          >
-            <div className="flex items-start gap-3.5">
-              <div className="w-11 h-11 rounded-2xl bg-[#0071E3]/[0.08] text-[#0071E3] flex items-center justify-center shrink-0">
-                <Sparkles className="w-5 h-5" />
+          <Tilt3DCard maxTilt={5} className="rounded-[28px]">
+            <Link
+              to="/quiz"
+              className="group h-full card-3d-light rounded-[28px] p-6 transition-all duration-300 flex flex-col justify-between gap-4"
+            >
+              <div className="flex items-start gap-3.5">
+                <div className="w-11 h-11 rounded-2xl bg-[#0071E3]/[0.1] text-[#0071E3] flex items-center justify-center shrink-0 shadow-[inset_0_1px_0_rgba(255,255,255,0.8)]">
+                  <Sparkles className="w-5 h-5" />
+                </div>
+                <div>
+                  <span className="text-[11px] font-semibold text-[#0071E3]">
+                    30 题 MBTI × 互联网职业深度测评
+                  </span>
+                  <h2 className="text-lg font-semibold text-[#1D1D1F] mt-0.5 tracking-tight">
+                    测出你的 16 型职场人格与命定岗位 Top 3
+                  </h2>
+                  <p className="text-xs sm:text-sm text-[#6E6E73] mt-1 leading-relaxed">
+                    融合 MBTI 四维与英语/硬技能校准，自动存进度，生成可分享的专属职业报告与备考路径。
+                  </p>
+                </div>
               </div>
-              <div>
-                <span className="text-[11px] font-semibold text-[#0071E3]">
-                  30 题 MBTI × 互联网职业深度测评
-                </span>
-                <h2 className="text-lg font-semibold text-[#1D1D1F] mt-0.5 tracking-tight">
-                  测出你的 16 型职场人格与命定岗位 Top 3
-                </h2>
-                <p className="text-xs sm:text-sm text-[#6E6E73] mt-1 leading-relaxed">
-                  融合 MBTI 四维与英语/硬技能校准，自动存进度，生成可分享的专属职业报告与备考路径。
-                </p>
-              </div>
-            </div>
-            <span className="text-sm font-medium text-[#0071E3] inline-flex items-center gap-0.5">
-              开始 30 题深度测评（也支持 30 秒极速版）
-              <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-            </span>
-          </Link>
+              <span className="text-sm font-medium text-[#0071E3] inline-flex items-center gap-0.5">
+                开始 30 题深度测评（也支持 30 秒极速版）
+                <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+              </span>
+            </Link>
+          </Tilt3DCard>
 
-          <Link
-            to="/jobs"
-            className="group bg-[#1D1D1F] text-white rounded-[28px] p-6 shadow-[0_10px_28px_rgba(0,0,0,0.12)] hover:scale-[1.015] transition-all duration-300 flex flex-col justify-between gap-4"
-          >
-            <div className="flex items-start gap-3.5">
-              <div className="w-11 h-11 rounded-2xl bg-white/10 text-[#2997FF] flex items-center justify-center shrink-0">
-                <Building2 className="w-5 h-5" />
+          <Tilt3DCard maxTilt={5} className="rounded-[28px]">
+            <Link
+              to="/jobs"
+              className="group h-full card-3d-dark text-white rounded-[28px] p-6 transition-all duration-300 flex flex-col justify-between gap-4"
+            >
+              <div className="flex items-start gap-3.5">
+                <div className="w-11 h-11 rounded-2xl bg-white/10 text-[#2997FF] flex items-center justify-center shrink-0 border border-white/10">
+                  <Building2 className="w-5 h-5" />
+                </div>
+                <div>
+                  <span className="text-[11px] font-semibold text-[#2997FF]">
+                    2026 校招 & 日常实习官方直投导航
+                  </span>
+                  <h2 className="text-lg font-semibold text-white mt-0.5 tracking-tight">
+                    {JOB_COMPANIES.length} 家大厂 / 出海独角兽 / 跨境品牌直投库
+                  </h2>
+                  <p className="text-xs sm:text-sm text-[#A1A1A6] mt-1 leading-relaxed">
+                    按赛道与城市一键检索直达官网投递，内置个人投递/面试/Offer 进度打卡看板。
+                  </p>
+                </div>
               </div>
-              <div>
-                <span className="text-[11px] font-semibold text-[#2997FF]">
-                  2026 校招 & 日常实习官方直投导航
-                </span>
-                <h2 className="text-lg font-semibold text-white mt-0.5 tracking-tight">
-                  {JOB_COMPANIES.length} 家大厂 / 出海独角兽 / 跨境品牌直投库
-                </h2>
-                <p className="text-xs sm:text-sm text-[#A1A1A6] mt-1 leading-relaxed">
-                  按赛道与城市一键检索直达官网投递，内置个人投递/面试/Offer 进度打卡看板。
-                </p>
-              </div>
-            </div>
-            <span className="text-sm font-medium text-[#2997FF] inline-flex items-center gap-0.5">
-              进入校招实习直投库 & 每日打卡
-              <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-            </span>
-          </Link>
+              <span className="text-sm font-medium text-[#2997FF] inline-flex items-center gap-0.5">
+                进入校招实习直投库 & 每日打卡
+                <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+              </span>
+            </Link>
+          </Tilt3DCard>
         </div>
       </section>
 
@@ -240,7 +247,7 @@ export function HomePage({ onOpenWeChat }: HomePageProps) {
           {FREE_RESOURCES.map((res) => (
             <div
               key={res.id}
-              className="bg-white rounded-[24px] p-6 shadow-[0_4px_24px_rgba(0,0,0,0.04)] hover:scale-[1.015] hover:shadow-[0_12px_32px_rgba(0,0,0,0.08)] transition-all duration-300 ease-out flex flex-col justify-between"
+              className="card-3d-light rounded-[24px] p-6 hover:-translate-y-1 transition-all duration-300 ease-out flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
@@ -290,12 +297,12 @@ export function HomePage({ onOpenWeChat }: HomePageProps) {
         </div>
       </section>
 
-      {/* 4. 区块 C：简历优化实验室精选 + 陪跑 7 大核心交付服务 */}
-      <section className="space-y-5">
+      {/* 4. 区块 C：3D 悬浮简历重构演示 + 陪跑 7 大核心交付 3D 舞台 */}
+      <section className="space-y-6">
         <div className="flex items-end justify-between gap-4">
           <h2 className="text-2xl sm:text-[28px] font-semibold tracking-tight leading-snug text-[#1D1D1F]">
             简历是怎么改出高回复率的。
-            <span className="text-[#6E6E73]">5 组跨岗位改造实录，支持在线 10 项体检打分。</span>
+            <span className="text-[#6E6E73]">3D 悬浮建模动态对比 + 5 组跨岗位改造实录。</span>
           </h2>
           <Link
             to="/resume-lab"
@@ -305,11 +312,17 @@ export function HomePage({ onOpenWeChat }: HomePageProps) {
           </Link>
         </div>
 
+        {/* 3D 悬浮简历动态建模演示 */}
+        <Resume3DShowcase onOpenWeChat={onOpenWeChat} />
+
         <ResumeBeforeAfter onOpenWeChat={onOpenWeChat} />
+
+        {/* 3D 陪跑 7 大核心服务交互舞台 */}
+        <Coaching3DShowcase onOpenWeChat={onOpenWeChat} />
 
         {/* 陪跑 7 大服务缩略总览 + Offer 战绩 */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <div className="lg:col-span-7 bg-white rounded-[28px] p-6 shadow-[0_4px_24px_rgba(0,0,0,0.04)] flex flex-col justify-between">
+          <div className="lg:col-span-7 card-3d-light rounded-[28px] p-6 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between gap-2 mb-3">
                 <p className="text-[11px] font-semibold text-[#0071E3] uppercase tracking-wide">
@@ -343,7 +356,7 @@ export function HomePage({ onOpenWeChat }: HomePageProps) {
             </div>
           </div>
 
-          <div className="lg:col-span-5 bg-white rounded-[28px] p-6 shadow-[0_4px_24px_rgba(0,0,0,0.04)] flex flex-col justify-between">
+          <div className="lg:col-span-5 card-3d-light rounded-[28px] p-6 flex flex-col justify-between">
             <div>
               <p className="text-[11px] font-semibold text-[#86868B] uppercase tracking-wide mb-1">
                 Student Offers

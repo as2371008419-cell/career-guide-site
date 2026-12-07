@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Check, AlertCircle, Sparkles, ArrowRight, RotateCcw } from 'lucide-react';
 import { RESUME_HEALTH_CHECKS, RESUME_OPTIMIZATION_SOP } from '../data/coaching';
 import { ResumeBeforeAfter } from '../components/ResumeBeforeAfter';
+import { Resume3DShowcase } from '../components/Resume3DShowcase';
 
 interface ResumeLabPageProps {
   onOpenWeChat: (source?: string, keyword?: string) => void;
@@ -41,18 +42,21 @@ export function ResumeLabPage({ onOpenWeChat }: ResumeLabPageProps) {
   return (
     <div className="space-y-12 sm:space-y-16">
       {/* 头部双色大标题 */}
-      <section className="pt-2">
+      <section className="pt-2 space-y-6">
         <h1 className="text-3xl sm:text-[40px] font-semibold tracking-tight leading-tight text-[#1D1D1F]">
           简历优化实验室。
           <span className="text-[#6E6E73]">
-            先做 30 秒 HR 红线体检，再看普通经历怎么逐字改出高回复率。
+            3D 动态演示简历重构前后效果，再做 10 项 HR 初筛体检打分。
           </span>
         </h1>
+
+        {/* 3D 悬浮简历建模动态对比舞台 */}
+        <Resume3DShowcase onOpenWeChat={onOpenWeChat} />
       </section>
 
       {/* 模块 1：10 项 HR 筛查红线体检打分器（拉日活 + 激发精修转化） */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div className="lg:col-span-7 bg-white rounded-[28px] p-5 sm:p-7 shadow-[0_4px_24px_rgba(0,0,0,0.04)]">
+        <div className="lg:col-span-7 card-3d-light rounded-[28px] p-5 sm:p-7">
           <div className="flex items-center justify-between gap-2 mb-4">
             <div>
               <p className="text-xs font-semibold text-[#0071E3]">交互式简历自测</p>
@@ -117,7 +121,7 @@ export function ResumeLabPage({ onOpenWeChat }: ResumeLabPageProps) {
         </div>
 
         {/* 右侧实时诊断结果卡（吸顶） */}
-        <div className="lg:col-span-5 lg:sticky lg:top-20 bg-[#1D1D1F] text-white rounded-[28px] p-6 sm:p-7 shadow-[0_12px_32px_rgba(0,0,0,0.12)] space-y-5">
+        <div className="lg:col-span-5 lg:sticky lg:top-20 card-3d-dark text-white rounded-[28px] p-6 sm:p-7 space-y-5">
           <div>
             <span className="text-xs font-semibold text-[#2997FF]">HR 初筛通过力实时评分</span>
             <div className="mt-2 flex items-baseline gap-2">
