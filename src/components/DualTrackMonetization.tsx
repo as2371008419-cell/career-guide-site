@@ -193,9 +193,9 @@ export function DualTrackMonetization({
         </Tilt3DCard>
       </div>
 
-      {/* Apple 极简 FAQ */}
+      {/* Apple 液态玻璃 FAQ */}
       {showFaq && (
-        <div className="bg-white rounded-[24px] p-5 sm:p-6 shadow-[0_4px_24px_rgba(0,0,0,0.04)]">
+        <div className="card-3d-light rounded-[24px] p-5 sm:p-6">
           <p className="text-xs font-semibold text-[#86868B] tracking-wide mb-3">
             透明规则与常见问题
           </p>

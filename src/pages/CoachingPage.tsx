@@ -103,7 +103,7 @@ export function CoachingPage({ onOpenWeChat }: CoachingPageProps) {
           </span>
         </h2>
 
-        <div className="bg-white rounded-[28px] p-5 sm:p-7 shadow-[0_4px_24px_rgba(0,0,0,0.04)] overflow-x-auto">
+        <div className="card-3d-light rounded-[28px] p-5 sm:p-7 overflow-x-auto">
           <table className="w-full min-w-[600px] text-left border-collapse">
             <thead>
               <tr className="border-b border-black/10">
@@ -142,7 +142,7 @@ export function CoachingPage({ onOpenWeChat }: CoachingPageProps) {
           {OFFER_WALL.map((offer) => (
             <div
               key={offer.id}
-              className="bg-white rounded-[24px] p-6 shadow-[0_4px_24px_rgba(0,0,0,0.04)] flex flex-col justify-between gap-4"
+              className="card-3d-light rounded-[24px] p-6 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between gap-4"
             >
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">

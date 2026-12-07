@@ -132,8 +132,8 @@ export function Resource3DShowcase({ onOpenWeChat }: Resource3DShowcaseProps) {
                 style={{ transform: 'translateZ(-9px) translateX(5px) translateY(5px) scale(0.98)' }}
               />
 
-              {/* 主封面实体手册卡 */}
-              <div className="relative rounded-[22px] bg-white text-[#1D1D1F] p-5 shadow-[0_24px_56px_rgba(0,0,0,0.45)] ring-1 ring-white/40">
+              {/* 主封面 Apple 液态玻璃手册卡 */}
+              <div className="relative rounded-[22px] bg-white/80 backdrop-blur-2xl text-[#1D1D1F] p-5 shadow-[inset_0_1.5px_0_rgba(255,255,255,0.98),0_24px_56px_rgba(0,0,0,0.42)] border border-white/80">
                 <div className="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-black/5">
                   <span className="text-[10px] font-semibold text-[#0071E3] bg-[#0071E3]/10 px-2.5 py-0.5 rounded-full">
                     {current.formatBadge}

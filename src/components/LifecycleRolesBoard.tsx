@@ -118,8 +118,8 @@ export function LifecycleRolesBoard() {
                 }}
                 className={`shrink-0 min-h-[44px] px-4 rounded-full text-xs sm:text-sm font-medium transition-all ${
                   active
-                    ? 'bg-[#1D1D1F] text-white shadow-[0_4px_12px_rgba(0,0,0,0.12)]'
-                    : 'bg-white text-[#6E6E73] hover:text-[#1D1D1F] shadow-[0_2px_10px_rgba(0,0,0,0.03)]'
+                    ? 'bg-[#1D1D1F]/90 backdrop-blur-md text-white shadow-[0_6px_16px_rgba(0,0,0,0.18)] border border-white/15'
+                    : 'glass-pill text-[#6E6E73] hover:text-[#1D1D1F]'
                 }`}
               >
                 {btn.label}
@@ -137,8 +137,8 @@ export function LifecycleRolesBoard() {
         </div>
       ) : (
         <>
-          {/* 移动端分段吸顶阶段 Tab（< lg） */}
-          <div className="lg:hidden sticky top-12 z-20 -mx-4 px-4 py-2 bg-[#F5F5F7]/90 backdrop-blur-md border-b border-black/5">
+          {/* 移动端 Apple 液态玻璃分段吸顶阶段 Tab（< lg） */}
+          <div className="lg:hidden sticky top-12 z-20 -mx-4 px-4 py-2 glass-chrome border-b border-white/70">
             <div className="flex gap-1.5 overflow-x-auto scrollbar-none">
               <button
                 type="button"

@@ -180,7 +180,7 @@ export function ResumeLabPage({ onOpenWeChat }: ResumeLabPageProps) {
           {RESUME_OPTIMIZATION_SOP.map((s) => (
             <div
               key={s.step}
-              className="bg-white rounded-[24px] p-5 sm:p-6 shadow-[0_4px_24px_rgba(0,0,0,0.04)]"
+              className="card-3d-light rounded-[24px] p-5 sm:p-6 hover:-translate-y-1 transition-all duration-300"
             >
               <span className="text-xs font-semibold text-[#0071E3] tabular-nums">
                 STEP {s.step}

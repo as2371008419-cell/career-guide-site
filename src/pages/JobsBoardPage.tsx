@@ -140,7 +140,7 @@ export function JobsBoardPage({ onOpenWeChat }: JobsBoardPageProps) {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="搜公司名、城市（深圳/杭州/上海）或岗位（海外投放/产品/测试）..."
-              className="w-full min-h-[46px] pl-11 pr-4 rounded-full bg-white text-sm text-[#1D1D1F] placeholder:text-[#86868B] shadow-[0_2px_12px_rgba(0,0,0,0.04)] focus:outline-none focus:ring-2 focus:ring-[#0071E3]"
+              className="w-full min-h-[46px] pl-11 pr-4 rounded-full glass-pill text-sm text-[#1D1D1F] placeholder:text-[#86868B] focus:outline-none focus:ring-2 focus:ring-[#0071E3]"
             />
           </div>
 
@@ -178,8 +178,8 @@ export function JobsBoardPage({ onOpenWeChat }: JobsBoardPageProps) {
                   onClick={() => setCategory(cat)}
                   className={`shrink-0 min-h-[40px] px-4 rounded-full text-xs sm:text-sm font-medium transition-all ${
                     active
-                      ? 'bg-[#1D1D1F] text-white'
-                      : 'bg-white text-[#6E6E73] hover:text-[#1D1D1F] shadow-[0_2px_10px_rgba(0,0,0,0.03)]'
+                      ? 'bg-[#1D1D1F]/90 backdrop-blur-md text-white border border-white/15 shadow-[0_6px_16px_rgba(0,0,0,0.16)]'
+                      : 'glass-pill text-[#6E6E73] hover:text-[#1D1D1F]'
                   }`}
                 >
                   {cat}

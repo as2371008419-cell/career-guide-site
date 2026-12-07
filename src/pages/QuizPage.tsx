@@ -196,8 +196,8 @@ export function QuizPage({ onOpenWeChat }: QuizPageProps) {
                   onClick={() => handleSelectOption(qId, opt.id)}
                   className={`w-full text-left rounded-[20px] p-4 sm:p-5 min-h-[60px] transition-all duration-200 flex items-center justify-between gap-3 group ${
                     selected
-                      ? 'bg-[#0071E3]/[0.08] ring-2 ring-[#0071E3]'
-                      : 'bg-[#F5F5F7] hover:bg-[#ECECF0]'
+                      ? 'bg-[#0071E3]/[0.12] backdrop-blur-md ring-2 ring-[#0071E3]'
+                      : 'glass-panel hover:bg-white/85 hover:-translate-y-0.5'
                   }`}
                 >
                   <div className="min-w-0">
@@ -365,12 +365,12 @@ export function QuizPage({ onOpenWeChat }: QuizPageProps) {
             </Tilt3DCard>
           )}
 
-          {/* 最匹配 Top 1 大卡片 */}
+          {/* 最匹配 Top 1 3D 玻璃大卡片 */}
           <div
-            className={`rounded-[28px] p-6 sm:p-8 shadow-[0_12px_32px_rgba(0,0,0,0.08)] space-y-5 ${
+            className={`rounded-[28px] p-6 sm:p-8 space-y-5 ${
               activeTop1.isFeaturedCoaching
-                ? 'bg-[#1D1D1F] text-white'
-                : 'bg-white text-[#1D1D1F]'
+                ? 'card-3d-dark text-white'
+                : 'card-3d-light text-[#1D1D1F]'
             }`}
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -446,7 +446,7 @@ export function QuizPage({ onOpenWeChat }: QuizPageProps) {
 
           {/* 智能商业化分流 CTA：优先识别实习生 -> 推荐 ¥699 实习陪跑；否则按是否命中 4 大高光岗分流 */}
           {isInternTarget ? (
-            <div className="bg-white rounded-[24px] p-6 shadow-[0_4px_24px_rgba(0,0,0,0.04)] space-y-4">
+            <div className="card-3d-light rounded-[24px] p-6 space-y-4">
               <div>
                 <p className="text-xs font-semibold text-[#0071E3]">在读生专属破局推荐</p>
                 <h3 className="text-lg font-semibold text-[#1D1D1F] mt-0.5">
@@ -484,7 +484,7 @@ export function QuizPage({ onOpenWeChat }: QuizPageProps) {
               </div>
             </div>
           ) : activeTop1.isFeaturedCoaching ? (
-            <div className="bg-white rounded-[24px] p-6 shadow-[0_4px_24px_rgba(0,0,0,0.04)] space-y-4">
+            <div className="card-3d-light rounded-[24px] p-6 space-y-4">
               <div>
                 <p className="text-xs font-semibold text-[#0071E3]">主理人一线深耕方向</p>
                 <h3 className="text-lg font-semibold text-[#1D1D1F] mt-0.5">
@@ -519,7 +519,7 @@ export function QuizPage({ onOpenWeChat }: QuizPageProps) {
               </div>
             </div>
           ) : (
-            <div className="bg-white rounded-[24px] p-6 shadow-[0_4px_24px_rgba(0,0,0,0.04)] space-y-4">
+            <div className="card-3d-light rounded-[24px] p-6 space-y-4">
               <div>
                 <p className="text-xs font-semibold text-[#0071E3]">高效备考组合推荐</p>
                 <h3 className="text-lg font-semibold text-[#1D1D1F] mt-0.5">
@@ -562,7 +562,7 @@ export function QuizPage({ onOpenWeChat }: QuizPageProps) {
                 <Link
                   key={alt.slug}
                   to={`/role/${alt.slug}`}
-                  className="bg-white rounded-[22px] p-5 shadow-[0_4px_24px_rgba(0,0,0,0.04)] hover:scale-[1.015] transition-all flex flex-col justify-between gap-3"
+                  className="card-3d-light rounded-[22px] p-5 hover:scale-[1.015] transition-all flex flex-col justify-between gap-3"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-2">

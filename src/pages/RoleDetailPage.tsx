@@ -102,8 +102,8 @@ export function RoleDetailPage({ onOpenWeChat }: RoleDetailPageProps) {
                 to={`/role/${item.slug}`}
                 className={`shrink-0 min-h-[42px] px-3.5 rounded-full text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 transition-all ${
                   active
-                    ? 'bg-[#1D1D1F] text-white shadow-[0_4px_14px_rgba(0,0,0,0.12)]'
-                    : 'bg-white text-[#6E6E73] hover:text-[#1D1D1F] shadow-[0_2px_10px_rgba(0,0,0,0.03)]'
+                    ? 'bg-[#1D1D1F]/90 backdrop-blur-md text-white shadow-[0_6px_16px_rgba(0,0,0,0.18)] border border-white/15'
+                    : 'glass-pill text-[#6E6E73] hover:text-[#1D1D1F]'
                 }`}
               >
                 <RoleIcon name={item.iconName} className="w-3.5 h-3.5 shrink-0" />
@@ -117,8 +117,8 @@ export function RoleDetailPage({ onOpenWeChat }: RoleDetailPageProps) {
         </div>
       </div>
 
-      {/* iOS 风格毛玻璃分段吸顶条 */}
-      <div className="sticky top-12 z-30 -mx-4 px-4 py-2.5 bg-[#F5F5F7]/85 backdrop-blur-md border-b border-black/5">
+      {/* Apple 液态玻璃分段吸顶条 */}
+      <div className="sticky top-12 z-30 -mx-4 px-4 py-2.5 glass-chrome border-b border-white/70">
         <div className="max-w-5xl mx-auto p-1 bg-black/[0.05] rounded-full grid grid-cols-4 gap-1">
           {anchorLinks.map((link) => (
             <a
@@ -242,7 +242,7 @@ export function RoleDetailPage({ onOpenWeChat }: RoleDetailPageProps) {
             {immersive.typicalDay.map((slot, idx) => (
               <div
                 key={slot.time}
-                className="flex items-start gap-3.5 sm:gap-4 rounded-2xl bg-[#F5F5F7] p-4"
+                className="flex items-start gap-3.5 sm:gap-4 rounded-2xl glass-panel p-4"
               >
                 <div className="shrink-0 w-14 text-center">
                   <span className="inline-block text-xs font-bold text-[#0071E3] bg-white px-2 py-1 rounded-lg tabular-nums shadow-[0_1px_4px_rgba(0,0,0,0.04)]">
@@ -262,12 +262,12 @@ export function RoleDetailPage({ onOpenWeChat }: RoleDetailPageProps) {
         </div>
 
         {/* 核心日常 3 件事 + 核心考核 KPI */}
-        <div className="bg-white rounded-[28px] p-5 sm:p-7 shadow-[0_4px_24px_rgba(0,0,0,0.04)] space-y-6">
+        <div className="card-3d-light rounded-[28px] p-5 sm:p-7 space-y-6">
           <div>
             <p className="text-xs font-semibold text-[#86868B] mb-3">核心日常 3 件事（拒绝官话）</p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {role.dailyTasks.map((task, idx) => (
-                <div key={task.title} className="rounded-2xl bg-[#F5F5F7] p-4 sm:p-5 space-y-2">
+                <div key={task.title} className="rounded-2xl glass-panel p-4 sm:p-5 space-y-2">
                   <span className="text-xs font-semibold text-[#0071E3] tabular-nums">
                     0{idx + 1}
                   </span>
@@ -286,7 +286,7 @@ export function RoleDetailPage({ onOpenWeChat }: RoleDetailPageProps) {
             <p className="text-xs font-semibold text-[#86868B] mb-3">老板最看重的核心考核 KPI</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {role.kpis.map((kpi) => (
-                <div key={kpi.name} className="rounded-2xl bg-[#F5F5F7] p-4">
+                <div key={kpi.name} className="rounded-2xl glass-panel p-4">
                   <div className="text-sm font-semibold text-[#1D1D1F]">{kpi.name}</div>
                   <p className="text-xs text-[#6E6E73] mt-1 leading-relaxed">{kpi.meaning}</p>
                 </div>
@@ -297,7 +297,7 @@ export function RoleDetailPage({ onOpenWeChat }: RoleDetailPageProps) {
 
         {/* 行业红利点 vs 真实劝退点 */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div className="bg-white rounded-[24px] p-5 sm:p-6 shadow-[0_4px_24px_rgba(0,0,0,0.04)]">
+          <div className="card-3d-light rounded-[24px] p-5 sm:p-6">
             <p className="text-xs font-semibold text-[#0071E3] mb-1">行业红利点</p>
             <h3 className="text-lg font-semibold text-[#1D1D1F] mb-4">为什么值得入行</h3>
             <ul className="space-y-3">
@@ -313,7 +313,7 @@ export function RoleDetailPage({ onOpenWeChat }: RoleDetailPageProps) {
             </ul>
           </div>
 
-          <div className="bg-white rounded-[24px] p-5 sm:p-6 shadow-[0_4px_24px_rgba(0,0,0,0.04)]">
+          <div className="card-3d-light rounded-[24px] p-5 sm:p-6">
             <p className="text-xs font-semibold text-[#86868B] mb-1">反滤镜 · 真实劝退点</p>
             <h3 className="text-lg font-semibold text-[#1D1D1F] mb-4">入行前必须知道的坑</h3>
             <ul className="space-y-3">
@@ -339,13 +339,13 @@ export function RoleDetailPage({ onOpenWeChat }: RoleDetailPageProps) {
         </h2>
 
         {/* 5 年晋升路线图 */}
-        <div className="bg-white rounded-[24px] p-5 sm:p-6 shadow-[0_4px_24px_rgba(0,0,0,0.04)]">
+        <div className="card-3d-light rounded-[24px] p-5 sm:p-6">
           <p className="text-xs font-semibold text-[#86868B] mb-3">典型晋升与涨薪阶梯</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             {immersive.careerPath.map((node, idx) => (
               <div
                 key={node}
-                className="rounded-2xl bg-[#F5F5F7] p-3.5 flex flex-col justify-between"
+                className="rounded-2xl glass-panel p-3.5 flex flex-col justify-between"
               >
                 <span className="text-[11px] font-semibold text-[#0071E3] tabular-nums">
                   STAGE 0{idx + 1}
@@ -388,7 +388,7 @@ export function RoleDetailPage({ onOpenWeChat }: RoleDetailPageProps) {
           {immersive.learningRoadmap.map((phase) => (
             <div
               key={phase.week}
-              className="bg-white rounded-[24px] p-5 shadow-[0_4px_24px_rgba(0,0,0,0.04)] space-y-2"
+              className="card-3d-light rounded-[24px] p-5 space-y-2"
             >
               <span className="text-xs font-semibold text-[#0071E3]">{phase.week}</span>
               <h3 className="text-base font-semibold text-[#1D1D1F]">{phase.title}</h3>
@@ -400,7 +400,7 @@ export function RoleDetailPage({ onOpenWeChat }: RoleDetailPageProps) {
         </div>
 
         {/* 必会硬技能标签云 */}
-        <div className="bg-white rounded-[24px] p-5 sm:p-6 shadow-[0_4px_24px_rgba(0,0,0,0.04)]">
+        <div className="card-3d-light rounded-[24px] p-5 sm:p-6">
           <p className="text-xs font-semibold text-[#86868B] mb-3">必会硬技能与工具</p>
           <div className="flex flex-wrap gap-2">
             {role.hardSkills.map((skill) => (
@@ -415,7 +415,7 @@ export function RoleDetailPage({ onOpenWeChat }: RoleDetailPageProps) {
         </div>
 
         {/* Apple Reminders 极简圆圈勾选清单 */}
-        <div className="bg-white rounded-[28px] p-5 sm:p-7 shadow-[0_4px_24px_rgba(0,0,0,0.04)]">
+        <div className="card-3d-light rounded-[28px] p-5 sm:p-7">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
             <div>
               <h3 className="text-lg font-semibold text-[#1D1D1F] tracking-tight">
@@ -514,7 +514,7 @@ export function RoleDetailPage({ onOpenWeChat }: RoleDetailPageProps) {
           </button>
         </div>
 
-        <div className="bg-white rounded-[28px] px-5 sm:px-7 py-2 shadow-[0_4px_24px_rgba(0,0,0,0.04)] divide-y divide-black/5">
+        <div className="card-3d-light rounded-[28px] px-5 sm:px-7 py-2 divide-y divide-black/5">
           {role.interviewQuestions.map((q) => {
             const isOpen = openQIds.includes(q.id);
             return (
@@ -546,12 +546,12 @@ export function RoleDetailPage({ onOpenWeChat }: RoleDetailPageProps) {
 
                 {isOpen && (
                   <div className="pb-5 pl-7 space-y-3">
-                    <div className="rounded-2xl bg-[#F5F5F7] p-4">
+                    <div className="rounded-2xl glass-panel p-4">
                       <p className="text-[11px] font-semibold text-[#86868B] mb-1">面试官考察意图</p>
                       <p className="text-xs sm:text-sm text-[#6E6E73] leading-relaxed">{q.intent}</p>
                     </div>
 
-                    <div className="rounded-2xl bg-[#F5F5F7] p-4">
+                    <div className="rounded-2xl glass-panel p-4">
                       <p className="text-[11px] font-semibold text-[#0071E3] mb-1">高分答题框架</p>
                       <p className="text-xs sm:text-sm text-[#1D1D1F] leading-relaxed">
                         {q.framework}

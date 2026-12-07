@@ -92,7 +92,7 @@ export function HomePage({ onOpenWeChat }: HomePageProps) {
               to="/resume-lab"
               className="group w-[90px] sm:w-[100px] flex flex-col items-center text-center gap-2 py-2.5 px-1.5 rounded-2xl hover:bg-white/80 transition-colors"
             >
-              <div className="w-12 h-12 rounded-2xl bg-white shadow-[0_4px_16px_rgba(0,0,0,0.05)] flex items-center justify-center text-[#0071E3] group-hover:scale-105 transition-all">
+              <div className="w-12 h-12 rounded-2xl glass-pill flex items-center justify-center text-[#0071E3] group-hover:scale-105 transition-all">
                 <ClipboardCheck className="w-5 h-5" />
               </div>
               <span className="text-xs font-medium text-[#1D1D1F] group-hover:text-[#0071E3] leading-tight">
@@ -104,7 +104,7 @@ export function HomePage({ onOpenWeChat }: HomePageProps) {
               to="/coaching"
               className="group w-[90px] sm:w-[100px] flex flex-col items-center text-center gap-2 py-2.5 px-1.5 rounded-2xl hover:bg-white/80 transition-colors"
             >
-              <div className="w-12 h-12 rounded-2xl bg-white shadow-[0_4px_16px_rgba(0,0,0,0.05)] flex items-center justify-center text-[#1D1D1F] group-hover:text-[#0071E3] group-hover:scale-105 transition-all">
+              <div className="w-12 h-12 rounded-2xl glass-pill flex items-center justify-center text-[#1D1D1F] group-hover:text-[#0071E3] group-hover:scale-105 transition-all">
                 <ShieldCheck className="w-5 h-5" />
               </div>
               <span className="text-xs font-medium text-[#1D1D1F] group-hover:text-[#0071E3] leading-tight">
@@ -118,7 +118,7 @@ export function HomePage({ onOpenWeChat }: HomePageProps) {
                 to={`/role/${role.slug}`}
                 className="group w-[90px] sm:w-[100px] flex flex-col items-center text-center gap-2 py-2.5 px-1.5 rounded-2xl hover:bg-white/80 transition-colors"
               >
-                <div className="w-12 h-12 rounded-2xl bg-white shadow-[0_4px_16px_rgba(0,0,0,0.05)] flex items-center justify-center text-[#1D1D1F] group-hover:text-[#0071E3] group-hover:scale-105 transition-all">
+                <div className="w-12 h-12 rounded-2xl glass-pill flex items-center justify-center text-[#1D1D1F] group-hover:text-[#0071E3] group-hover:scale-105 transition-all">
                   <RoleIcon name={role.iconName} className="w-5 h-5" />
                 </div>
                 <span className="text-xs font-medium text-[#1D1D1F] group-hover:text-[#0071E3] leading-tight">
@@ -131,7 +131,7 @@ export function HomePage({ onOpenWeChat }: HomePageProps) {
               to="/resources"
               className="group w-[90px] sm:w-[100px] flex flex-col items-center text-center gap-2 py-2.5 px-1.5 rounded-2xl hover:bg-white/80 transition-colors"
             >
-              <div className="w-12 h-12 rounded-2xl bg-white shadow-[0_4px_16px_rgba(0,0,0,0.05)] flex items-center justify-center text-[#0071E3] group-hover:scale-105 transition-all">
+              <div className="w-12 h-12 rounded-2xl glass-pill flex items-center justify-center text-[#0071E3] group-hover:scale-105 transition-all">
                 <FolderDown className="w-5 h-5" />
               </div>
               <span className="text-xs font-medium text-[#1D1D1F] group-hover:text-[#0071E3] leading-tight">
@@ -144,7 +144,7 @@ export function HomePage({ onOpenWeChat }: HomePageProps) {
               onClick={() => onOpenWeChat('首页快捷货架-简历精修', '【简历精修】')}
               className="group w-[90px] sm:w-[100px] flex flex-col items-center text-center gap-2 py-2.5 px-1.5 rounded-2xl hover:bg-white/80 transition-colors"
             >
-              <div className="w-12 h-12 rounded-2xl bg-white shadow-[0_4px_16px_rgba(0,0,0,0.05)] flex items-center justify-center text-[#1D1D1F] group-hover:text-[#0071E3] group-hover:scale-105 transition-all">
+              <div className="w-12 h-12 rounded-2xl glass-pill flex items-center justify-center text-[#1D1D1F] group-hover:text-[#0071E3] group-hover:scale-105 transition-all">
                 <FileEdit className="w-5 h-5" />
               </div>
               <span className="text-xs font-medium text-[#1D1D1F] group-hover:text-[#0071E3] leading-tight">
@@ -340,7 +340,7 @@ export function HomePage({ onOpenWeChat }: HomePageProps) {
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {COACHING_7_SERVICES.map((item) => (
-                  <div key={item.num} className="rounded-2xl bg-[#F5F5F7] p-3.5">
+                  <div key={item.num} className="rounded-2xl glass-panel p-3.5">
                     <span className="text-[11px] font-semibold text-[#0071E3] tabular-nums">
                       {item.num}
                     </span>
@@ -366,7 +366,7 @@ export function HomePage({ onOpenWeChat }: HomePageProps) {
               </h3>
               <div className="space-y-3">
                 {OFFER_WALL.slice(0, 3).map((offer) => (
-                  <div key={offer.id} className="rounded-2xl bg-[#F5F5F7] p-3.5">
+                  <div key={offer.id} className="rounded-2xl glass-panel p-3.5">
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-[11px] text-[#6E6E73]">{offer.eduTag}</span>
                       <span className="text-xs font-semibold text-[#0071E3] tabular-nums">

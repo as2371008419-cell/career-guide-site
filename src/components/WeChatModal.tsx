@@ -71,9 +71,9 @@ export function WeChatModal({ open, source, keyword, onClose }: WeChatModalProps
         </div>
       )}
 
-      {/* iOS Sheet / 居中毛玻璃卡片 */}
+      {/* visionOS 液态毛玻璃 Sheet / 居中玻璃卡片 */}
       <div
-        className="w-full sm:max-w-[400px] bg-white/95 backdrop-blur-xl rounded-t-[28px] sm:rounded-[28px] shadow-[0_24px_60px_rgba(0,0,0,0.18)] overflow-hidden max-h-[92vh] overflow-y-auto"
+        className="w-full sm:max-w-[400px] bg-white/80 backdrop-blur-3xl border border-white/80 rounded-t-[28px] sm:rounded-[28px] shadow-[inset_0_1.5px_0_rgba(255,255,255,0.95),0_28px_64px_rgba(15,23,42,0.24)] overflow-hidden max-h-[92vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         {/* 手机端 iOS Sheet 顶部拖拽指示条 */}

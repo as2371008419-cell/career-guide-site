@@ -184,12 +184,12 @@ export function Resume3DShowcase({ onOpenWeChat }: Resume3DShowcaseProps) {
                 style={{ transform: 'translateZ(-14px) translateY(8px) scale(0.97)' }}
               />
 
-              {/* 主简历 A4 卡片 */}
+              {/* 主简历 A4 苹果液态玻璃悬浮片 */}
               <div
-                className={`relative overflow-hidden rounded-[22px] p-4 sm:p-5 transition-all duration-500 ${
+                className={`relative overflow-hidden rounded-[22px] p-4 sm:p-5 backdrop-blur-2xl transition-all duration-500 ${
                   isAfter
-                    ? 'bg-white text-[#1D1D1F] shadow-[0_24px_60px_rgba(0,113,227,0.32)] ring-2 ring-[#2997FF]/60'
-                    : 'bg-[#ECECEF] text-[#48484A] shadow-[0_20px_50px_rgba(0,0,0,0.45)] ring-1 ring-rose-400/50'
+                    ? 'bg-white/82 text-[#1D1D1F] shadow-[inset_0_1.5px_0_rgba(255,255,255,0.98),0_24px_60px_rgba(0,113,227,0.34)] ring-1 ring-white/80'
+                    : 'bg-white/65 text-[#48484A] shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_20px_50px_rgba(0,0,0,0.42)] ring-1 ring-rose-300/60'
                 }`}
               >
                 {/* 激光重构扫描光束动画 */}

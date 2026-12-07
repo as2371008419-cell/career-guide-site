@@ -102,7 +102,7 @@ export function ServicesSection({ onOpenWeChat, showFaq = true }: ServicesSectio
 
       {/* Apple 经典极简小号灰字注脚 FAQ */}
       {showFaq && (
-        <div className="bg-white rounded-[24px] p-5 sm:p-6 shadow-[0_4px_24px_rgba(0,0,0,0.04)]">
+        <div className="card-3d-light rounded-[24px] p-5 sm:p-6">
           <p className="text-xs font-semibold text-[#86868B] tracking-wide mb-3">
             透明说明与常见问题
           </p>

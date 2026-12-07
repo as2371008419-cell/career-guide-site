@@ -27,7 +27,7 @@ export function Navbar({ onOpenWeChat }: NavbarProps) {
   };
 
   return (
-    <header className="sticky top-0 z-40 h-12 bg-[#F5F5F7]/80 backdrop-blur-md border-b border-black/5">
+    <header className="sticky top-0 z-40 h-12 glass-chrome border-b border-white/70">
       <div className="max-w-5xl mx-auto px-4 h-full flex items-center justify-between gap-2">
         <Link
           to="/"
@@ -92,9 +92,9 @@ export function Navbar({ onOpenWeChat }: NavbarProps) {
         </div>
       </div>
 
-      {/* 移动端毛玻璃下拉菜单 */}
+      {/* 移动端 Apple 液态玻璃下拉菜单 */}
       {menuOpen && (
-        <div className="md:hidden bg-[#F5F5F7]/95 backdrop-blur-xl border-b border-black/5 px-5 py-4 shadow-[0_12px_32px_rgba(0,0,0,0.08)]">
+        <div className="md:hidden bg-white/80 backdrop-blur-3xl border-b border-white/80 px-5 py-4 shadow-[0_18px_40px_rgba(15,23,42,0.12)]">
           <div className="flex flex-col divide-y divide-black/5">
             <Link
               to="/"
