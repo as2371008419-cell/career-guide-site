@@ -2,6 +2,7 @@ import { ROLES_PART_1 } from './rolesPart1';
 import { ROLES_PART_2 } from './rolesPart2';
 import { ROLES_PART_3 } from './rolesPart3';
 import { ROLES_PART_4 } from './rolesPart4';
+import { ROLES_PART_5 } from './rolesPart5';
 
 export type LifecycleStage = 'product-tech' | 'growth' | 'operations' | 'monetization';
 
@@ -17,7 +18,13 @@ export type RoleIconName =
   | 'Megaphone'
   | 'MessageSquareHeart'
   | 'Sparkles'
-  | 'Briefcase';
+  | 'Briefcase'
+  | 'ShieldCheck'
+  | 'PenTool'
+  | 'GanttChartSquare'
+  | 'Flame'
+  | 'Video'
+  | 'HeartHandshake';
 
 export interface StageMeta {
   id: LifecycleStage;
@@ -31,30 +38,30 @@ export const LIFECYCLE_STAGES: StageMeta[] = [
   {
     id: 'product-tech',
     stepNo: '01',
-    shortTitle: '01 产研',
+    shortTitle: '01 产研设计',
     title: '阶段 01 · 产研设计',
-    subtitle: '把产品做出来',
+    subtitle: '把产品做出来与保质量',
   },
   {
     id: 'growth',
     stepNo: '02',
-    shortTitle: '02 增长',
+    shortTitle: '02 增长获客',
     title: '阶段 02 · 增长获客',
     subtitle: '把流量买进来 / 引过来',
   },
   {
     id: 'operations',
     stepNo: '03',
-    shortTitle: '03 运营',
+    shortTitle: '03 运营转化',
     title: '阶段 03 · 运营转化',
     subtitle: '把用户留住 / 卖货变现',
   },
   {
     id: 'monetization',
     stepNo: '04',
-    shortTitle: '04 变现',
+    shortTitle: '04 商业变现',
     title: '阶段 04 · 商业变现',
-    subtitle: '把收入与大单做起来',
+    subtitle: '把大单与复购做起来',
   },
 ];
 
@@ -101,11 +108,8 @@ export interface RoleData {
   entrySalaryBadge: string;
   iconName: RoleIconName;
   stage: LifecycleStage;
-  /** 主理人一线深耕、支持 1v1 垂类陪跑的 4 大核心高光岗 */
   isFeaturedCoaching: boolean;
-  /** 兼容字段 */
   coachingAvailable: boolean;
-  /** 是否适合零实习/跨专业同学快速入门 */
   zeroInternFriendly: boolean;
   heroSummary: string;
   dailyTasks: DailyTask[];
@@ -124,6 +128,7 @@ export const ROLES: RoleData[] = [
   ...ROLES_PART_1,
   ...ROLES_PART_2,
   ...ROLES_PART_4,
+  ...ROLES_PART_5,
 ];
 
 export const FEATURED_ROLES: RoleData[] = ROLES.filter((r) => r.isFeaturedCoaching);
@@ -133,7 +138,6 @@ export function getRoleBySlug(slug?: string): RoleData | undefined {
 }
 
 export function getRolesByStage(stage: LifecycleStage): RoleData[] {
-  // 同阶段内把主理人深耕高光岗置顶展示
   return ROLES.filter((r) => r.stage === stage).sort(
     (a, b) => Number(b.isFeaturedCoaching) - Number(a.isFeaturedCoaching)
   );

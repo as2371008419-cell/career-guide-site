@@ -13,12 +13,12 @@ export function Navbar({ onOpenWeChat }: NavbarProps) {
   const location = useLocation();
 
   const navLinks = [
-    { to: '/', label: '首页' },
-    { to: `/role/${FEATURED_ROLES[0].slug}`, label: '岗位百科', matchPrefix: '/role' },
-    { to: '/quiz', label: '30秒测岗位' },
-    { to: '/coaching', label: '辅导案例' },
+    { to: `/role/${FEATURED_ROLES[0].slug}`, label: '岗位图谱', matchPrefix: '/role' },
+    { to: '/quiz', label: 'MBTI测岗' },
+    { to: '/resume-lab', label: '简历优化' },
+    { to: '/coaching', label: '陪跑服务' },
+    { to: '/jobs', label: '校招实习库' },
     { to: '/resources', label: '免费资料' },
-    { to: '/services', label: '服务方案' },
   ];
 
   const isActive = (to: string, matchPrefix?: string) => {
@@ -68,11 +68,18 @@ export function Navbar({ onOpenWeChat }: NavbarProps) {
         {/* 移动端右侧精简入口 */}
         <div className="flex items-center gap-1 md:hidden">
           <Link
+            to="/jobs"
+            onClick={() => setMenuOpen(false)}
+            className="px-2 min-h-[44px] inline-flex items-center text-xs font-medium text-[#1D1D1F]"
+          >
+            校招库
+          </Link>
+          <Link
             to="/quiz"
             onClick={() => setMenuOpen(false)}
             className="px-2 min-h-[44px] inline-flex items-center text-xs font-medium text-[#0071E3]"
           >
-            30秒测岗
+            MBTI测岗
           </Link>
           <button
             type="button"
@@ -89,6 +96,15 @@ export function Navbar({ onOpenWeChat }: NavbarProps) {
       {menuOpen && (
         <div className="md:hidden bg-[#F5F5F7]/95 backdrop-blur-xl border-b border-black/5 px-5 py-4 shadow-[0_12px_32px_rgba(0,0,0,0.08)]">
           <div className="flex flex-col divide-y divide-black/5">
+            <Link
+              to="/"
+              onClick={() => setMenuOpen(false)}
+              className={`min-h-[44px] flex items-center text-base font-semibold ${
+                location.pathname === '/' ? 'text-[#0071E3]' : 'text-[#1D1D1F]'
+              }`}
+            >
+              首页
+            </Link>
             {navLinks.map((item) => {
               const active = isActive(item.to, item.matchPrefix);
               return (
@@ -96,7 +112,7 @@ export function Navbar({ onOpenWeChat }: NavbarProps) {
                   key={item.to}
                   to={item.to}
                   onClick={() => setMenuOpen(false)}
-                  className={`min-h-[46px] flex items-center text-base font-semibold transition-colors ${
+                  className={`min-h-[44px] flex items-center text-base font-semibold transition-colors ${
                     active ? 'text-[#0071E3]' : 'text-[#1D1D1F]'
                   }`}
                 >
@@ -104,16 +120,15 @@ export function Navbar({ onOpenWeChat }: NavbarProps) {
                 </Link>
               );
             })}
-            <button
-              type="button"
-              onClick={() => {
-                setMenuOpen(false);
-                onOpenWeChat('移动端菜单-加微信联系');
-              }}
-              className="min-h-[46px] flex items-center text-base font-semibold text-[#0071E3] text-left"
+            <Link
+              to="/services"
+              onClick={() => setMenuOpen(false)}
+              className={`min-h-[44px] flex items-center text-base font-semibold ${
+                location.pathname === '/services' ? 'text-[#0071E3]' : 'text-[#1D1D1F]'
+              }`}
             >
-              加微信联系
-            </button>
+              收费与双轨方案
+            </Link>
           </div>
 
           <div className="mt-3 pt-3 border-t border-black/5">
@@ -124,7 +139,7 @@ export function Navbar({ onOpenWeChat }: NavbarProps) {
                   key={role.slug}
                   to={`/role/${role.slug}`}
                   onClick={() => setMenuOpen(false)}
-                  className="px-3.5 min-h-[44px] rounded-2xl bg-[#1D1D1F] text-white text-xs font-medium flex items-center justify-between"
+                  className="px-3.5 min-h-[42px] rounded-2xl bg-[#1D1D1F] text-white text-xs font-medium flex items-center justify-between"
                 >
                   <span className="truncate">{role.shortName}</span>
                   <span className="text-[#2997FF]">›</span>

@@ -11,6 +11,12 @@ import {
   MessageSquareHeart,
   Sparkles,
   Briefcase,
+  ShieldCheck,
+  PenTool,
+  GanttChartSquare,
+  Flame,
+  Video,
+  HeartHandshake,
 } from 'lucide-react';
 import type { RoleIconName } from '../data/roles';
 
@@ -45,5 +51,17 @@ export function RoleIcon({ name, className = 'w-5 h-5' }: RoleIconProps) {
       return <Sparkles className={className} />;
     case 'Briefcase':
       return <Briefcase className={className} />;
+    case 'ShieldCheck':
+      return <ShieldCheck className={className} />;
+    case 'PenTool':
+      return <PenTool className={className} />;
+    case 'GanttChartSquare':
+      return <GanttChartSquare className={className} />;
+    case 'Flame':
+      return <Flame className={className} />;
+    case 'Video':
+      return <Video className={className} />;
+    case 'HeartHandshake':
+      return <HeartHandshake className={className} />;
   }
 }

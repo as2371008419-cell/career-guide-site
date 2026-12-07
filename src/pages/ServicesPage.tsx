@@ -25,7 +25,7 @@ export function ServicesPage({ onOpenWeChat }: ServicesPageProps) {
             <div>
               <p className="text-sm font-semibold text-[#1D1D1F]">还没想好自己适合哪个岗位？</p>
               <p className="text-xs text-[#6E6E73] mt-0.5">
-                花 30 秒做完 5 道选择题，系统帮你匹配最适合的互联网岗位与备考方案。
+                做一套 30 道 MBTI × 互联网职业深度测评（也支持 30 秒极速版），帮你精准锁定命定岗位与实习/秋招路径。
               </p>
             </div>
           </div>
@@ -33,7 +33,7 @@ export function ServicesPage({ onOpenWeChat }: ServicesPageProps) {
             to="/quiz"
             className="shrink-0 min-h-[44px] px-5 rounded-full bg-[#F5F5F7] hover:bg-[#E8E8ED] text-[#0071E3] text-sm font-medium inline-flex items-center justify-center gap-1 transition-colors"
           >
-            30 秒测一测
+            去测 MBTI 选岗
             <ChevronRight className="w-4 h-4" />
           </Link>
         </div>

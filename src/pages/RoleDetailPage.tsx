@@ -1,7 +1,19 @@
 import { useEffect, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
-import { Check, ChevronDown, ChevronRight, RotateCcw } from 'lucide-react';
+import {
+  Check,
+  ChevronDown,
+  ChevronRight,
+  RotateCcw,
+  Clock,
+  Lock,
+  Sparkles,
+  FolderDown,
+  ArrowRight,
+} from 'lucide-react';
 import { ROLES, getRoleBySlug } from '../data/roles';
+import { getRoleImmersiveExtra } from '../data/roleImmersive';
+import { siteConfig } from '../config/siteConfig';
 import { RoleIcon } from '../components/RoleIcon';
 import { SalaryBarChart } from '../components/SalaryBarChart';
 
@@ -38,6 +50,8 @@ export function RoleDetailPage({ onOpenWeChat }: RoleDetailPageProps) {
     return <Navigate to={`/role/${ROLES[0].slug}`} replace />;
   }
 
+  const immersive = getRoleImmersiveExtra(role);
+
   const toggleCheck = (id: string) => {
     setCheckedIds((prev) => {
       const next = prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id];
@@ -68,15 +82,15 @@ export function RoleDetailPage({ onOpenWeChat }: RoleDetailPageProps) {
   const progressPct = totalPrep > 0 ? Math.round((donePrep / totalPrep) * 100) : 0;
 
   const anchorLinks = [
-    { href: '#overview', label: '工作内容' },
+    { href: '#overview', label: '沉浸日常' },
     { href: '#salary', label: '薪资前景' },
-    { href: '#skills', label: '技能备考' },
-    { href: '#interview', label: '面试 10 题' },
+    { href: '#skills', label: '学习备考' },
+    { href: '#interview', label: '面试与资料' },
   ];
 
   return (
     <div className="space-y-8 sm:space-y-10">
-      {/* 顶部岗位横向胶囊切换 */}
+      {/* 顶部 18 岗位横向胶囊切换 */}
       <div className="-mx-4 px-4 overflow-x-auto scrollbar-none">
         <div className="flex gap-2 w-max py-0.5">
           {ROLES.map((item) => {
@@ -85,14 +99,17 @@ export function RoleDetailPage({ onOpenWeChat }: RoleDetailPageProps) {
               <Link
                 key={item.slug}
                 to={`/role/${item.slug}`}
-                className={`shrink-0 min-h-[44px] px-4 rounded-full text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 transition-all ${
+                className={`shrink-0 min-h-[42px] px-3.5 rounded-full text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 transition-all ${
                   active
                     ? 'bg-[#1D1D1F] text-white shadow-[0_4px_14px_rgba(0,0,0,0.12)]'
                     : 'bg-white text-[#6E6E73] hover:text-[#1D1D1F] shadow-[0_2px_10px_rgba(0,0,0,0.03)]'
                 }`}
               >
-                <RoleIcon name={item.iconName} className="w-4 h-4 shrink-0" />
+                <RoleIcon name={item.iconName} className="w-3.5 h-3.5 shrink-0" />
                 <span>{item.shortName}</span>
+                {item.isFeaturedCoaching && !active && (
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#0071E3]" />
+                )}
               </Link>
             );
           })}
@@ -114,7 +131,7 @@ export function RoleDetailPage({ onOpenWeChat }: RoleDetailPageProps) {
         </div>
       </div>
 
-      {/* Apple 极简头图概要卡（4 大深耕陪跑岗采用深黑反色焦点，其余 8 岗采用纯白极简卡） */}
+      {/* Apple 极简头图概要卡 */}
       <section
         className={`rounded-[28px] p-6 sm:p-8 ${
           role.isFeaturedCoaching
@@ -130,7 +147,7 @@ export function RoleDetailPage({ onOpenWeChat }: RoleDetailPageProps) {
             </span>
           ) : (
             <span className="text-xs font-semibold text-[#0071E3] bg-[#0071E3]/[0.08] px-3 py-1 rounded-full tabular-nums">
-              {role.entrySalaryBadge} · 含全岗位知识包
+              {role.entrySalaryBadge} · 含专属资料包
             </span>
           )}
         </div>
@@ -142,18 +159,72 @@ export function RoleDetailPage({ onOpenWeChat }: RoleDetailPageProps) {
         >
           {role.heroSummary}
         </p>
+
+        <div className="mt-5 flex flex-wrap gap-2.5">
+          <a
+            href="#pack-teaser"
+            className="min-h-[42px] px-4 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 transition-colors"
+          >
+            <FolderDown className="w-4 h-4" />
+            直达本岗位资料包剧透与下载
+          </a>
+          <Link
+            to="/jobs"
+            className={`min-h-[42px] px-4 rounded-full text-xs sm:text-sm font-medium inline-flex items-center gap-1 transition-colors ${
+              role.isFeaturedCoaching
+                ? 'bg-white/10 hover:bg-white/20 text-white'
+                : 'bg-[#F5F5F7] hover:bg-[#E8E8ED] text-[#1D1D1F]'
+            }`}
+          >
+            查看在招校招/实习公司
+            <ChevronRight className="w-4 h-4" />
+          </Link>
+        </div>
       </section>
 
-      {/* 模块一：工作内容与未来前景 */}
+      {/* 模块一：沉浸式工作日常（真实一天时间轴 + 核心 3 件事 + KPI + 红利/劝退点） */}
       <section id="overview" className="scroll-anchor space-y-5">
         <h2 className="text-2xl font-semibold tracking-tight text-[#1D1D1F]">
-          工作内容与前景。
-          <span className="text-[#6E6E73]">看清日常真相，不盲目入行。</span>
+          沉浸式工作实景。
+          <span className="text-[#6E6E73]">带入一线从业者的真实一天，看清值不值得入行。</span>
         </h2>
 
+        {/* 沉浸式一天时间轴 */}
+        <div className="bg-white rounded-[28px] p-5 sm:p-7 shadow-[0_4px_24px_rgba(0,0,0,0.04)]">
+          <div className="flex items-center gap-2 mb-4">
+            <Clock className="w-4 h-4 text-[#0071E3]" />
+            <p className="text-xs font-semibold text-[#0071E3]">
+              沉浸式体验 · {role.shortName} 的真实一天（09:30 – 18:30）
+            </p>
+          </div>
+
+          <div className="space-y-3.5">
+            {immersive.typicalDay.map((slot, idx) => (
+              <div
+                key={slot.time}
+                className="flex items-start gap-3.5 sm:gap-4 rounded-2xl bg-[#F5F5F7] p-4"
+              >
+                <div className="shrink-0 w-14 text-center">
+                  <span className="inline-block text-xs font-bold text-[#0071E3] bg-white px-2 py-1 rounded-lg tabular-nums shadow-[0_1px_4px_rgba(0,0,0,0.04)]">
+                    {slot.time}
+                  </span>
+                  <span className="block text-[10px] text-[#86868B] mt-1">时段 0{idx + 1}</span>
+                </div>
+                <div className="min-w-0 flex-1">
+                  <h3 className="text-sm font-semibold text-[#1D1D1F]">{slot.title}</h3>
+                  <p className="text-xs sm:text-sm text-[#6E6E73] mt-1 leading-relaxed">
+                    {slot.detail}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* 核心日常 3 件事 + 核心考核 KPI */}
         <div className="bg-white rounded-[28px] p-5 sm:p-7 shadow-[0_4px_24px_rgba(0,0,0,0.04)] space-y-6">
           <div>
-            <p className="text-xs font-semibold text-[#86868B] mb-3">核心日常 3 件事</p>
+            <p className="text-xs font-semibold text-[#86868B] mb-3">核心日常 3 件事（拒绝官话）</p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {role.dailyTasks.map((task, idx) => (
                 <div key={task.title} className="rounded-2xl bg-[#F5F5F7] p-4 sm:p-5 space-y-2">
@@ -172,7 +243,7 @@ export function RoleDetailPage({ onOpenWeChat }: RoleDetailPageProps) {
           </div>
 
           <div className="pt-5 border-t border-black/5">
-            <p className="text-xs font-semibold text-[#86868B] mb-3">核心考核 KPI</p>
+            <p className="text-xs font-semibold text-[#86868B] mb-3">老板最看重的核心考核 KPI</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {role.kpis.map((kpi) => (
                 <div key={kpi.name} className="rounded-2xl bg-[#F5F5F7] p-4">
@@ -220,13 +291,31 @@ export function RoleDetailPage({ onOpenWeChat }: RoleDetailPageProps) {
         </div>
       </section>
 
-      {/* 模块二：城市薪资 & 年限薪资 */}
+      {/* 模块二：未来晋升路线 + 城市薪资 & 年限薪资 */}
       <section id="salary" className="scroll-anchor space-y-5">
-        <div>
-          <h2 className="text-2xl font-semibold tracking-tight text-[#1D1D1F]">
-            薪资行情透视。
-            <span className="text-[#6E6E73]">2026 市场参考区间（人民币税前月薪）。</span>
-          </h2>
+        <h2 className="text-2xl font-semibold tracking-tight text-[#1D1D1F]">
+          薪资与未来前景。
+          <span className="text-[#6E6E73]">2026 市场参考区间与 5 年成长路径。</span>
+        </h2>
+
+        {/* 5 年晋升路线图 */}
+        <div className="bg-white rounded-[24px] p-5 sm:p-6 shadow-[0_4px_24px_rgba(0,0,0,0.04)]">
+          <p className="text-xs font-semibold text-[#86868B] mb-3">典型晋升与涨薪阶梯</p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            {immersive.careerPath.map((node, idx) => (
+              <div
+                key={node}
+                className="rounded-2xl bg-[#F5F5F7] p-3.5 flex flex-col justify-between"
+              >
+                <span className="text-[11px] font-semibold text-[#0071E3] tabular-nums">
+                  STAGE 0{idx + 1}
+                </span>
+                <p className="text-xs sm:text-sm font-semibold text-[#1D1D1F] mt-1 leading-snug">
+                  {node}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -234,25 +323,41 @@ export function RoleDetailPage({ onOpenWeChat }: RoleDetailPageProps) {
             title="不同城市应届 / 新人薪资对比"
             subtitle="按城市梯队与典型雇主类型划分"
             items={role.citySalaries}
-            maxScaleK={20}
+            maxScaleK={28}
             variant="blue"
           />
           <SalaryBarChart
             title="不同工作年限薪资阶梯"
             subtitle="0–1 年新人至 3–5 年资深 / 主管涨幅"
             items={role.expSalaries}
-            maxScaleK={55}
+            maxScaleK={60}
             variant="dark"
           />
         </div>
       </section>
 
-      {/* 模块三：技能树 + 仿 Apple Reminders 备考清单 */}
+      {/* 模块三：3 周学习路线 + 技能树 + Apple Reminders 备考清单 */}
       <section id="skills" className="scroll-anchor space-y-5">
         <h2 className="text-2xl font-semibold tracking-tight text-[#1D1D1F]">
-          技能树与备考清单。
-          <span className="text-[#6E6E73]">按清单逐项打卡，自动保存进度。</span>
+          需要学习的技能与路线。
+          <span className="text-[#6E6E73]">按 3 周冲刺路径逐项打卡，自动保存进度。</span>
         </h2>
+
+        {/* 3 周冲刺学习路线图 */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {immersive.learningRoadmap.map((phase) => (
+            <div
+              key={phase.week}
+              className="bg-white rounded-[24px] p-5 shadow-[0_4px_24px_rgba(0,0,0,0.04)] space-y-2"
+            >
+              <span className="text-xs font-semibold text-[#0071E3]">{phase.week}</span>
+              <h3 className="text-base font-semibold text-[#1D1D1F]">{phase.title}</h3>
+              <p className="text-xs sm:text-sm text-[#6E6E73] leading-relaxed">
+                核心产出：{phase.deliverable}
+              </p>
+            </div>
+          ))}
+        </div>
 
         {/* 必会硬技能标签云 */}
         <div className="bg-white rounded-[24px] p-5 sm:p-6 shadow-[0_4px_24px_rgba(0,0,0,0.04)]">
@@ -292,7 +397,6 @@ export function RoleDetailPage({ onOpenWeChat }: RoleDetailPageProps) {
             )}
           </div>
 
-          {/* 平滑进度条 */}
           <div className="h-1.5 bg-[#F5F5F7] rounded-full overflow-hidden mb-5">
             <div
               className="h-full bg-[#0071E3] rounded-full transition-all duration-300 ease-out"
@@ -310,7 +414,6 @@ export function RoleDetailPage({ onOpenWeChat }: RoleDetailPageProps) {
                   onClick={() => toggleCheck(item.id)}
                   className="w-full text-left py-3.5 flex items-start gap-3.5 min-h-[48px] group transition-colors"
                 >
-                  {/* 仿 Apple Reminders 圆圈勾选控件 */}
                   <span
                     className={`w-5 h-5 rounded-full flex items-center justify-center shrink-0 mt-0.5 transition-all ${
                       checked
@@ -349,8 +452,8 @@ export function RoleDetailPage({ onOpenWeChat }: RoleDetailPageProps) {
         </div>
       </section>
 
-      {/* 模块四：高频面试 10 题（极简细分割线手风琴） */}
-      <section id="interview" className="scroll-anchor space-y-5">
+      {/* 模块四：高频面试 10 题 + 专属资料包内容剧透与解锁转化卡 */}
+      <section id="interview" className="scroll-anchor space-y-6">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <h2 className="text-2xl font-semibold tracking-tight text-[#1D1D1F]">
             高频面试 10 题。
@@ -414,31 +517,102 @@ export function RoleDetailPage({ onOpenWeChat }: RoleDetailPageProps) {
                         {q.framework}
                       </p>
                     </div>
-
-                    {/* 第 6–10 题底部轻量加微引导 */}
-                    {q.id >= 6 && (
-                      <div className="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#6E6E73]">
-                        <span>想要【{role.name}】10 题完整逐字稿与反问话术？</span>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            onOpenWeChat(
-                              `领取《${role.name}》10 题完整逐字稿`,
-                              `【${role.shortName}面经】`
-                            )
-                          }
-                          className="min-h-[44px] sm:min-h-[36px] inline-flex items-center gap-0.5 text-[#0071E3] hover:text-[#0077ED] font-medium"
-                        >
-                          加微信免费领取
-                          <ChevronRight className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
-                    )}
                   </div>
                 )}
               </div>
             );
           })}
+        </div>
+
+        {/* 核心商业化转化模块：本岗位资料包实景目录 + 真题高分答案半隐藏剧透 */}
+        <div
+          id="pack-teaser"
+          className="scroll-anchor rounded-[28px] bg-[#1D1D1F] text-white p-6 sm:p-8 shadow-[0_12px_32px_rgba(0,0,0,0.14)] space-y-6"
+        >
+          <div>
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2997FF] bg-white/10 px-3 py-1 rounded-full">
+              <Sparkles className="w-3.5 h-3.5" />
+              先看干货质量，觉得值再解锁
+            </span>
+            <h3 className="text-2xl font-semibold tracking-tight mt-3">{immersive.packTitle}</h3>
+            <p className="text-xs sm:text-sm text-[#A1A1A6] mt-1">
+              以下为完整资料包内实录内容与部分真题剧透，助你少走 3 个月弯路：
+            </p>
+          </div>
+
+          {/* 资料包实景交付清单 */}
+          <div className="rounded-2xl bg-white/[0.07] p-4 sm:p-5 space-y-2.5">
+            <p className="text-xs font-semibold text-[#A1A1A6]">资料包内含 4 大核心交付物：</p>
+            {immersive.packContents.map((item) => (
+              <div key={item} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#F5F5F7]">
+                <Check className="w-4 h-4 text-[#2997FF] shrink-0 mt-0.5" />
+                <span>{item}</span>
+              </div>
+            ))}
+          </div>
+
+          {/* 2 道核心真题半隐藏剧透预览卡 */}
+          <div className="space-y-3.5">
+            {immersive.packTeasers.map((teaser) => (
+              <div
+                key={teaser.question}
+                className="rounded-2xl bg-white text-[#1D1D1F] p-4 sm:p-5 space-y-2.5"
+              >
+                <p className="text-sm font-semibold text-[#1D1D1F] leading-snug">
+                  {teaser.question}
+                </p>
+                <p className="text-xs sm:text-sm text-[#6E6E73] leading-relaxed">
+                  {teaser.visibleSnippet}
+                </p>
+                {/* 半遮罩锁定提示条 */}
+                <div className="rounded-xl bg-[#F5F5F7] px-3.5 py-2.5 flex items-start gap-2 text-xs text-[#1D1D1F]">
+                  <Lock className="w-3.5 h-3.5 text-[#0071E3] shrink-0 mt-0.5" />
+                  <span>
+                    <strong className="text-[#0071E3]">后续逐字解析已折叠：</strong>
+                    {teaser.lockedHint}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* 高转化多路径胶囊按钮 */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+            <button
+              type="button"
+              onClick={() =>
+                onOpenWeChat(
+                  `解锁《${role.name}》专属资料包（全岗位知识包 ${siteConfig.knowledgePackPrice}）`,
+                  '【全岗位知识包】'
+                )
+              }
+              className="min-h-[48px] px-4 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-colors"
+            >
+              解锁完整资料包（{siteConfig.knowledgePackPrice}）
+              <ArrowRight className="w-4 h-4 shrink-0" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() =>
+                onOpenWeChat(
+                  `《${role.name}》-咨询 ${role.isFeaturedCoaching ? '1v1 垂类/实习陪跑' : '¥699 实习陪跑（免费送全套资料）'}`,
+                  role.isFeaturedCoaching ? `【${role.shortName}陪跑】` : '【实习陪跑】'
+                )
+              }
+              className="min-h-[48px] px-4 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-medium inline-flex items-center justify-center transition-colors"
+            >
+              {role.isFeaturedCoaching ? '1v1 陪跑（免费全套赠资料）' : '¥699 实习陪跑（免费赠资料）'}
+            </button>
+
+            <Link
+              to="/resources"
+              className="min-h-[48px] px-4 rounded-full bg-white/10 hover:bg-white/20 text-[#F5F5F7] text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-1 transition-colors"
+            >
+              先领免费试读 PDF
+              <ChevronRight className="w-4 h-4 shrink-0" />
+            </Link>
+          </div>
         </div>
       </section>
     </div>
