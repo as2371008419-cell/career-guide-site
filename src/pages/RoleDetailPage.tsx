@@ -3,6 +3,7 @@ import { Link, Navigate, useParams } from 'react-router-dom';
 import {
   Check,
   ChevronDown,
+  ChevronLeft,
   ChevronRight,
   RotateCcw,
   Clock,
@@ -11,7 +12,13 @@ import {
   FolderDown,
   ArrowRight,
 } from 'lucide-react';
-import { ROLES, getRoleBySlug } from '../data/roles';
+import {
+  LIFECYCLE_STAGES,
+  ROLES,
+  getRoleBySlug,
+  getRolesByStage,
+  type LifecycleStage,
+} from '../data/roles';
 import { getRoleImmersiveExtra } from '../data/roleImmersive';
 import { siteConfig } from '../config/siteConfig';
 import { RoleIcon } from '../components/RoleIcon';
@@ -30,9 +37,11 @@ export function RoleDetailPage({ onOpenWeChat }: RoleDetailPageProps) {
 
   const [checkedIds, setCheckedIds] = useState<string[]>([]);
   const [openQIds, setOpenQIds] = useState<number[]>([1]);
+  const [navStage, setNavStage] = useState<LifecycleStage>(role?.stage ?? 'growth');
 
   useEffect(() => {
     if (!role) return;
+    setNavStage(role.stage);
     try {
       const saved = localStorage.getItem(`${STORAGE_PREFIX}${role.slug}`);
       if (saved) {
@@ -91,40 +100,72 @@ export function RoleDetailPage({ onOpenWeChat }: RoleDetailPageProps) {
 
   return (
     <div className="space-y-8 sm:space-y-10">
-      {/* 顶部 18 岗位横向胶囊切换 */}
-      <div className="-mx-4 px-4 overflow-x-auto scrollbar-none">
-        <div className="flex gap-2 w-max py-0.5">
-          {ROLES.map((item) => {
-            const active = item.slug === role.slug;
-            return (
-              <Link
-                key={item.slug}
-                to={`/role/${item.slug}`}
-                className={`shrink-0 min-h-[42px] px-3.5 rounded-full text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 transition-all ${
-                  active
-                    ? 'bg-[#1D1D1F]/90 backdrop-blur-md text-white shadow-[0_6px_16px_rgba(0,0,0,0.18)] border border-white/15'
-                    : 'glass-pill text-[#6E6E73] hover:text-[#1D1D1F]'
-                }`}
-              >
-                <RoleIcon name={item.iconName} className="w-3.5 h-3.5 shrink-0" />
-                <span>{item.shortName}</span>
-                {item.isFeaturedCoaching && !active && (
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#0071E3]" />
-                )}
-              </Link>
-            );
-          })}
+      {/* 顶部双层结构化切换器：阶段分类（01产研→02增长→03运营→04变现） + 当前阶段岗位 */}
+      <div className="space-y-2.5">
+        <div className="-mx-4 px-4 overflow-x-auto scrollbar-none">
+          <div className="flex items-center gap-1.5 w-max py-0.5">
+            <Link
+              to="/roles"
+              className="shrink-0 min-h-[38px] px-3 rounded-full glass-pill text-xs font-medium text-[#0071E3] inline-flex items-center gap-1 transition-all"
+            >
+              <ChevronLeft className="w-3.5 h-3.5" />
+              全链路图谱
+            </Link>
+            {LIFECYCLE_STAGES.map((st) => {
+              const active = navStage === st.id;
+              return (
+                <button
+                  key={st.id}
+                  type="button"
+                  onClick={() => setNavStage(st.id)}
+                  className={`shrink-0 min-h-[38px] px-3 rounded-full text-xs font-medium inline-flex items-center gap-1 transition-all ${
+                    active
+                      ? 'bg-[#0071E3] text-white shadow-[0_4px_12px_rgba(0,113,227,0.28)]'
+                      : 'bg-white/75 text-[#6E6E73] hover:text-[#1D1D1F]'
+                  }`}
+                >
+                  <span className={active ? 'text-white/85' : 'text-[#0071E3]'}>{st.stepNo}</span>
+                  <span>{st.shortTitle.replace(/^\d+\s*/, '')}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="-mx-4 px-4 overflow-x-auto scrollbar-none">
+          <div className="flex gap-2 w-max py-0.5">
+            {getRolesByStage(navStage).map((item) => {
+              const active = item.slug === role.slug;
+              return (
+                <Link
+                  key={item.slug}
+                  to={`/role/${item.slug}`}
+                  className={`shrink-0 min-h-[42px] px-3.5 rounded-full text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 transition-all ${
+                    active
+                      ? 'bg-[#1D1D1F]/90 backdrop-blur-md text-white shadow-[0_6px_16px_rgba(0,0,0,0.18)] border border-white/15'
+                      : 'glass-pill text-[#6E6E73] hover:text-[#1D1D1F]'
+                  }`}
+                >
+                  <RoleIcon name={item.iconName} className="w-3.5 h-3.5 shrink-0" />
+                  <span>{item.shortName}</span>
+                  {item.isFeaturedCoaching && !active && (
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#0071E3]" />
+                  )}
+                </Link>
+              );
+            })}
+          </div>
         </div>
       </div>
 
       {/* Apple 液态玻璃分段吸顶条 */}
-      <div className="sticky top-12 z-30 -mx-4 px-4 py-2.5 glass-chrome border-b border-white/70">
+      <div className="sticky top-12 z-30 -mx-4 px-3 sm:px-4 py-2 glass-chrome border-b border-white/70">
         <div className="max-w-5xl mx-auto p-1 bg-black/[0.05] rounded-full grid grid-cols-4 gap-1">
           {anchorLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="min-h-[40px] rounded-full text-xs sm:text-sm font-medium text-[#1D1D1F] hover:bg-white/90 hover:shadow-[0_2px_8px_rgba(0,0,0,0.06)] inline-flex items-center justify-center transition-all"
+              className="min-h-[40px] px-1 rounded-full text-[11px] sm:text-sm font-medium text-[#1D1D1F] hover:bg-white/90 hover:shadow-[0_2px_8px_rgba(0,0,0,0.06)] inline-flex items-center justify-center whitespace-nowrap transition-all"
             >
               {link.label}
             </a>
@@ -163,20 +204,20 @@ export function RoleDetailPage({ onOpenWeChat }: RoleDetailPageProps) {
               {role.heroSummary}
             </p>
 
-            <div className="pt-1 flex flex-wrap gap-2.5">
+            <div className="pt-1 flex flex-col sm:flex-row flex-wrap gap-2.5">
               <a
                 href="#pack-teaser"
-                className="min-h-[44px] px-5 rounded-full btn-3d-blue text-white text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 transition-all active:scale-[0.98]"
+                className="min-h-[44px] px-5 rounded-full btn-3d-blue text-white text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-all active:scale-[0.98]"
               >
-                <FolderDown className="w-4 h-4" />
+                <FolderDown className="w-4 h-4 shrink-0" />
                 直达本岗位资料包剧透与下载
               </a>
               <Link
                 to="/jobs"
-                className="min-h-[44px] px-4 rounded-full bg-white/12 hover:bg-white/20 border border-white/15 text-white text-xs sm:text-sm font-medium inline-flex items-center gap-1 transition-colors"
+                className="min-h-[44px] px-4 rounded-full bg-white/12 hover:bg-white/20 border border-white/15 text-white text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-1 transition-colors"
               >
                 查看在招校招/实习公司
-                <ChevronRight className="w-4 h-4" />
+                <ChevronRight className="w-4 h-4 shrink-0" />
               </Link>
             </div>
           </div>

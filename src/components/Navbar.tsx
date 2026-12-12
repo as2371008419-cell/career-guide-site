@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Compass, Menu, X } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
-import { FEATURED_ROLES } from '../data/roles';
 
 interface NavbarProps {
   onOpenWeChat: (source?: string, keyword?: string) => void;
@@ -12,13 +11,11 @@ export function Navbar({ onOpenWeChat }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
 
+  // 精简为 3 个核心逻辑页面，保持极简清晰的顶部导航结构
   const navLinks = [
-    { to: `/role/${FEATURED_ROLES[0].slug}`, label: '岗位图谱', matchPrefix: '/role' },
-    { to: '/quiz', label: 'MBTI测岗' },
-    { to: '/resume-lab', label: '简历优化' },
-    { to: '/coaching', label: '陪跑服务' },
-    { to: '/jobs', label: '校招实习库' },
-    { to: '/resources', label: '免费资料' },
+    { to: '/', label: '概览' },
+    { to: '/roles', label: '岗位与测岗', matchPrefix: '/roles' },
+    { to: '/coaching', label: '资料与辅导', matchPrefix: '/coaching' },
   ];
 
   const isActive = (to: string, matchPrefix?: string) => {
@@ -40,8 +37,8 @@ export function Navbar({ onOpenWeChat }: NavbarProps) {
           </span>
         </Link>
 
-        {/* 桌面端极简导航 */}
-        <nav className="hidden md:flex items-center gap-5">
+        {/* 桌面端 3 项核心导航 */}
+        <nav className="hidden md:flex items-center gap-6">
           {navLinks.map((item) => {
             const active = isActive(item.to, item.matchPrefix);
             return (
@@ -58,7 +55,7 @@ export function Navbar({ onOpenWeChat }: NavbarProps) {
           })}
           <button
             type="button"
-            onClick={() => onOpenWeChat('顶部导航-联系我')}
+            onClick={() => onOpenWeChat('顶部导航-加微信')}
             className="min-h-[44px] inline-flex items-center text-xs font-medium text-[#0071E3] hover:text-[#0077ED] transition-colors"
           >
             加微信
@@ -68,18 +65,11 @@ export function Navbar({ onOpenWeChat }: NavbarProps) {
         {/* 移动端右侧精简入口 */}
         <div className="flex items-center gap-1 md:hidden">
           <Link
-            to="/jobs"
+            to="/roles?tab=quiz"
             onClick={() => setMenuOpen(false)}
-            className="px-2 min-h-[44px] inline-flex items-center text-xs font-medium text-[#1D1D1F]"
+            className="px-2.5 min-h-[44px] inline-flex items-center text-xs font-medium text-[#0071E3]"
           >
-            校招库
-          </Link>
-          <Link
-            to="/quiz"
-            onClick={() => setMenuOpen(false)}
-            className="px-2 min-h-[44px] inline-flex items-center text-xs font-medium text-[#0071E3]"
-          >
-            MBTI测岗
+            30秒测岗
           </Link>
           <button
             type="button"
@@ -92,60 +82,31 @@ export function Navbar({ onOpenWeChat }: NavbarProps) {
         </div>
       </div>
 
-      {/* 移动端 Apple 液态玻璃下拉菜单 */}
+      {/* 移动端下拉菜单 */}
       {menuOpen && (
-        <div className="md:hidden bg-white/80 backdrop-blur-3xl border-b border-white/80 px-5 py-4 shadow-[0_18px_40px_rgba(15,23,42,0.12)]">
+        <div className="md:hidden bg-white/90 backdrop-blur-3xl border-b border-white/80 px-5 py-4 shadow-[0_18px_40px_rgba(15,23,42,0.12)]">
           <div className="flex flex-col divide-y divide-black/5">
-            <Link
-              to="/"
-              onClick={() => setMenuOpen(false)}
-              className={`min-h-[44px] flex items-center text-base font-semibold ${
-                location.pathname === '/' ? 'text-[#0071E3]' : 'text-[#1D1D1F]'
-              }`}
+            {navLinks.map((item) => (
+              <Link
+                key={item.to}
+                to={item.to}
+                onClick={() => setMenuOpen(false)}
+                className="min-h-[46px] flex items-center text-sm font-medium text-[#1D1D1F]"
+              >
+                {item.label}
+              </Link>
+            ))}
+            <button
+              type="button"
+              onClick={() => {
+                setMenuOpen(false);
+                onOpenWeChat('移动端菜单-加微信');
+              }}
+              className="min-h-[46px] flex items-center justify-between text-sm font-semibold text-[#0071E3]"
             >
-              首页
-            </Link>
-            {navLinks.map((item) => {
-              const active = isActive(item.to, item.matchPrefix);
-              return (
-                <Link
-                  key={item.to}
-                  to={item.to}
-                  onClick={() => setMenuOpen(false)}
-                  className={`min-h-[44px] flex items-center text-base font-semibold transition-colors ${
-                    active ? 'text-[#0071E3]' : 'text-[#1D1D1F]'
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
-            <Link
-              to="/services"
-              onClick={() => setMenuOpen(false)}
-              className={`min-h-[44px] flex items-center text-base font-semibold ${
-                location.pathname === '/services' ? 'text-[#0071E3]' : 'text-[#1D1D1F]'
-              }`}
-            >
-              收费与双轨方案
-            </Link>
-          </div>
-
-          <div className="mt-3 pt-3 border-t border-black/5">
-            <p className="text-[11px] font-medium text-[#86868B] mb-2">4 大主理人深耕陪跑岗</p>
-            <div className="grid grid-cols-2 gap-2">
-              {FEATURED_ROLES.map((role) => (
-                <Link
-                  key={role.slug}
-                  to={`/role/${role.slug}`}
-                  onClick={() => setMenuOpen(false)}
-                  className="px-3.5 min-h-[42px] rounded-2xl bg-[#1D1D1F] text-white text-xs font-medium flex items-center justify-between"
-                >
-                  <span className="truncate">{role.shortName}</span>
-                  <span className="text-[#2997FF]">›</span>
-                </Link>
-              ))}
-            </div>
+              <span>加主理人微信（免费领资料 / 咨询陪跑）</span>
+              <span>›</span>
+            </button>
           </div>
         </div>
       )}

@@ -25,28 +25,28 @@ export function CoachingPage({ onOpenWeChat }: CoachingPageProps) {
             </span>
           </h1>
 
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-col sm:flex-row flex-wrap gap-2.5 sm:gap-3">
             <button
               type="button"
               onClick={() => onOpenWeChat('陪跑详情页-咨询¥699实习陪跑', '【实习陪跑】')}
-              className="min-h-[46px] px-6 rounded-full btn-3d-blue text-white text-sm font-medium inline-flex items-center gap-1.5 transition-all active:scale-[0.98]"
+              className="min-h-[46px] px-5 sm:px-6 rounded-full btn-3d-blue text-white text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-all active:scale-[0.98]"
             >
-              <Sparkles className="w-4 h-4" />
+              <Sparkles className="w-4 h-4 shrink-0" />
               咨询 ¥699 实习陪跑（0 尾款）
             </button>
             <button
               type="button"
               onClick={() => onOpenWeChat('陪跑详情页-咨询全职垂类陪跑', '【求职陪跑】')}
-              className="min-h-[46px] px-6 rounded-full bg-[#1D1D1F] hover:bg-[#323236] text-white text-sm font-medium inline-flex items-center gap-1.5 transition-colors shadow-[0_6px_18px_rgba(0,0,0,0.18)]"
+              className="min-h-[46px] px-5 sm:px-6 rounded-full bg-[#1D1D1F] hover:bg-[#323236] text-white text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-colors shadow-[0_6px_18px_rgba(0,0,0,0.18)]"
             >
               咨询全职垂类陪跑（定金 ¥699 + 30%）
             </button>
             <Link
               to="/resume-lab"
-              className="min-h-[46px] px-5 rounded-full card-3d-light text-[#1D1D1F] text-sm font-medium inline-flex items-center gap-1 transition-all"
+              className="min-h-[46px] px-5 rounded-full card-3d-light text-[#1D1D1F] text-sm font-medium inline-flex items-center justify-center gap-1 transition-all"
             >
               看 3D 简历重构演示
-              <ChevronRight className="w-4 h-4 text-[#0071E3]" />
+              <ChevronRight className="w-4 h-4 text-[#0071E3] shrink-0" />
             </Link>
           </div>
         </div>
@@ -103,8 +103,28 @@ export function CoachingPage({ onOpenWeChat }: CoachingPageProps) {
           </span>
         </h2>
 
-        <div className="card-3d-light rounded-[28px] p-5 sm:p-7 overflow-x-auto">
-          <table className="w-full min-w-[600px] text-left border-collapse">
+        {/* 手机端堆叠对比卡片（彻底杜绝 375px 横向滑表） */}
+        <div className="md:hidden space-y-3">
+          {COACHING_COMPARISON_ROWS.map((row) => (
+            <div key={row.feature} className="card-3d-light rounded-[22px] p-4 space-y-3">
+              <div className="text-sm font-semibold text-[#1D1D1F]">{row.feature}</div>
+              <div className="grid grid-cols-1 gap-2.5 text-xs">
+                <div className="rounded-2xl bg-[#0071E3]/[0.06] border border-[#0071E3]/15 p-3 space-y-1">
+                  <div className="font-semibold text-[#0071E3]">名企/出海实习陪跑（¥699 一口价）</div>
+                  <div className="text-[#6E6E73] leading-relaxed">{row.internPlan}</div>
+                </div>
+                <div className="rounded-2xl bg-black/[0.04] border border-black/[0.06] p-3 space-y-1">
+                  <div className="font-semibold text-[#1D1D1F]">全职垂类陪跑（定金 ¥699 + 首月 30%）</div>
+                  <div className="text-[#1D1D1F] leading-relaxed">{row.fulltimePlan}</div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* 桌面端对比表格 */}
+        <div className="hidden md:block card-3d-light rounded-[28px] p-5 sm:p-7 overflow-x-auto">
+          <table className="w-full text-left border-collapse">
             <thead>
               <tr className="border-b border-black/10">
                 <th className="py-3 pr-4 text-xs font-semibold text-[#86868B] w-[22%]">

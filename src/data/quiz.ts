@@ -266,6 +266,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
 export interface QuizResult {
   top1: RoleData;
   top2: RoleData;
+  matchPercent: number;
   reasons: string[];
   urgencyAdvice: string;
 }
@@ -335,9 +336,13 @@ export function calculateQuizResult(selectedOptionIds: Record<string, string>): 
       '大一大二提前看清赛道已经领先 90% 同龄人！建议先按该岗位技能树补齐核心工具，寒暑假争取 1 段垂直实习或自建项目。';
   }
 
+  const topScore = scores[top1.slug] || 8;
+  const matchPercent = Math.min(97, Math.max(88, 84 + Math.round(topScore * 0.7)));
+
   return {
     top1,
     top2,
+    matchPercent,
     reasons: reasons.slice(0, 3),
     urgencyAdvice,
   };

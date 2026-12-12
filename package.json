@@ -10,6 +10,7 @@
     "gen:pdfs": "node scripts/generate-pdfs.mjs"
   },
   "dependencies": {
+    "framer-motion": "^15.0.2",
     "lucide-react": "^0.468.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",

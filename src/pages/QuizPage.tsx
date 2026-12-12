@@ -124,27 +124,35 @@ export function QuizPage({ onOpenWeChat }: QuizPageProps) {
       <div className="p-1 bg-black/[0.05] rounded-full grid grid-cols-2 gap-1">
         <button
           type="button"
-          onClick={() => switchMode('mbti30')}
-          className={`min-h-[42px] rounded-full text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-1.5 transition-all ${
+          onClick={(e) => {
+            e.currentTarget.blur();
+            switchMode('mbti30');
+          }}
+          className={`min-h-[42px] px-2 rounded-full text-[11px] sm:text-sm font-semibold inline-flex items-center justify-center gap-1 sm:gap-1.5 whitespace-nowrap transition-all ${
             mode === 'mbti30'
               ? 'bg-white text-[#1D1D1F] shadow-[0_2px_8px_rgba(0,0,0,0.08)]'
               : 'text-[#6E6E73] hover:text-[#1D1D1F]'
           }`}
         >
-          <Compass className="w-4 h-4 text-[#0071E3]" />
-          MBTI 30 题深度测评（推荐）
+          <Compass className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#0071E3] shrink-0" />
+          <span className="sm:hidden">MBTI 30题深度版</span>
+          <span className="hidden sm:inline">MBTI 30 题深度测评（推荐）</span>
         </button>
         <button
           type="button"
-          onClick={() => switchMode('quick5')}
-          className={`min-h-[42px] rounded-full text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-1.5 transition-all ${
+          onClick={(e) => {
+            e.currentTarget.blur();
+            switchMode('quick5');
+          }}
+          className={`min-h-[42px] px-2 rounded-full text-[11px] sm:text-sm font-semibold inline-flex items-center justify-center gap-1 sm:gap-1.5 whitespace-nowrap transition-all ${
             mode === 'quick5'
               ? 'bg-white text-[#1D1D1F] shadow-[0_2px_8px_rgba(0,0,0,0.08)]'
               : 'text-[#6E6E73] hover:text-[#1D1D1F]'
           }`}
         >
-          <Zap className="w-4 h-4 text-[#0071E3]" />
-          30 秒 5 题极速版
+          <Zap className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#0071E3] shrink-0" />
+          <span className="sm:hidden">5题极速版</span>
+          <span className="hidden sm:inline">30 秒 5 题极速版</span>
         </button>
       </div>
 
@@ -173,7 +181,10 @@ export function QuizPage({ onOpenWeChat }: QuizPageProps) {
 
       {/* 答题进行中（3D 悬浮卡片质感） */}
       {!finished && (mbtiQ || quickQ) && (
-        <div className="card-3d-light rounded-[28px] p-6 sm:p-8 space-y-6 transition-all duration-300">
+        <div
+          key={`card-${mode}-${mbtiQ ? mbtiQ.id : quickQ!.id}`}
+          className="card-3d-light rounded-[28px] p-5 sm:p-8 space-y-5 sm:space-y-6 transition-all duration-300"
+        >
           <div>
             <h1 className="text-xl sm:text-[26px] font-semibold tracking-tight text-[#1D1D1F] leading-snug">
               {mbtiQ ? mbtiQ.title : quickQ?.title}
@@ -185,23 +196,29 @@ export function QuizPage({ onOpenWeChat }: QuizPageProps) {
             </p>
           </div>
 
-          <div className="space-y-3">
+          <div key={`${mode}-${mbtiQ ? mbtiQ.id : quickQ!.id}`} className="space-y-3">
             {(mbtiQ ? mbtiQ.options : quickQ!.options).map((opt) => {
               const qId = mbtiQ ? mbtiQ.id : quickQ!.id;
               const selected = answers[qId] === opt.id;
               return (
                 <button
-                  key={opt.id}
+                  key={`${qId}-${opt.id}`}
                   type="button"
-                  onClick={() => handleSelectOption(qId, opt.id)}
-                  className={`w-full text-left rounded-[20px] p-4 sm:p-5 min-h-[60px] transition-all duration-200 flex items-center justify-between gap-3 group ${
+                  onClick={(e) => {
+                    e.currentTarget.blur();
+                    if (document.activeElement instanceof HTMLElement) {
+                      document.activeElement.blur();
+                    }
+                    handleSelectOption(qId, opt.id);
+                  }}
+                  className={`w-full text-left rounded-[20px] p-4 sm:p-5 min-h-[60px] transition-colors duration-150 flex items-center justify-between gap-3 group select-none ${
                     selected
-                      ? 'bg-[#0071E3]/[0.12] backdrop-blur-md ring-2 ring-[#0071E3]'
-                      : 'glass-panel hover:bg-white/85 hover:-translate-y-0.5'
+                      ? 'bg-white/95 border border-[#1D1D1F]/25 ring-1 ring-[#1D1D1F]/15 shadow-[0_4px_16px_rgba(0,0,0,0.06)]'
+                      : 'glass-panel hover:bg-white/85'
                   }`}
                 >
-                  <div className="min-w-0">
-                    <div className="text-sm sm:text-base font-semibold text-[#1D1D1F] group-hover:text-[#0071E3] transition-colors leading-snug">
+                  <div className="min-w-0 flex-1">
+                    <div className="text-sm sm:text-base font-semibold text-[#1D1D1F] transition-colors leading-snug">
                       {opt.label}
                     </div>
                     {'sublabel' in opt && opt.sublabel && (
@@ -210,7 +227,14 @@ export function QuizPage({ onOpenWeChat }: QuizPageProps) {
                       </div>
                     )}
                   </div>
-                  <ChevronRight className="w-5 h-5 text-[#86868B] group-hover:text-[#0071E3] group-hover:translate-x-0.5 transition-all shrink-0" />
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    {selected && (
+                      <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#1D1D1F] text-white">
+                        已选
+                      </span>
+                    )}
+                    <ChevronRight className="w-5 h-5 text-[#86868B] group-hover:text-[#1D1D1F] group-hover:translate-x-0.5 transition-all shrink-0" />
+                  </div>
                 </button>
               );
             })}
@@ -220,7 +244,10 @@ export function QuizPage({ onOpenWeChat }: QuizPageProps) {
             {stepIdx > 0 ? (
               <button
                 type="button"
-                onClick={() => setStepIdx((prev) => prev - 1)}
+                onClick={(e) => {
+                  e.currentTarget.blur();
+                  setStepIdx((prev) => prev - 1);
+                }}
                 className="min-h-[44px] px-3 -ml-3 rounded-full text-xs sm:text-sm font-medium text-[#6E6E73] hover:text-[#1D1D1F] inline-flex items-center gap-1 transition-colors"
               >
                 <ChevronLeft className="w-4 h-4" />

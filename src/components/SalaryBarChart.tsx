@@ -1,4 +1,6 @@
+import { motion, useReducedMotion } from 'framer-motion';
 import type { SalaryRangeItem } from '../data/roles';
+import { NumberTicker } from './motion/NumberTicker';
 
 interface SalaryBarChartProps {
   title: string;
@@ -8,6 +10,8 @@ interface SalaryBarChartProps {
   variant?: 'blue' | 'dark';
 }
 
+const APPLE_EASE = [0.22, 1, 0.36, 1] as const;
+
 export function SalaryBarChart({
   title,
   subtitle,
@@ -15,6 +19,8 @@ export function SalaryBarChart({
   maxScaleK,
   variant = 'blue',
 }: SalaryBarChartProps) {
+  const prefersReduced = useReducedMotion();
+
   const barStyle =
     variant === 'blue'
       ? 'bg-gradient-to-r from-[#0071E3] to-[#42A1FF]'
@@ -28,7 +34,7 @@ export function SalaryBarChart({
       </div>
 
       <div className="space-y-5">
-        {items.map((item) => {
+        {items.map((item, idx) => {
           const leftPct = Math.max(0, Math.min(82, (item.minK / maxScaleK) * 100));
           const widthPct = Math.max(
             14,
@@ -43,16 +49,21 @@ export function SalaryBarChart({
                   <span className="text-xs text-[#86868B] ml-1.5">{item.subLabel}</span>
                 </div>
                 <span className="shrink-0 text-sm font-semibold text-[#1D1D1F] tabular-nums">
-                  {item.minK}k–{item.maxK}k
+                  <NumberTicker value={item.minK} suffix="k" />–
+                  <NumberTicker value={item.maxK} suffix="k" />
                   <span className="text-[11px] font-normal text-[#86868B] ml-0.5">/月</span>
                 </span>
               </div>
 
-              {/* 干净浅灰轨道 + Apple 蓝/深炭渐变进度条 */}
+              {/* 干净浅灰轨道 + 视口内由 0% 平滑拉长至目标宽度的区间进度条 */}
               <div className="relative h-2.5 bg-[#F5F5F7] rounded-full overflow-hidden">
-                <div
-                  className={`absolute top-0 bottom-0 rounded-full ${barStyle}`}
-                  style={{ left: `${leftPct}%`, width: `${widthPct}%` }}
+                <motion.div
+                  className={`absolute top-0 bottom-0 rounded-full origin-left ${barStyle}`}
+                  style={{ left: `${leftPct}%` }}
+                  initial={prefersReduced ? { width: `${widthPct}%` } : { width: '0%' }}
+                  whileInView={{ width: `${widthPct}%` }}
+                  viewport={{ once: true, margin: '-40px' }}
+                  transition={{ duration: 0.65, delay: idx * 0.08, ease: APPLE_EASE }}
                 />
               </div>
 

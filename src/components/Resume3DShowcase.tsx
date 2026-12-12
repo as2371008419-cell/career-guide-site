@@ -83,7 +83,7 @@ export function Resume3DShowcase({ onOpenWeChat }: Resume3DShowcaseProps) {
             <button
               type="button"
               onClick={() => switchStage('before')}
-              className={`min-h-[44px] rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 ${
+              className={`min-h-[44px] px-2 rounded-full text-[11px] sm:text-sm font-semibold whitespace-nowrap transition-all duration-300 ${
                 !isAfter
                   ? 'bg-white text-[#1D1D1F] shadow-[0_4px_16px_rgba(255,255,255,0.2)]'
                   : 'text-[#A1A1A6] hover:text-white'
@@ -94,7 +94,7 @@ export function Resume3DShowcase({ onOpenWeChat }: Resume3DShowcaseProps) {
             <button
               type="button"
               onClick={() => switchStage('after')}
-              className={`min-h-[44px] rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 ${
+              className={`min-h-[44px] px-2 rounded-full text-[11px] sm:text-sm font-semibold whitespace-nowrap transition-all duration-300 ${
                 isAfter
                   ? 'bg-[#0071E3] text-white shadow-[0_4px_20px_rgba(0,113,227,0.5)]'
                   : 'text-[#A1A1A6] hover:text-white'

@@ -123,13 +123,19 @@ export interface RoleData {
   interviewQuestions: InterviewQuestion[];
 }
 
-export const ROLES: RoleData[] = [
+const ALL_RAW_ROLES: RoleData[] = [
   ...ROLES_PART_3,
   ...ROLES_PART_1,
   ...ROLES_PART_2,
   ...ROLES_PART_4,
   ...ROLES_PART_5,
 ];
+
+export const ROLES: RoleData[] = LIFECYCLE_STAGES.flatMap((stage) =>
+  ALL_RAW_ROLES.filter((r) => r.stage === stage.id).sort(
+    (a, b) => Number(b.isFeaturedCoaching) - Number(a.isFeaturedCoaching)
+  )
+);
 
 export const FEATURED_ROLES: RoleData[] = ROLES.filter((r) => r.isFeaturedCoaching);
 

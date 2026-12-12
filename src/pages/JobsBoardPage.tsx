@@ -148,7 +148,7 @@ export function JobsBoardPage({ onOpenWeChat }: JobsBoardPageProps) {
             {[
               { id: 'all' as const, label: '全部' },
               { id: 'campus' as const, label: '校招全职' },
-              { id: 'intern' as const, label: '日常/暑期实习' },
+              { id: 'intern' as const, label: '实习岗位' },
             ].map((t) => (
               <button
                 key={t.id}
