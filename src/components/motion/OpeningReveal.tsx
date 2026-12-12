@@ -1,74 +1,49 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Compass, FileText, Layers, TrendingUp } from 'lucide-react';
 
 const APPLE_EASE = [0.22, 1, 0.36, 1] as const;
-const TOTAL_DURATION_MS = 14000;
+const TOTAL_SEC = 14;
 
-interface CinemaBeat {
-  id: string;
-  label: string;
-  startMs: number;
-  endMs: number;
-  kicker: string;
-  headline: string;
-  accent: string;
-  subline: string;
-}
-
-const BEATS: CinemaBeat[] = [
+const PILLARS = [
   {
-    id: 'beat-brand',
-    label: '定位',
-    startMs: 0,
-    endMs: 3200,
-    kicker: '2026 CAREER ENGINE',
-    headline: '职路指南 PRO',
-    accent: '专为大学生与毕业 2 年内新人',
-    subline: '告别信息差与盲目海投，一站看清互联网真实求职路径',
+    icon: Layers,
+    no: '01',
+    title: '18 岗全链路百科',
+    desc: '产研/增长/运营/变现，薪资劝退全透明',
+    delay: 2.3,
   },
   {
-    id: 'beat-roles',
-    label: '看岗测岗',
-    startMs: 3200,
-    endMs: 6800,
-    kicker: 'STEP 01 · 全链路真相 + 智能匹配',
-    headline: '18 岗全链路百科，',
-    accent: '30 秒精准测出你的高薪适配岗。',
-    subline: '产研 · 增长 · 运营 · 变现 —— 每天干什么、拿多少钱、有哪些坑一目了然',
+    icon: Compass,
+    no: '02',
+    title: '30 秒智能测岗',
+    desc: '5 题速配 / 30 题 MBTI，精准定位入行方向',
+    delay: 4.5,
   },
   {
-    id: 'beat-resume',
-    label: '资料改简历',
-    startMs: 6800,
-    endMs: 10400,
-    kicker: 'STEP 02 · 免费资料 × STAR 简历重构',
-    headline: '免登录直下 3 份资料包，',
-    accent: '把校园流水账改成主管秒约面的战绩。',
-    subline: '通用面试 30 题 PDF + 单栏高效简历参考 + 真实 Before & After 改造实录',
+    icon: FileText,
+    no: '03',
+    title: '免费资料改简历',
+    desc: '免登录下 3 份资料，STAR 改写告别已读不回',
+    delay: 6.8,
   },
   {
-    id: 'beat-coaching',
-    label: '陪跑上岸',
-    startMs: 10400,
-    endMs: 14000,
-    kicker: 'STEP 03 · 零套路结果导向 1v1 陪跑',
-    headline: '在读 ¥699 拿实习，',
-    accent: '全职 4 岗发首月工资再结尾款。',
-    subline: '聚焦海外投放 / 海外达人媒介 / 电商 / 商务 —— 改简历 · 模拟 · 谈薪 · 内推',
+    icon: TrendingUp,
+    no: '04',
+    title: '1v1 结果陪跑',
+    desc: '¥699 实习零尾款 · 全职发薪再结尾款',
+    delay: 9.1,
   },
 ];
 
 /**
- * 14 秒酷炫轻量剧场级开场动画（参考上一版纯粹光影与自绘线条美学）：
- * 无沉重盒子边框，用呼吸极光 + 动态矢量路径 + 极简大字讲清定位与功能，支持点击圆点切换与随时跳过
+ * 一镜到底 14 秒电影级流畅开场动画：
+ * 零轮播切屏、零定时器重渲染、零动态 blur 掉帧，全程仅使用 GPU transform / opacity / pathLength 连续流畅演绎
  */
 export function OpeningReveal() {
   const prefersReduced = useReducedMotion();
   const [visible, setVisible] = useState(!prefersReduced);
-  const [elapsedMs, setElapsedMs] = useState(0);
-  const startTimeRef = useRef<number>(0);
 
   useEffect(() => {
     if (prefersReduced || !visible) {
@@ -76,17 +51,9 @@ export function OpeningReveal() {
       return;
     }
 
-    startTimeRef.current = performance.now();
-    const interval = window.setInterval(() => {
-      const next = performance.now() - startTimeRef.current;
-      if (next >= TOTAL_DURATION_MS) {
-        setElapsedMs(TOTAL_DURATION_MS);
-        setVisible(false);
-        window.clearInterval(interval);
-      } else {
-        setElapsedMs(next);
-      }
-    }, 60);
+    const closeTimer = window.setTimeout(() => {
+      setVisible(false);
+    }, TOTAL_SEC * 1000);
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setVisible(false);
@@ -94,23 +61,12 @@ export function OpeningReveal() {
     window.addEventListener('keydown', onKeyDown);
 
     return () => {
-      window.clearInterval(interval);
+      window.clearTimeout(closeTimer);
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [prefersReduced, visible]);
 
-  const jumpToBeat = (startMs: number) => {
-    startTimeRef.current = performance.now() - startMs;
-    setElapsedMs(startMs);
-  };
-
   if (prefersReduced) return null;
-
-  let beatIdx = BEATS.findIndex((b) => elapsedMs >= b.startMs && elapsedMs < b.endMs);
-  if (beatIdx === -1) beatIdx = BEATS.length - 1;
-  const currentBeat = BEATS[beatIdx];
-  const progressPct = Math.min(100, (elapsedMs / TOTAL_DURATION_MS) * 100);
-  const remainingSec = Math.max(1, Math.ceil((TOTAL_DURATION_MS - elapsedMs) / 1000));
 
   const overlay = (
     <AnimatePresence>
@@ -118,267 +74,181 @@ export function OpeningReveal() {
         <motion.div
           role="dialog"
           aria-modal="true"
-          aria-label="职路指南开场动画"
+          aria-label="职路指南开场介绍"
           initial={{ opacity: 1 }}
           animate={{ opacity: 1 }}
           exit={{
             opacity: 0,
-            scale: 1.05,
-            filter: 'blur(12px)',
+            y: -16,
             transition: { duration: 0.55, ease: APPLE_EASE },
           }}
-          className="fixed inset-0 z-[100] flex flex-col justify-between bg-[#070910] text-white overflow-hidden px-5 py-6 sm:px-10 sm:py-9 select-none"
+          className="fixed inset-0 z-[100] flex flex-col justify-between bg-[#070910] text-white overflow-hidden px-4 py-5 sm:px-8 sm:py-8 select-none"
         >
-          {/* 动态深空流动极光背景（延续上一版最受好评的炫酷氛围） */}
+          {/* 静态预设极光氛围底光（零每帧模糊重绘，丝滑 60/120fps） */}
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-            <motion.div
-              animate={{
-                x: [-30, 40, -20],
-                y: [-20, 30, -10],
-                scale: [1, 1.18, 0.96, 1],
+            <div
+              className="absolute -top-28 -left-24 w-[480px] h-[480px] rounded-full opacity-45"
+              style={{
+                background:
+                  'radial-gradient(circle, rgba(0,113,227,0.45) 0%, rgba(37,99,235,0.18) 45%, transparent 72%)',
               }}
-              transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
-              className="absolute top-[12%] left-[12%] w-[420px] sm:w-[560px] h-[420px] sm:h-[560px] rounded-full bg-gradient-to-tr from-[#0071E3]/40 via-[#3B82F6]/25 to-transparent blur-[110px]"
             />
-            <motion.div
-              animate={{
-                x: [30, -40, 20],
-                y: [20, -30, 15],
-                scale: [1.05, 0.92, 1.15, 1.05],
+            <div
+              className="absolute -bottom-32 -right-24 w-[520px] h-[520px] rounded-full opacity-45"
+              style={{
+                background:
+                  'radial-gradient(circle, rgba(99,102,241,0.42) 0%, rgba(56,189,248,0.16) 45%, transparent 72%)',
               }}
-              transition={{ duration: 11, repeat: Infinity, ease: 'easeInOut' }}
-              className="absolute bottom-[10%] right-[10%] w-[380px] sm:w-[520px] h-[380px] sm:h-[520px] rounded-full bg-gradient-to-bl from-[#6366F1]/35 via-[#38BDF8]/25 to-transparent blur-[115px]"
-            />
-            {/* 中心微脉冲星环 */}
-            <motion.div
-              animate={{ scale: [0.92, 1.08, 0.92], opacity: [0.18, 0.38, 0.18] }}
-              transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
-              className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] sm:w-[520px] h-[300px] sm:h-[520px] rounded-full border border-[#60A5FA]/15"
             />
           </div>
 
-          {/* 极简顶栏：微小跳过入口，完全融入暗空背景 */}
-          <div className="relative z-10 max-w-4xl w-full mx-auto flex items-center justify-between">
-            <span className="text-[11px] font-semibold tracking-[0.22em] text-white/45 uppercase">
-              PATHFINDER 2026
+          {/* 极简顶栏 */}
+          <motion.div
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: APPLE_EASE }}
+            className="relative z-10 max-w-4xl w-full mx-auto flex items-center justify-between gap-3"
+          >
+            <span className="text-[11px] font-semibold tracking-[0.22em] text-[#60A5FA] uppercase">
+              PATHFINDER · 2026
             </span>
             <button
               type="button"
               onClick={() => setVisible(false)}
-              className="min-h-[44px] px-4 rounded-full bg-white/[0.08] hover:bg-white/[0.16] backdrop-blur-md text-xs font-medium text-white/90 inline-flex items-center gap-1.5 transition-all active:scale-[0.96]"
+              className="min-h-[44px] px-4 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-medium text-white inline-flex items-center gap-1.5 transition-colors active:scale-[0.97]"
             >
-              <span>跳过</span>
-              <span className="text-[#60A5FA] tabular-nums">{remainingSec}s</span>
+              <span>跳过开场 · 进入官网</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
-          </div>
+          </motion.div>
 
-          {/* 中央剧场焦点：完全居中、轻盈生动、无笨重框体 */}
-          <div className="relative z-10 max-w-3xl w-full mx-auto flex-1 flex flex-col items-center justify-center text-center px-2">
-            {/* 上方随幕变换的动态矢量主视觉（第 1 幕 Logo、第 2 幕四节点链、第 3 幕跃迁曲线、第 4 幕结果双徽） */}
-            <div className="h-24 sm:h-28 flex items-center justify-center mb-6 sm:mb-8">
-              <AnimatePresence mode="wait">
-                {beatIdx === 0 && (
-                  <motion.div
-                    key="v-brand"
-                    initial={{ scale: 0.78, opacity: 0, filter: 'blur(8px)' }}
-                    animate={{ scale: 1, opacity: 1, filter: 'blur(0px)' }}
-                    exit={{ scale: 1.08, opacity: 0, filter: 'blur(6px)' }}
-                    transition={{ duration: 0.45, ease: APPLE_EASE }}
-                    className="relative"
-                  >
-                    <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-[22px] sm:rounded-[26px] bg-gradient-to-br from-[#0A84FF] via-[#0071E3] to-[#4F46E5] shadow-[0_14px_45px_rgba(0,113,227,0.65),inset_0_1.5px_1.5px_rgba(255,255,255,0.5)] flex items-center justify-center">
-                      <svg viewBox="0 0 32 32" fill="none" className="w-10 h-10 sm:w-12 sm:h-12">
-                        <motion.path
-                          d="M6 24.5L13.5 17L17.5 20.5L25.5 9.5"
-                          stroke="white"
-                          strokeWidth="2.5"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          initial={{ pathLength: 0 }}
-                          animate={{ pathLength: 1 }}
-                          transition={{ duration: 0.7, ease: APPLE_EASE }}
-                        />
-                        <motion.path
-                          d="M19.5 9H26V15.5"
-                          stroke="white"
-                          strokeWidth="2.5"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          initial={{ pathLength: 0 }}
-                          animate={{ pathLength: 1 }}
-                          transition={{ duration: 0.4, delay: 0.4, ease: APPLE_EASE }}
-                        />
-                        <motion.circle
-                          cx="9.5"
-                          cy="9.5"
-                          r="2.2"
-                          fill="#93C5FD"
-                          initial={{ scale: 0 }}
-                          animate={{ scale: 1 }}
-                          transition={{ duration: 0.3, delay: 0.35, ease: APPLE_EASE }}
-                        />
-                      </svg>
-                    </div>
-                  </motion.div>
-                )}
+          {/* 中央一镜到底叙事主舞台（画面只汇聚生长，不切屏不闪断） */}
+          <div className="relative z-10 max-w-4xl w-full mx-auto flex-1 flex flex-col items-center justify-center py-2">
+            {/* 1. 品牌棱镜 SVG Logo 自绘出场（0.0s） */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.72, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              transition={{ duration: 0.85, ease: APPLE_EASE }}
+              className="mb-4 sm:mb-5"
+            >
+              <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-[18px] sm:rounded-[20px] bg-gradient-to-br from-[#0A84FF] via-[#0071E3] to-[#4F46E5] shadow-[0_12px_36px_rgba(0,113,227,0.55),inset_0_1px_1px_rgba(255,255,255,0.5)] flex items-center justify-center">
+                <svg viewBox="0 0 32 32" fill="none" className="w-8 h-8 sm:w-9 sm:h-9" aria-hidden="true">
+                  <motion.path
+                    d="M6 24.5L13.5 17L17.5 20.5L25.5 9.5"
+                    stroke="white"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    initial={{ pathLength: 0 }}
+                    animate={{ pathLength: 1 }}
+                    transition={{ duration: 0.9, delay: 0.15, ease: APPLE_EASE }}
+                  />
+                  <motion.path
+                    d="M19.5 9H26V15.5"
+                    stroke="white"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    initial={{ pathLength: 0 }}
+                    animate={{ pathLength: 1 }}
+                    transition={{ duration: 0.5, delay: 0.7, ease: APPLE_EASE }}
+                  />
+                  <motion.circle
+                    cx="9.5"
+                    cy="9.5"
+                    r="2.2"
+                    fill="#93C5FD"
+                    initial={{ scale: 0 }}
+                    animate={{ scale: 1 }}
+                    transition={{ duration: 0.35, delay: 0.55, ease: APPLE_EASE }}
+                  />
+                </svg>
+              </div>
+            </motion.div>
 
-                {beatIdx === 1 && (
-                  <motion.div
-                    key="v-roles"
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 1.05 }}
-                    transition={{ duration: 0.4, ease: APPLE_EASE }}
-                    className="flex items-center gap-2 sm:gap-3"
-                  >
-                    {['产研', '增长', '运营', '变现'].map((node, i) => (
-                      <motion.div
-                        key={node}
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.35, delay: i * 0.1, ease: APPLE_EASE }}
-                        className="flex items-center gap-2 sm:gap-3"
-                      >
-                        <div className="px-3.5 sm:px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs sm:text-sm font-semibold text-white shadow-[0_0_20px_rgba(0,113,227,0.28)]">
-                          {node}
-                        </div>
-                        {i < 3 && (
-                          <span className="w-3 sm:w-5 h-[1.5px] bg-gradient-to-r from-[#0071E3] to-[#60A5FA]" />
-                        )}
-                      </motion.div>
-                    ))}
-                  </motion.div>
-                )}
+            {/* 2. 网站定位核心宣言（0.7s – 2.2s） */}
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.85, delay: 0.65, ease: APPLE_EASE }}
+              className="text-center space-y-2 sm:space-y-2.5 max-w-2xl"
+            >
+              <div className="text-[11px] sm:text-xs font-semibold tracking-[0.2em] text-[#60A5FA] uppercase">
+                职路指南 PRO · 面向在读大学生与毕业 2 年内新人
+              </div>
+              <h2 className="text-2xl sm:text-4xl lg:text-[42px] font-semibold tracking-tight leading-[1.18]">
+                告别盲目海投，
+                <span className="bg-gradient-to-r from-[#60A5FA] via-[#93C5FD] to-[#A5B4FC] bg-clip-text text-transparent">
+                  一站看懂行业真相并拿下 Offer。
+                </span>
+              </h2>
+            </motion.div>
 
-                {beatIdx === 2 && (
-                  <motion.div
-                    key="v-curve"
-                    initial={{ opacity: 0, scale: 0.92 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 1.04 }}
-                    transition={{ duration: 0.4, ease: APPLE_EASE }}
-                    className="w-64 sm:w-80 flex flex-col items-center gap-2"
-                  >
-                    <svg viewBox="0 0 240 54" className="w-full h-14 overflow-visible">
-                      <defs>
-                        <linearGradient id="introBeamLine" x1="0%" y1="0%" x2="100%" y2="0%">
-                          <stop offset="0%" stopColor="#60A5FA" />
-                          <stop offset="100%" stopColor="#34D399" />
-                        </linearGradient>
-                      </defs>
-                      <path
-                        d="M10 44 Q 90 42, 230 38"
-                        stroke="rgba(255,255,255,0.2)"
-                        strokeWidth="1.5"
-                        strokeDasharray="4 4"
-                        fill="none"
-                      />
-                      <motion.path
-                        d="M10 44 C 65 40, 120 26, 230 8"
-                        stroke="url(#introBeamLine)"
-                        strokeWidth="3.5"
-                        strokeLinecap="round"
-                        fill="none"
-                        initial={{ pathLength: 0 }}
-                        animate={{ pathLength: 1 }}
-                        transition={{ duration: 0.9, ease: APPLE_EASE }}
-                      />
-                      <motion.circle
-                        cx="230"
-                        cy="8"
-                        r="5"
-                        fill="#34D399"
-                        initial={{ scale: 0 }}
-                        animate={{ scale: 1 }}
-                        transition={{ delay: 0.65, duration: 0.25 }}
-                      />
-                    </svg>
-                    <span className="text-[11px] font-semibold text-emerald-300 tracking-wide">
-                      STAR 量化改写 + 免费资料包 → 约面率翻倍
+            {/* 3. 核心路径跃迁流光连线（1.9s – 2.8s） */}
+            <motion.div
+              initial={{ opacity: 0, scaleX: 0 }}
+              animate={{ opacity: 1, scaleX: 1 }}
+              transition={{ duration: 1.0, delay: 1.6, ease: APPLE_EASE }}
+              className="my-5 sm:my-7 h-[1.5px] w-full max-w-2xl origin-center bg-gradient-to-r from-transparent via-[#0071E3] to-transparent"
+            />
+
+            {/* 4. 四大核心功能按电影节奏依次优雅亮起（2.3s → 4.5s → 6.8s → 9.1s），全屏同台聚齐 */}
+            <div className="w-full grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3.5">
+              {PILLARS.map((item) => (
+                <motion.div
+                  key={item.no}
+                  initial={{ opacity: 0, y: 18, scale: 0.96 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  transition={{ duration: 0.85, delay: item.delay, ease: APPLE_EASE }}
+                  className="rounded-2xl bg-white/[0.06] border border-white/10 p-3 sm:p-4 text-left space-y-1 sm:space-y-2"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-[#0071E3]/25 text-[#60A5FA] flex items-center justify-center">
+                      <item.icon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                     </span>
-                  </motion.div>
-                )}
-
-                {beatIdx === 3 && (
-                  <motion.div
-                    key="v-offer"
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, scale: 1.05 }}
-                    transition={{ duration: 0.4, ease: APPLE_EASE }}
-                    className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3"
-                  >
-                    <span className="px-4 py-2 rounded-full bg-white/10 border border-white/20 text-xs sm:text-sm font-semibold text-white">
-                      实习陪跑 <strong className="text-[#60A5FA] ml-1">¥699 一口价</strong>
+                    <span className="text-[11px] font-bold text-[#60A5FA] tabular-nums">
+                      {item.no}
                     </span>
-                    <span className="px-4 py-2 rounded-full bg-[#0071E3]/30 border border-[#60A5FA]/50 text-xs sm:text-sm font-semibold text-white shadow-[0_0_24px_rgba(0,113,227,0.45)]">
-                      全职 4 岗 <strong className="text-emerald-300 ml-1">发薪再结 30%</strong>
-                    </span>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+                  </div>
+                  <div className="text-xs sm:text-sm font-semibold text-white">{item.title}</div>
+                  <p className="text-[11px] text-[#A1A1A6] leading-snug sm:leading-relaxed">
+                    {item.desc}
+                  </p>
+                </motion.div>
+              ))}
             </div>
 
-            {/* 核心文字流畅溶入（大字直击要点，干脆利落） */}
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={currentBeat.id}
-                initial={{ opacity: 0, y: 14, filter: 'blur(8px)' }}
-                animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                exit={{ opacity: 0, y: -12, filter: 'blur(6px)' }}
-                transition={{ duration: 0.42, ease: APPLE_EASE }}
-                className="space-y-3 sm:space-y-4"
+            {/* 5. 高潮收尾引导按钮（11.2s 浮现，随时也可点上面跳过进入） */}
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.75, delay: 11.2, ease: APPLE_EASE }}
+              className="mt-5 sm:mt-7 flex flex-col items-center gap-2"
+            >
+              <button
+                type="button"
+                onClick={() => setVisible(false)}
+                className="min-h-[44px] px-7 rounded-full btn-3d-blue text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2 active:scale-[0.97] transition-transform"
               >
-                <div className="text-[11px] sm:text-xs font-semibold tracking-[0.22em] text-[#60A5FA] uppercase">
-                  {currentBeat.kicker}
-                </div>
-
-                <h2 className="text-2xl sm:text-4xl lg:text-[46px] font-semibold tracking-tight leading-[1.2]">
-                  {currentBeat.headline}
-                  <span className="block mt-1 bg-gradient-to-r from-[#60A5FA] via-[#93C5FD] to-[#C7D2FE] bg-clip-text text-transparent">
-                    {currentBeat.accent}
-                  </span>
-                </h2>
-
-                <p className="text-xs sm:text-base text-white/70 max-w-xl mx-auto leading-relaxed">
-                  {currentBeat.subline}
-                </p>
-              </motion.div>
-            </AnimatePresence>
+                <span>立即开启求职破局之旅</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </motion.div>
           </div>
 
-          {/* 底部轻盈流光进度条 + 极简圆点文字切换（不呆板、绝无生硬方块感） */}
-          <div className="relative z-10 max-w-md w-full mx-auto space-y-3.5">
-            <div className="h-[2px] w-full rounded-full bg-white/15 overflow-hidden">
-              <div
-                className="h-full rounded-full bg-gradient-to-r from-[#0071E3] via-[#38BDF8] to-[#818CF8] transition-[width] duration-75 ease-linear"
-                style={{ width: `${progressPct}%` }}
+          {/* 底部 GPU 硬件加速 14s 平滑连续进度条（scaleX 一次性丝滑走完，绝不触发 React 重渲染） */}
+          <div className="relative z-10 max-w-md w-full mx-auto space-y-2">
+            <div className="h-[2.5px] w-full rounded-full bg-white/15 overflow-hidden">
+              <motion.div
+                initial={{ scaleX: 0 }}
+                animate={{ scaleX: 1 }}
+                transition={{ duration: TOTAL_SEC, ease: 'linear' }}
+                className="h-full w-full origin-left rounded-full bg-gradient-to-r from-[#0071E3] via-[#38BDF8] to-[#818CF8]"
               />
             </div>
-
-            <div className="flex items-center justify-between gap-1">
-              {BEATS.map((b, idx) => {
-                const active = idx === beatIdx;
-                return (
-                  <button
-                    key={b.id}
-                    type="button"
-                    onClick={() => jumpToBeat(b.startMs)}
-                    className={`min-h-[40px] px-2.5 rounded-full text-[11px] sm:text-xs font-medium inline-flex items-center gap-1.5 transition-all ${
-                      active ? 'text-white bg-white/10' : 'text-white/45 hover:text-white/80'
-                    }`}
-                  >
-                    <span
-                      className={`w-1.5 h-1.5 rounded-full transition-all ${
-                        active ? 'bg-[#60A5FA] scale-125' : 'bg-white/30'
-                      }`}
-                    />
-                    <span>{b.label}</span>
-                  </button>
-                );
-              })}
-            </div>
+            <p className="text-center text-[10px] text-white/45 tracking-wide">
+              14 秒概览 · 可随时点击右上角立即进入网站
+            </p>
           </div>
         </motion.div>
       )}
