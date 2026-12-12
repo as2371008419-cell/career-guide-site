@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Compass, Menu, X } from 'lucide-react';
-import { siteConfig } from '../config/siteConfig';
+import { Menu, Sparkles, X } from 'lucide-react';
+import { BrandLogo } from './BrandLogo';
 
 interface NavbarProps {
   onOpenWeChat: (source?: string, keyword?: string) => void;
@@ -11,11 +11,11 @@ export function Navbar({ onOpenWeChat }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
 
-  // 精简为 3 个核心逻辑页面，保持极简清晰的顶部导航结构
+  // 精简为 3 个核心逻辑页面，保持清晰利落的顶部导航结构
   const navLinks = [
     { to: '/', label: '概览' },
     { to: '/roles', label: '岗位与测岗', matchPrefix: '/roles' },
-    { to: '/coaching', label: '资料与辅导', matchPrefix: '/coaching' },
+    { to: '/coaching', label: '资料与陪跑', matchPrefix: '/coaching' },
   ];
 
   const isActive = (to: string, matchPrefix?: string) => {
@@ -24,20 +24,17 @@ export function Navbar({ onOpenWeChat }: NavbarProps) {
   };
 
   return (
-    <header className="sticky top-0 z-40 h-12 glass-chrome border-b border-white/70">
+    <header className="sticky top-0 z-40 h-14 glass-chrome border-b border-white/75">
       <div className="max-w-5xl mx-auto px-4 h-full flex items-center justify-between gap-2">
         <Link
           to="/"
           onClick={() => setMenuOpen(false)}
-          className="flex items-center gap-2 min-h-[44px] min-w-0 text-[#1D1D1F] hover:opacity-80 transition-opacity"
+          className="min-h-[44px] flex items-center hover:opacity-90 transition-opacity min-w-0"
         >
-          <Compass className="w-5 h-5 text-[#1D1D1F] shrink-0" strokeWidth={2} />
-          <span className="font-semibold text-[15px] tracking-tight truncate">
-            {siteConfig.brandShortName}
-          </span>
+          <BrandLogo size="sm" showText showTagline />
         </Link>
 
-        {/* 桌面端 3 项核心导航 */}
+        {/* 桌面端 3 项核心导航 + 高转化胶囊按钮 */}
         <nav className="hidden md:flex items-center gap-6">
           {navLinks.map((item) => {
             const active = isActive(item.to, item.matchPrefix);
@@ -45,20 +42,24 @@ export function Navbar({ onOpenWeChat }: NavbarProps) {
               <Link
                 key={item.to}
                 to={item.to}
-                className={`min-h-[44px] inline-flex items-center text-xs font-medium transition-colors ${
+                className={`relative min-h-[44px] inline-flex items-center text-[13px] font-medium transition-colors ${
                   active ? 'text-[#1D1D1F] font-semibold' : 'text-[#6E6E73] hover:text-[#1D1D1F]'
                 }`}
               >
                 {item.label}
+                {active && (
+                  <span className="absolute bottom-1.5 inset-x-1 h-0.5 rounded-full bg-gradient-to-r from-[#0071E3] to-[#6366F1]" />
+                )}
               </Link>
             );
           })}
           <button
             type="button"
-            onClick={() => onOpenWeChat('顶部导航-加微信')}
-            className="min-h-[44px] inline-flex items-center text-xs font-medium text-[#0071E3] hover:text-[#0077ED] transition-colors"
+            onClick={() => onOpenWeChat('顶部导航-加微信领资料')}
+            className="min-h-[36px] px-4 rounded-full bg-[#1D1D1F] hover:bg-[#0071E3] text-white text-xs font-medium inline-flex items-center gap-1.5 transition-colors shadow-[0_4px_12px_rgba(0,0,0,0.12)]"
           >
-            加微信
+            <Sparkles className="w-3.5 h-3.5 text-[#60A5FA]" />
+            加微信 · 领资料
           </button>
         </nav>
 

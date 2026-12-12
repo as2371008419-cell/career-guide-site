@@ -1,11 +1,12 @@
 import { useState } from 'react';
-import { BookOpen, Check, ChevronDown, Download, Lock } from 'lucide-react';
+import { BookOpen, Check, ChevronDown, Download, Lock, Sparkles } from 'lucide-react';
 import { FREE_RESOURCES, INTERVIEW_PREVIEW_30 } from '../data/resources';
 import { COACHING_COMPARISON_ROWS, OFFER_WALL } from '../data/coaching';
 import { ResumeBeforeAfter } from '../components/ResumeBeforeAfter';
 import { DualTrackMonetization } from '../components/DualTrackMonetization';
 import { BlurFade } from '../components/motion/BlurFade';
 import { NumberTicker } from '../components/motion/NumberTicker';
+import { SpotlightCard } from '../components/motion/SpotlightCard';
 
 interface CoachingHubPageProps {
   onOpenWeChat: (source?: string, keyword?: string) => void;
@@ -17,17 +18,27 @@ export function CoachingHubPage({ onOpenWeChat }: CoachingHubPageProps) {
 
   return (
     <div className="space-y-12 sm:space-y-16">
-      {/* 顶部 Apple 双色标题 + 3 块快速锚点导航 */}
+      {/* 顶部深色高质感视觉招贴 + 3 块锚点快捷入口 */}
       <BlurFade delay={0} inView={false}>
-        <section className="pt-2 space-y-5">
-          <h1 className="text-3xl sm:text-[40px] font-semibold tracking-tight leading-tight text-[#1D1D1F]">
-            免费资料、简历改造与陪跑。
-            <span className="text-[#6E6E73]">
-              先零套路领免费资源包、看双非真实改写前后对比，再按需选精修或陪跑。
+        <SpotlightCard className="rounded-[28px] sm:rounded-[32px] card-3d-dark text-white p-6 sm:p-8 space-y-5 relative overflow-hidden">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-[#0071E3]/30 blur-3xl"
+          />
+          <div className="relative z-10 space-y-3">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#60A5FA] bg-white/10 px-3 py-1 rounded-full">
+              <Sparkles className="w-3.5 h-3.5" />
+              零套路试读下载 · 真实上岸案例 · 结果导向陪跑
             </span>
-          </h1>
+            <h1 className="text-2xl sm:text-[38px] font-semibold tracking-tight leading-tight">
+              别让平庸的简历埋没你。
+              <span className="text-[#A1A1A6] block sm:inline">
+                先领免费高清资料包，再看双非是怎么把流水账改成高薪 Offer 的。
+              </span>
+            </h1>
+          </div>
 
-          <div className="flex flex-wrap gap-2">
+          <div className="relative z-10 flex flex-wrap gap-2">
             {[
               { href: '#resources', label: '01 免费资源包 (3份)' },
               { href: '#resume-cases', label: '02 简历改造与战绩' },
@@ -36,13 +47,13 @@ export function CoachingHubPage({ onOpenWeChat }: CoachingHubPageProps) {
               <a
                 key={item.href}
                 href={item.href}
-                className="min-h-[42px] px-4 rounded-full glass-pill text-xs sm:text-sm font-medium text-[#1D1D1F] inline-flex items-center transition-all"
+                className="min-h-[42px] px-4 rounded-full bg-white/12 hover:bg-white/20 border border-white/15 text-xs sm:text-sm font-medium text-white inline-flex items-center transition-all"
               >
                 {item.label}
               </a>
             ))}
           </div>
-        </section>
+        </SpotlightCard>
       </BlurFade>
 
       {/* 区块 1：免费求职资源包（BlurFade 依次浮现 + 前 30 题在线试读 + 真实下载） */}

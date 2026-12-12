@@ -327,10 +327,38 @@
   .animate-float-chip,
   .animate-float-chip-delayed,
   .animate-scan-beam,
+  .animate-marquee-slow,
+  .animate-marquee-slow-reverse,
   .border-beam-rotator {
     animation: none !important;
   }
   .border-beam-overlay {
     display: none !important;
+  }
+}
+
+/* ==================== 极光点阵底纹与横向捷报流动 ==================== */
+.bg-architect-grid {
+  background-image:
+    radial-gradient(rgba(15, 23, 42, 0.065) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee-slow {
+  animation: marqueeScroll 32s linear infinite;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .marquee-group:hover .animate-marquee-slow {
+    animation-play-state: paused;
   }
 }

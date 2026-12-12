@@ -4,10 +4,10 @@ import { MotionConfig } from 'framer-motion';
 import { Navbar } from './components/Navbar';
 import { StickyBottomBar } from './components/StickyBottomBar';
 import { WeChatModal } from './components/WeChatModal';
+import { BrandLogo } from './components/BrandLogo';
 import { HomePage } from './pages/HomePage';
 import { RolesCenterPage } from './pages/RolesCenterPage';
 import { CoachingHubPage } from './pages/CoachingHubPage';
-import { siteConfig } from './config/siteConfig';
 
 function ScrollHandler() {
   const { pathname, hash } = useLocation();
@@ -46,13 +46,14 @@ export function App() {
         <ScrollHandler />
         {/* overflow-x-clip 避免横向溢出同时不破坏 StickyShowcase / 吸顶栏的 position: sticky */}
         <div className="relative min-h-screen flex flex-col bg-[#F5F5F7] text-[#1D1D1F] overflow-x-clip">
-          {/* 柔和苹果冷浅光底 */}
+          {/* 精密点阵底纹 + 多层柔和极光环境光网，丰富画面景深 */}
           <div
             aria-hidden="true"
-            className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
+            className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-architect-grid"
           >
-            <div className="absolute -top-32 -left-24 w-[460px] h-[460px] rounded-full bg-[#0071E3]/[0.07] blur-[110px]" />
-            <div className="absolute top-[25%] -right-28 w-[440px] h-[440px] rounded-full bg-[#60A5FA]/[0.08] blur-[115px]" />
+            <div className="absolute -top-32 -left-24 w-[520px] h-[520px] rounded-full bg-[#0071E3]/[0.11] blur-[120px]" />
+            <div className="absolute top-[20%] -right-28 w-[480px] h-[480px] rounded-full bg-[#6366F1]/[0.1] blur-[125px]" />
+            <div className="absolute bottom-[8%] left-[18%] w-[460px] h-[460px] rounded-full bg-[#38BDF8]/[0.09] blur-[120px]" />
           </div>
 
           <Navbar onOpenWeChat={openWeChat} />
@@ -75,8 +76,8 @@ export function App() {
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
 
-            <footer className="mt-16 pt-6 border-t border-black/5 text-xs text-[#86868B] flex flex-col sm:flex-row items-center justify-between gap-2">
-              <p className="font-medium text-[#6E6E73]">{siteConfig.brandName}</p>
+            <footer className="mt-16 pt-6 border-t border-black/5 text-xs text-[#86868B] flex flex-col sm:flex-row items-center justify-between gap-3">
+              <BrandLogo size="sm" showText showTagline />
               <p>互联网全链路 18 岗百科 · 30 秒智能测岗 · 免费资源与 1v1 陪跑</p>
             </footer>
           </main>

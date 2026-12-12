@@ -249,7 +249,7 @@ function RoleEncyclopediaDetail({
       </div>
 
       {/* 吸顶分段锚点 */}
-      <div className="sticky top-12 z-30 -mx-4 px-3 sm:px-4 py-2 glass-chrome border-b border-white/70">
+      <div className="sticky top-14 z-30 -mx-4 px-3 sm:px-4 py-2 glass-chrome border-b border-white/70">
         <div className="max-w-5xl mx-auto p-1 bg-black/[0.05] rounded-full grid grid-cols-4 gap-1">
           {anchorLinks.map((link) => (
             <a
