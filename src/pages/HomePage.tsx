@@ -1,5 +1,6 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Compass, FolderDown, Layers, Sparkles } from 'lucide-react';
+import { Compass, FolderDown, Layers, Play, Sparkles } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
 import { BlurFade } from '../components/motion/BlurFade';
 import { OpeningReveal } from '../components/motion/OpeningReveal';
@@ -14,10 +15,12 @@ interface HomePageProps {
 }
 
 export function HomePage({ onOpenWeChat }: HomePageProps) {
+  const [replayTrigger, setReplayTrigger] = useState(0);
+
   return (
     <>
-      {/* 首次进入仪式感开幕动画 */}
-      <OpeningReveal />
+      {/* 首次进入 15 秒 60fps 动漫短片（支持随时跳过与首页点击重播） */}
+      <OpeningReveal replayTrigger={replayTrigger} />
 
       <div className="space-y-14 sm:space-y-20">
         {/* 1. 横屏高冲击力首屏：左锋利价值主张 + 右 3D 视觉驾驶舱 */}
@@ -92,6 +95,14 @@ export function HomePage({ onOpenWeChat }: HomePageProps) {
                     <span className="w-1.5 h-1.5 rounded-full bg-indigo-500" />
                     <strong className="text-[#1D1D1F] font-semibold">¥699</strong> 实习陪跑零尾款
                   </span>
+                  <button
+                    type="button"
+                    onClick={() => setReplayTrigger((c) => c + 1)}
+                    className="inline-flex items-center gap-1 text-[#0071E3] font-medium hover:underline min-h-[32px]"
+                  >
+                    <Play className="w-3 h-3 fill-current" />
+                    重看 15s 动漫导览
+                  </button>
                 </div>
               </BlurFade>
             </div>
