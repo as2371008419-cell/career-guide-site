@@ -125,6 +125,12 @@ export function RolesPage({ onOpenPackModal }: RolesPageProps) {
               external
               variant="primary"
             />
+            <SplitButton
+              label={siteConfig.overseasUa.academy.ctaLabel}
+              href={siteConfig.overseasUa.academy.url}
+              external
+              variant="outline"
+            />
             <SplitButton label="继续查看其他 17 个岗位" to="/roles" variant="outline" />
           </div>
         </div>
@@ -518,29 +524,40 @@ export function RolesPage({ onOpenPackModal }: RolesPageProps) {
         rightSlot={<span className="font-display text-xs tabular-nums">{filteredRoles.length} ROLES</span>}
       />
 
-      {/* 独立海外投放站置顶提示条 */}
-      <a
-        href={siteConfig.overseasUa.url}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="block border border-[var(--color-txt)] bg-[var(--color-surface)] p-4 sm:p-5 hover:bg-[var(--color-surface-inv)] hover:text-[var(--color-txt-inv)] transition-colors group"
-      >
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div className="flex items-center gap-2.5 text-xs sm:text-sm">
-            <span className="px-2 py-0.5 font-display text-[11px] uppercase border border-current shrink-0">
+      {/* 独立海外投放站置顶提示条（提供陪跑站与 535 页知识库双入口） */}
+      <div className="border border-[var(--color-txt)] bg-[var(--color-surface)] p-4 sm:p-5">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-2.5 text-xs sm:text-sm">
+            <span className="px-2 py-0.5 font-display text-[11px] uppercase border border-[var(--color-txt)] shrink-0">
               {siteConfig.overseasUa.badge}
             </span>
             <span className="font-semibold">找「海外广告投放（Google Ads / Meta Ads）」专项资料？</span>
-            <span className="opacity-75 hidden md:inline">
-              该板块已拆分为独立网站，不与综合求职混淆。
+            <span className="text-[var(--color-gray)] hidden xl:inline">
+              该板块已拆分为独立网站运营，可直接跳转：
             </span>
           </div>
-          <span className="inline-flex items-center gap-1 text-xs font-medium shrink-0">
-            <span>前往海外投放独立站</span>
-            <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-          </span>
+          <div className="flex flex-wrap items-center gap-3 text-xs font-medium shrink-0">
+            <a
+              href={siteConfig.overseasUa.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="min-h-[44px] px-3 border border-[var(--color-txt)] bg-[var(--color-bg)] hover:bg-[var(--color-txt)] hover:text-[var(--color-bg)] inline-flex items-center gap-1 transition-colors"
+            >
+              <span>Alex 海外投放陪跑站</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
+            <a
+              href={siteConfig.overseasUa.academy.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="min-h-[44px] px-3 border border-[var(--color-light)] bg-[var(--color-bg)] hover:border-[var(--color-txt)] inline-flex items-center gap-1 transition-colors"
+            >
+              <span>535 页海外投放知识库</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
+          </div>
         </div>
-      </a>
+      </div>
 
       {/* 筛选控制条 */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[var(--color-light)] pb-6">

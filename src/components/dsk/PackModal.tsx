@@ -146,18 +146,30 @@ export function PackModal({ open, onClose, sourceNote }: PackModalProps) {
             </div>
           </div>
 
-          {/* 独立海外投放引导注明 */}
-          <div className="pt-1 flex items-center justify-between gap-3 text-xs text-[var(--color-gray)]">
-            <span>想专项了解「海外广告投放（Google/Meta UA）」？</span>
-            <a
-              href={siteConfig.overseasUa.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 font-medium text-[var(--color-txt)] underline underline-offset-4 hover:opacity-75 shrink-0 min-h-[44px]"
-            >
-              <span>访问独立站</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </a>
+          {/* 独立海外投放引导注明（双站并列直达） */}
+          <div className="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[var(--color-gray)]">
+            <span>专项了解「海外广告投放（Google/Meta UA）」：</span>
+            <div className="flex items-center gap-3 shrink-0">
+              <a
+                href={siteConfig.overseasUa.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-medium text-[var(--color-txt)] underline underline-offset-4 hover:opacity-75 min-h-[44px]"
+              >
+                <span>Alex 陪跑站</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+              <span className="text-[var(--color-light)]">/</span>
+              <a
+                href={siteConfig.overseasUa.academy.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-medium text-[var(--color-txt)] underline underline-offset-4 hover:opacity-75 min-h-[44px]"
+              >
+                <span>535页知识库</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+            </div>
           </div>
         </div>
       </div>

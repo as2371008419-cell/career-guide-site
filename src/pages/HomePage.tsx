@@ -128,7 +128,17 @@ export function HomePage({ onOpenPackModal }: HomePageProps) {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 font-medium text-[var(--color-txt)] underline underline-offset-4 hover:opacity-75"
             >
-              <span>点击前往海外投放专题站</span>
+              <span>Alex 海外投放陪跑站</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
+            <span className="text-[var(--color-light)]">/</span>
+            <a
+              href={siteConfig.overseasUa.academy.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 font-medium text-[var(--color-txt)] underline underline-offset-4 hover:opacity-75"
+            >
+              <span>535 页投放知识库</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
           </div>
@@ -256,26 +266,38 @@ export function HomePage({ onOpenPackModal }: HomePageProps) {
               );
             })}
 
-            {/* 独立标注栏：海外投放已拆分专题站 */}
-            <a
-              href={siteConfig.overseasUa.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-[var(--color-surface)] hover:bg-[var(--color-surface-inv)] hover:text-[var(--color-txt-inv)] transition-colors group min-h-[56px]"
-            >
+            {/* 独立标注栏：海外投放已拆分专题站（保留双站外链入口） */}
+            <div className="px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[var(--color-surface)] min-h-[56px]">
               <div className="flex items-center gap-3">
-                <span className="text-[11px] font-display uppercase px-2 py-0.5 border border-current shrink-0">
+                <span className="text-[11px] font-display uppercase px-2 py-0.5 border border-[var(--color-txt)] shrink-0">
                   {siteConfig.overseasUa.badge}
                 </span>
                 <span className="font-semibold text-sm sm:text-base">
                   海外投放（Google Ads / Meta Ads 商业化投放）
                 </span>
               </div>
-              <div className="flex items-center gap-2 text-xs font-medium">
-                <span>已迁至独立海外投放专题站 · 前往查看</span>
-                <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+              <div className="flex flex-wrap items-center gap-3 text-xs font-medium">
+                <a
+                  href={siteConfig.overseasUa.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 underline underline-offset-4 hover:opacity-75 min-h-[44px]"
+                >
+                  <span>Alex 海外投放陪跑站</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
+                <span className="text-[var(--color-light)]">|</span>
+                <a
+                  href={siteConfig.overseasUa.academy.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 underline underline-offset-4 hover:opacity-75 min-h-[44px]"
+                >
+                  <span>535 页投放知识库</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
               </div>
-            </a>
+            </div>
           </div>
 
           <div className="p-4 sm:p-5 border-t border-[var(--color-light)] flex justify-between items-center gap-4 flex-wrap">

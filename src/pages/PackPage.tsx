@@ -220,20 +220,32 @@ export function PackPage({ onOpenPackModal }: PackPageProps) {
           ))}
         </div>
 
-        {/* 海外投放独立站补充说明 */}
+        {/* 海外投放独立站补充说明（双站入口） */}
         <div className="p-5 border border-[var(--color-light)] bg-[var(--color-surface)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
           <span className="text-[var(--color-gray)]">
-            注：如果您主攻方向为「海外广告投放（Google Ads / Meta Ads 商业化买量）」，该领域资料已拆分到独立专题站点维护：
+            注：如果您主攻方向为「海外广告投放（Google Ads / Meta Ads 商业化买量）」，该领域资料与陪跑已拆分至独立站点维护：
           </span>
-          <a
-            href={siteConfig.overseasUa.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 font-semibold underline underline-offset-4 shrink-0 min-h-[44px]"
-          >
-            <span>访问海外投放独立站</span>
-            <ArrowUpRight className="w-3.5 h-3.5" />
-          </a>
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <a
+              href={siteConfig.overseasUa.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 font-semibold underline underline-offset-4 min-h-[44px]"
+            >
+              <span>Alex 海外投放陪跑站</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
+            <span className="text-[var(--color-light)]">/</span>
+            <a
+              href={siteConfig.overseasUa.academy.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 font-semibold underline underline-offset-4 min-h-[44px]"
+            >
+              <span>535 页海外投放知识库</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
+          </div>
         </div>
       </section>
     </div>

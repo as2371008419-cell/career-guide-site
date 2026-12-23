@@ -130,21 +130,36 @@ export function BottomDock({ onOpenPackModal }: BottomDockProps) {
           <div className="max-w-[1400px] w-full mx-auto px-4 sm:px-8 py-8 sm:py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 flex-1 items-start">
             {/* 左列：双核心转化入口框 */}
             <div className="lg:col-span-5 grid grid-cols-1 gap-4">
-              <a
-                href={siteConfig.overseasUa.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block p-5 sm:p-6 border border-white/20 hover:border-white transition-colors group"
-              >
-                <div className="flex items-center justify-between font-display text-[11px] uppercase tracking-[0.16em] text-white/60 mb-3">
+              <div className="p-5 sm:p-6 border border-white/20 space-y-3">
+                <div className="flex items-center justify-between font-display text-[11px] uppercase tracking-[0.16em] text-white/60">
                   <span>■ OVERSEAS UA SPECIAL</span>
-                  <ArrowUpRight className="w-4 h-4 text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                  <span>{siteConfig.overseasUa.badge}</span>
                 </div>
-                <p className="text-lg font-semibold mb-1.5">{siteConfig.overseasUa.title}</p>
+                <p className="text-lg font-semibold">{siteConfig.overseasUa.title}</p>
                 <p className="text-xs text-white/70 leading-relaxed">
                   {siteConfig.overseasUa.description}
                 </p>
-              </a>
+                <div className="pt-2 border-t border-white/15 flex flex-wrap items-center gap-3 text-xs">
+                  <a
+                    href={siteConfig.overseasUa.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="min-h-[44px] px-3 border border-white text-white hover:bg-white hover:text-[#141414] inline-flex items-center gap-1 font-medium transition-colors"
+                  >
+                    <span>{siteConfig.overseasUa.ctaLabel}</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </a>
+                  <a
+                    href={siteConfig.overseasUa.academy.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="min-h-[44px] inline-flex items-center gap-1 text-white/85 underline underline-offset-4 hover:text-white"
+                  >
+                    <span>{siteConfig.overseasUa.academy.ctaLabel}</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </a>
+                </div>
+              </div>
 
               <button
                 type="button"

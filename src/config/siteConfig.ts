@@ -40,13 +40,15 @@ export const siteConfig = {
     shortTag: 'OVERSEAS UA',
     badge: '专项独立站',
     description:
-      '海外广告投放（Meta / Google / TikTok 买量优化师、账户基建、素材与 ROAS 实战）已全面迁至独立垂直站，本主站聚焦大学生公益行业科普与通用求职能力。',
-    ctaLabel: '前往海外投放独立站',
-    /**
-     * 【上线前可随时替换为你独立出来的海外投放网站正式 URL】
-     */
-    url: 'https://as2371008419-cell.github.io/overseas-ua-site/',
-    isExternalPlaceholder: true,
+      '海外广告投放（Meta / Google / TikTok 买量优化师、账户基建、素材与 ROAS 实战及专项陪跑）已全面迁至独立网站，本主站聚焦大学生公益行业科普与通用求职能力。',
+    ctaLabel: '前往 Alex 海外投放陪跑站',
+    url: 'https://as2371008419-cell.github.io/alex-overseas-ads/',
+    academy: {
+      title: '海外广告投放知识库（535 页互动教材）',
+      ctaLabel: '查阅 535 页投放知识库',
+      url: 'https://as2371008419-cell.github.io/overseas-ad-academy/',
+    },
+    isExternalPlaceholder: false,
   },
 
   // ===================== ¥199 全套求职实战资料包 & 微信交付配置 =====================

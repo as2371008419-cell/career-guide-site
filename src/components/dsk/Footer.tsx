@@ -58,13 +58,22 @@ export function Footer({ onOpenPackModal }: FooterProps) {
                 {siteConfig.overseasUa.description}
               </p>
             </div>
-            <div>
+            <div className="flex flex-wrap items-center gap-3">
               <SplitButton
                 label={siteConfig.overseasUa.ctaLabel}
                 href={siteConfig.overseasUa.url}
                 external
                 variant="outline"
               />
+              <a
+                href={siteConfig.overseasUa.academy.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="min-h-[44px] px-2 inline-flex items-center gap-1 text-xs font-medium underline underline-offset-4 text-[var(--color-txt)] hover:opacity-75"
+              >
+                <span>{siteConfig.overseasUa.academy.ctaLabel}</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
             </div>
           </div>
 
@@ -196,7 +205,18 @@ export function Footer({ onOpenPackModal }: FooterProps) {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 hover:underline underline-offset-4"
                   >
-                    <span>海外投放独立站</span>
+                    <span>Alex 海外投放陪跑站</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={siteConfig.overseasUa.academy.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 hover:underline underline-offset-4"
+                  >
+                    <span>535 页海外投放知识库</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </a>
                 </li>
