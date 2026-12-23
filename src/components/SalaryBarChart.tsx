@@ -1,6 +1,5 @@
-import { motion, useReducedMotion } from 'framer-motion';
 import type { SalaryRangeItem } from '../data/roles';
-import { NumberTicker } from './motion/NumberTicker';
+import { RollingNumber } from './dsk/RollingNumber';
 
 interface SalaryBarChartProps {
   title: string;
@@ -10,34 +9,33 @@ interface SalaryBarChartProps {
   variant?: 'blue' | 'dark';
 }
 
-const APPLE_EASE = [0.22, 1, 0.36, 1] as const;
-
+/**
+ * 极简瑞士几何单色薪资区间条：
+ * 0px 直角、1px 细线边框、等宽数字（tabular-nums）、无阴影渐变
+ */
 export function SalaryBarChart({
   title,
   subtitle,
   items,
   maxScaleK,
-  variant = 'blue',
+  variant = 'dark',
 }: SalaryBarChartProps) {
-  const prefersReduced = useReducedMotion();
-
-  const barStyle =
-    variant === 'blue'
-      ? 'bg-gradient-to-r from-[#0071E3] to-[#42A1FF]'
-      : 'bg-gradient-to-r from-[#1D1D1F] to-[#424245]';
+  const fillBg = variant === 'dark' ? 'bg-[var(--color-txt)]' : 'bg-[var(--color-txt)]/80';
 
   return (
-    <div className="card-3d-light rounded-[24px] p-5 sm:p-6 transition-all duration-300">
-      <div className="mb-5">
-        <h3 className="text-lg font-semibold text-[#1D1D1F] tracking-tight">{title}</h3>
-        <p className="text-xs text-[#6E6E73] mt-0.5">{subtitle}</p>
+    <div className="border border-[var(--color-light)] bg-[var(--color-bg)] p-5 sm:p-6">
+      <div className="pb-4 mb-5 border-b border-[var(--color-light)]">
+        <h3 className="text-base sm:text-lg font-semibold text-[var(--color-txt)] tracking-tight">
+          {title}
+        </h3>
+        <p className="text-xs text-[var(--color-gray)] mt-1">{subtitle}</p>
       </div>
 
-      <div className="space-y-5">
-        {items.map((item, idx) => {
+      <div className="space-y-6">
+        {items.map((item) => {
           const leftPct = Math.max(0, Math.min(82, (item.minK / maxScaleK) * 100));
           const widthPct = Math.max(
-            14,
+            12,
             Math.min(100 - leftPct, ((item.maxK - item.minK) / maxScaleK) * 100)
           );
 
@@ -45,25 +43,21 @@ export function SalaryBarChart({
             <div key={item.label} className="space-y-2">
               <div className="flex items-baseline justify-between gap-2">
                 <div className="min-w-0">
-                  <span className="text-sm font-semibold text-[#1D1D1F]">{item.label}</span>
-                  <span className="text-xs text-[#86868B] ml-1.5">{item.subLabel}</span>
+                  <span className="text-sm font-semibold text-[var(--color-txt)]">{item.label}</span>
+                  <span className="text-xs text-[var(--color-gray)] ml-2">{item.subLabel}</span>
                 </div>
-                <span className="shrink-0 text-sm font-semibold text-[#1D1D1F] tabular-nums">
-                  <NumberTicker value={item.minK} suffix="k" />–
-                  <NumberTicker value={item.maxK} suffix="k" />
-                  <span className="text-[11px] font-normal text-[#86868B] ml-0.5">/月</span>
+                <span className="shrink-0 text-sm font-semibold text-[var(--color-txt)] font-display tabular-nums">
+                  <RollingNumber value={item.minK} suffix="k" />–
+                  <RollingNumber value={item.maxK} suffix="k" />
+                  <span className="text-[11px] font-normal text-[var(--color-gray)] ml-0.5">/月</span>
                 </span>
               </div>
 
-              {/* 干净浅灰轨道 + 视口内由 0% 平滑拉长至目标宽度的区间进度条 */}
-              <div className="relative h-2.5 bg-[#F5F5F7] rounded-full overflow-hidden">
-                <motion.div
-                  className={`absolute top-0 bottom-0 rounded-full origin-left ${barStyle}`}
-                  style={{ left: `${leftPct}%` }}
-                  initial={prefersReduced ? { width: `${widthPct}%` } : { width: '0%' }}
-                  whileInView={{ width: `${widthPct}%` }}
-                  viewport={{ once: true, margin: '-40px' }}
-                  transition={{ duration: 0.65, delay: idx * 0.08, ease: APPLE_EASE }}
+              {/* 直角单色 1px 轨道 */}
+              <div className="relative h-2.5 bg-[var(--color-surface)] border border-[var(--color-light)]">
+                <div
+                  className={`absolute top-0 bottom-0 transition-all duration-500 ${fillBg}`}
+                  style={{ left: `${leftPct}%`, width: `${widthPct}%` }}
                 />
               </div>
 
@@ -72,7 +66,7 @@ export function SalaryBarChart({
                   {item.companyTypes.map((ct) => (
                     <span
                       key={ct}
-                      className="text-[11px] bg-[#F5F5F7] text-[#6E6E73] px-2.5 py-0.5 rounded-full"
+                      className="text-[11px] border border-[var(--color-light)] text-[var(--color-gray)] px-2 py-0.5"
                     >
                       {ct}
                     </span>
@@ -80,14 +74,14 @@ export function SalaryBarChart({
                 </div>
               )}
 
-              <p className="text-xs text-[#6E6E73] leading-relaxed">{item.note}</p>
+              <p className="text-xs text-[var(--color-gray)] leading-relaxed">{item.note}</p>
             </div>
           );
         })}
       </div>
 
-      {/* 极简等宽数字参考刻度 */}
-      <div className="mt-5 pt-3 border-t border-black/5 flex justify-between text-[11px] text-[#86868B] tabular-nums">
+      {/* 底部等宽数字刻度尺 */}
+      <div className="mt-6 pt-3 border-t border-[var(--color-light)] flex justify-between font-display text-[11px] text-[var(--color-gray)] tabular-nums">
         <span>0k</span>
         <span>{Math.round(maxScaleK * 0.25)}k</span>
         <span>{Math.round(maxScaleK * 0.5)}k</span>

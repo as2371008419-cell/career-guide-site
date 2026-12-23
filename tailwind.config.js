@@ -7,32 +7,33 @@ export default {
   theme: {
     extend: {
       colors: {
-        apple: {
-          bg: '#F5F5F7',
-          card: '#FFFFFF',
-          dark: '#1D1D1F',
-          text: '#1D1D1F',
-          secondary: '#6E6E73',
-          muted: '#86868B',
-          blue: '#0071E3',
-          blueHover: '#0077ED',
+        dsk: {
+          bg: 'var(--color-bg)',
+          txt: 'var(--color-txt)',
+          gray: 'var(--color-gray)',
+          light: 'var(--color-light)',
+          kurame: 'var(--color-kurame)',
+          hazy: 'var(--color-hazy)',
+          hover: 'var(--color-btn-hover)',
+          hoverInv: 'var(--color-btn-hover-inv)',
         },
       },
       fontFamily: {
-        sans: [
+        display: [
+          '"Barlow"',
           '-apple-system',
           'BlinkMacSystemFont',
-          '"SF Pro Display"',
-          '"SF Pro Text"',
+          '"PingFang SC"',
+          'sans-serif',
+        ],
+        sans: [
           '"PingFang SC"',
           '"Hiragino Sans GB"',
           '"Microsoft YaHei"',
+          '-apple-system',
+          'BlinkMacSystemFont',
           'sans-serif',
         ],
-      },
-      boxShadow: {
-        'apple-card': '0 4px 24px rgba(0, 0, 0, 0.04)',
-        'apple-card-hover': '0 12px 32px rgba(0, 0, 0, 0.08)',
       },
     },
   },

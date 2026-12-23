@@ -17,8 +17,8 @@ function readSiteConfig() {
   const brandMatch = src.match(/brandName:\s*['"]([^'"]+)['"]/);
   const wechatMatch = src.match(/wechatId:\s*['"]([^'"]+)['"]/);
   return {
-    brandName: brandMatch ? brandMatch[1] : '职路指南 · 互联网求职百科',
-    wechatId: wechatMatch ? wechatMatch[1] : 'YOUR_WECHAT_ID',
+    brandName: brandMatch ? brandMatch[1] : '职路档案 · 大学生互联网求职公益百科',
+    wechatId: wechatMatch ? wechatMatch[1] : 'as2371008419',
   };
 }
 
@@ -162,38 +162,39 @@ function buildInterview30Html({ brandName, wechatId, qrDataUri }) {
       ${COMMON_CSS}
       @page { size: A4 portrait; margin: 14mm 14mm 16mm 14mm; }
       .banner {
-        background: #1D1D1F;
+        background: #141414;
         color: #FFFFFF;
-        border-radius: 18px;
+        border-radius: 0;
         padding: 20px 24px;
         margin-bottom: 14px;
       }
       .banner-tag {
         display: inline-block;
-        color: #2997FF;
+        color: #D9D9D9;
         font-size: 10px;
         font-weight: 600;
-        letter-spacing: 0.4px;
+        letter-spacing: 1px;
         margin-bottom: 6px;
       }
       .banner h1 { margin: 0 0 6px; font-size: 20px; font-weight: 600; letter-spacing: -0.2px; }
-      .banner p { margin: 0; font-size: 11px; color: #A1A1A6; }
+      .banner p { margin: 0; font-size: 11px; color: #B5B5B5; }
       .star-card {
-        background: #F5F5F7;
-        border-radius: 12px;
+        background: #F4F4F4;
+        border: 1px solid #D9D9D9;
+        border-radius: 0;
         padding: 10px 14px;
         margin-bottom: 14px;
         font-size: 11px;
-        color: #6E6E73;
+        color: #4A4A4A;
       }
-      .star-card strong { color: #1D1D1F; }
+      .star-card strong { color: #141414; }
       .section { margin-bottom: 14px; }
       .section-title {
-        color: #1D1D1F;
+        color: #141414;
         font-size: 13px;
         font-weight: 600;
         padding: 6px 2px;
-        border-bottom: 1px solid #E5E5EA;
+        border-bottom: 1.5px solid #141414;
         margin-bottom: 8px;
       }
       .q-list { display: flex; flex-direction: column; gap: 5px; }
@@ -203,25 +204,27 @@ function buildInterview30Html({ brandName, wechatId, qrDataUri }) {
         gap: 8px;
         font-size: 11.5px;
         padding: 6px 10px;
-        background: #F5F5F7;
-        border-radius: 10px;
+        background: #FFFFFF;
+        border: 1px solid #E2E2E2;
+        border-radius: 0;
       }
-      .checkbox { color: #0071E3; font-size: 13px; line-height: 1.3; }
-      .q-num { font-weight: 600; color: #86868B; min-width: 18px; font-variant-numeric: tabular-nums; }
-      .q-text { color: #1D1D1F; flex: 1; }
+      .checkbox { color: #141414; font-size: 13px; line-height: 1.3; }
+      .q-num { font-weight: 600; color: #6E6E6E; min-width: 18px; font-variant-numeric: tabular-nums; }
+      .q-text { color: #141414; flex: 1; }
       .unlock-card {
         margin-top: 12px;
-        border-radius: 18px;
+        border-radius: 0;
+        border: 1.5px solid #141414;
         overflow: hidden;
-        background: #F5F5F7;
+        background: #F4F4F4;
       }
       .unlock-head {
-        background: #1D1D1F;
+        background: #141414;
         color: #FFFFFF;
         padding: 18px 22px;
       }
       .unlock-head h2 { margin: 0 0 4px; font-size: 17px; font-weight: 600; }
-      .unlock-head p { margin: 0; font-size: 11.5px; color: #A1A1A6; }
+      .unlock-head p { margin: 0; font-size: 11.5px; color: #B5B5B5; }
       .unlock-body { padding: 18px 22px; }
       .mod-grid {
         display: grid;
@@ -231,31 +234,33 @@ function buildInterview30Html({ brandName, wechatId, qrDataUri }) {
       }
       .mod-item {
         background: #FFFFFF;
-        border-radius: 12px;
+        border: 1px solid #D9D9D9;
+        border-radius: 0;
         padding: 10px 12px;
         font-size: 11px;
-        color: #6E6E73;
+        color: #555555;
       }
-      .mod-item b { color: #1D1D1F; display: block; margin-bottom: 3px; font-size: 11.5px; }
+      .mod-item b { color: #141414; display: block; margin-bottom: 3px; font-size: 11.5px; }
       .cta-box {
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 16px;
         background: #FFFFFF;
-        border-radius: 14px;
+        border: 1px solid #141414;
+        border-radius: 0;
         padding: 14px 18px;
       }
-      .cta-left h3 { margin: 0 0 6px; font-size: 14px; color: #1D1D1F; }
-      .cta-left p { margin: 0 0 4px; font-size: 11.5px; color: #6E6E73; }
+      .cta-left h3 { margin: 0 0 6px; font-size: 14px; color: #141414; }
+      .cta-left p { margin: 0 0 4px; font-size: 11.5px; color: #555555; }
       .code-pill {
         display: inline-block;
-        background: #0071E3;
+        background: #141414;
         color: #FFFFFF;
         font-weight: 600;
         font-size: 11.5px;
-        padding: 5px 14px;
-        border-radius: 999px;
+        padding: 6px 14px;
+        border-radius: 2px;
         margin-top: 6px;
       }
       .qr-img {
@@ -297,10 +302,10 @@ function buildInterview30Html({ brandName, wechatId, qrDataUri }) {
 
         <div class="cta-box">
           <div class="cta-left">
-            <h3>免费领取第 31–100 题完整版 PDF</h3>
-            <p>添加微信号：<strong style="color:#1D1D1F;">${wechatId}</strong>（或微信扫描右侧二维码）</p>
-            <p>通过后发送暗号，人工免费发送完整 100 题资料包：</p>
-            <span class="code-pill">加微信回复【面试100题】免费领</span>
+            <h3>获取第 31–100 题完整版 + 逐字参考答案（收录于 ¥199 全套资料包）</h3>
+            <p>添加微信号：<strong style="color:#141414;">${wechatId}</strong>（或微信扫描右侧二维码）</p>
+            <p>备注暗号，一键打包全岗位指南 + Word 简历模板 + 100 题逐字稿 + 复盘表：</p>
+            <span class="code-pill">加微信回复【199资料包】获取完整版</span>
           </div>
           ${qrDataUri ? `<img class="qr-img" src="${qrDataUri}" alt="微信二维码" />` : ''}
         </div>
@@ -322,19 +327,20 @@ function buildResumeTemplateHtml({ wechatId, qrDataUri }) {
       ${COMMON_CSS}
       @page { size: A4 portrait; margin: 12mm 14mm 15mm 14mm; }
       .notice-bar {
-        background: #F5F5F7;
-        color: #1D1D1F;
+        background: #F4F4F4;
+        color: #141414;
+        border: 1px solid #D9D9D9;
         font-size: 10.5px;
         font-weight: 500;
         padding: 7px 14px;
-        border-radius: 999px;
+        border-radius: 0;
         margin-bottom: 10px;
         text-align: center;
       }
-      .notice-bar strong { color: #0071E3; }
+      .notice-bar strong { color: #141414; font-weight: 700; }
       .resume-sheet {
-        border: 1px solid #E5E5EA;
-        border-radius: 14px;
+        border: 1px solid #141414;
+        border-radius: 0;
         padding: 16px 20px;
         background: #FFFFFF;
       }
@@ -365,8 +371,8 @@ function buildResumeTemplateHtml({ wechatId, qrDataUri }) {
       }
       .r-sub { font-size: 10.5px; color: #6E6E73; margin-bottom: 4px; }
       .r-ul { margin: 0 0 6px; padding-left: 16px; }
-      .r-ul li { font-size: 10.5px; margin-bottom: 3px; color: #1D1D1F; }
-      .hl { color: #0071E3; font-weight: 600; }
+      .r-ul li { font-size: 10.5px; margin-bottom: 3px; color: #141414; }
+      .hl { color: #141414; font-weight: 700; }
 
       .page-h {
         background: #1D1D1F;
@@ -431,19 +437,19 @@ function buildResumeTemplateHtml({ wechatId, qrDataUri }) {
       }
       .ba-after {
         background: #FFFFFF;
-        border-radius: 10px;
+        border-radius: 0;
         padding: 8px 10px;
         font-size: 10.5px;
-        color: #1D1D1F;
-        border-left: 3px solid #0071E3;
+        color: #141414;
+        border-left: 3px solid #141414;
       }
-      .ba-label { font-weight: 600; display: block; margin-bottom: 3px; font-size: 10px; color: #86868B; }
-      .ba-after .ba-label { color: #0071E3; }
+      .ba-label { font-weight: 600; display: block; margin-bottom: 3px; font-size: 10px; color: #6E6E6E; }
+      .ba-after .ba-label { color: #141414; font-weight: 700; }
       .cta-footer {
         margin-top: 10px;
-        background: #1D1D1F;
+        background: #141414;
         color: #FFFFFF;
-        border-radius: 14px;
+        border-radius: 0;
         padding: 12px 16px;
         display: flex;
         align-items: center;
@@ -451,14 +457,14 @@ function buildResumeTemplateHtml({ wechatId, qrDataUri }) {
         gap: 12px;
       }
       .cta-footer h3 { margin: 0 0 4px; font-size: 13px; color: #FFFFFF; font-weight: 600; }
-      .cta-footer p { margin: 0; font-size: 11px; color: #A1A1A6; }
-      .cta-footer strong { color: #2997FF; }
+      .cta-footer p { margin: 0; font-size: 11px; color: #D9D9D9; }
+      .cta-footer strong { color: #FFFFFF; text-decoration: underline; }
       .qr-sm {
         width: 78px;
         height: 92px;
         object-fit: contain;
         background: #FFFFFF;
-        border-radius: 10px;
+        border-radius: 0;
         padding: 3px;
       }
     </style>
@@ -466,13 +472,13 @@ function buildResumeTemplateHtml({ wechatId, qrDataUri }) {
   <body>
     <!-- 第 1 页：标准单栏 1 页简历成品样板 -->
     <div class="notice-bar">
-      本文件为 PDF 版式参考版（不可直接修改）｜ 加微信 <strong>${wechatId}</strong> 回复 <strong>【简历模板】</strong> 免费领可编辑 Word（.docx）源文件
+      本文件为 PDF 版式参考版（公益免费预览）｜ 可编辑 Word 模板合集已收录于 ¥199 资料包（微信 <strong>${wechatId}</strong> 回复 <strong>【199资料包】</strong>）
     </div>
 
     <div class="resume-sheet">
       <div class="r-header">
         <h1>林思远（成品参考样板）</h1>
-        <div class="sub">求职意向：海外投放 / 海外达人媒介运营 / 电商运营 ｜ 手机：138-0000-0000 ｜ 邮箱：example@email.com ｜ 意向城市：深圳 / 广州 / 杭州</div>
+        <div class="sub">求职意向：产品经理 / 电商运营 / 海外达人媒介运营 ｜ 手机：138-0000-0000 ｜ 邮箱：example@email.com ｜ 意向城市：深圳 / 广州 / 杭州</div>
       </div>
 
       <div class="r-sec">
@@ -567,7 +573,7 @@ function buildResumeTemplateHtml({ wechatId, qrDataUri }) {
       <div class="pitfall-box avoid-break">
         <h3>投递前必查 5 大秒拒雷区</h3>
         <ul>
-          <li><strong>雷区 1：</strong>一份通投简历投 4 个完全不同的岗位（海外投放、电商、行政全写在同一份简历里）。</li>
+          <li><strong>雷区 1：</strong>一份通投简历投 4 个完全不同的岗位（产品、运营、商务、行政全写在同一份简历里）。</li>
           <li><strong>雷区 2：</strong>大段“自我评价”堆满“吃苦耐劳、抗压能力强、学习能力好”，没有任何数据与事实支撑。</li>
           <li><strong>雷区 3：</strong>经历全写“协助/参与/负责日常工作”，看不出你具体做了什么动作、带来多少增长。</li>
           <li><strong>雷区 4：</strong>证件照用生活自拍、美颜过度或风景照（运营/投放/商务岗可不放照片，放则务必用干净职业照）。</li>
@@ -584,15 +590,15 @@ function buildResumeTemplateHtml({ wechatId, qrDataUri }) {
       </div>
 
       <div class="case-card avoid-break">
-        <div class="case-title">岗位一：海外投放（User Acquisition / Media Buyer）</div>
+        <div class="case-title">岗位一：互联网产品 / 增长运营岗（Product & Growth Ops）</div>
         <div class="ba-grid">
           <div class="ba-before">
             <span class="ba-label">修改前 · 原简历痛点</span>
-            负责学院公众号排版和视频剪辑，平时爱刷 TikTok，英语六级，对海外广告投放很感兴趣，学习能力强。
+            负责学院公众号排版和视频剪辑，平时爱刷小红书和短视频，对互联网产品很感兴趣，学习能力强。
           </div>
           <div class="ba-after">
             <span class="ba-label">修改后 · STAR 量化版</span>
-            <strong>【素材拆解与测试】</strong>使用 Meta Ad Library 拆解 25+ 款出海工具 App 爆款素材，提炼 4 套前 3 秒痛点钩子模板；同步在个人短视频号做封面 A/B 测试，将点击率从 3.2% 提升至 6.8%，用 Excel 透视表周度复盘流量漏斗。
+            <strong>【内容拆解与A/B测试】</strong>拆解 25+ 款高留存校园与效率应用的核心交互流程，输出 1 份完整功能优化建议文档；同步在个人短视频号做封面与标题 A/B 测试，将点击率从 3.2% 提升至 6.8%，用 Excel 透视表周度复盘流量漏斗。
           </div>
         </div>
       </div>
@@ -627,8 +633,8 @@ function buildResumeTemplateHtml({ wechatId, qrDataUri }) {
 
       <div class="cta-footer avoid-break">
         <div>
-          <h3>免费领取可编辑 Word（.docx）源文件 + 岗位定制版</h3>
-          <p>本 PDF 仅供版式与写法参考。添加微信号 <strong>${wechatId}</strong>（或扫码），发送暗号 <strong>【简历模板】</strong> 免费获取可直接修改的 Word 源文件；如需 1v1 简历深度精修（¥99.9）也可直接备注咨询。</p>
+          <h3>获取可编辑 Word（.docx）简历合集 + 全套 ¥199 求职实战资料包</h3>
+          <p>本 PDF 仅供免费版式参考。添加微信号 <strong>${wechatId}</strong>（或扫码），发送暗号 <strong>【199资料包】</strong> 即可打包获取 Word 单栏简历源文件、100 题逐字答案与全行业百科手册。</p>
         </div>
         ${qrDataUri ? `<img class="qr-sm" src="${qrDataUri}" alt="微信二维码" />` : ''}
       </div>
@@ -658,17 +664,17 @@ const TRACKER_HEADERS = [
 const TRACKER_DEMO_ROWS = [
   [
     '2026-03-08',
-    'XX出海科技（工具App独角兽）',
-    '海外投放-深圳',
+    'XX品牌电商公司（消费品出海）',
+    '电商运营-杭州',
     'Boss直聘',
     '一面通过待二面',
-    '11k-14k×14薪',
+    '10k-13k×14薪',
     '重数据逻辑、追问细',
-    '1.CPI公式拆解 2.素材起量判断 3.IAA变现理解',
-    '加预算后成本暴涨的算法学习期解释偏笼统',
-    '补齐Meta/Google扩量节奏与分国家ROAS复盘案例',
+    '1.单品盈亏公式 2.转化率下滑排查 3.大促排期规划',
+    '被问如何平衡拉新折扣与毛利率底线时回答偏笼统',
+    '补齐货盘定价拆解与广告投产比平衡模型案例',
     '8.0/10',
-    '03-11前准备1页竞品素材拆解Demo带去二面',
+    '03-11前准备1页爆品详情页拆解Demo带去二面',
   ],
   [
     '2026-03-10',
@@ -712,23 +718,23 @@ function buildTrackerPdfHtml({ brandName, wechatId }) {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        background: #1D1D1F;
+        background: #141414;
         color: #FFFFFF;
         padding: 12px 18px;
-        border-radius: 14px;
+        border-radius: 0;
         margin-bottom: 10px;
       }
       .top-bar h1 { margin: 0 0 2px; font-size: 16px; font-weight: 600; }
-      .top-bar p { margin: 0; font-size: 10px; color: #A1A1A6; }
+      .top-bar p { margin: 0; font-size: 10px; color: #B5B5B5; }
       .top-right {
         font-size: 10px;
-        background: rgba(255,255,255,0.1);
+        border: 1px solid rgba(255,255,255,0.28);
         padding: 6px 12px;
-        border-radius: 10px;
+        border-radius: 0;
         text-align: right;
-        color: #F5F5F7;
+        color: #F4F4F4;
       }
-      .top-right strong { color: #2997FF; }
+      .top-right strong { color: #FFFFFF; }
       table.tracker {
         width: 100%;
         border-collapse: collapse;
@@ -736,16 +742,16 @@ function buildTrackerPdfHtml({ brandName, wechatId }) {
         font-size: 8.5px;
       }
       table.tracker th {
-        background: #F5F5F7;
-        color: #1D1D1F;
-        border: 1px solid #D2D2D7;
+        background: #F4F4F4;
+        color: #141414;
+        border: 1px solid #141414;
         padding: 6px 4px;
         text-align: center;
         font-weight: 600;
         word-break: break-word;
       }
       table.tracker td {
-        border: 1px solid #E5E5EA;
+        border: 1px solid #D9D9D9;
         padding: 5px 4px;
         vertical-align: top;
         word-break: break-word;
@@ -776,7 +782,7 @@ function buildTrackerPdfHtml({ brandName, wechatId }) {
       </div>
       <div class="top-right">
         <div>${brandName}</div>
-        <div>1v1 简历精修 / 陪跑微信：<strong>${wechatId}</strong></div>
+        <div>¥199 全套资料包微信：<strong>${wechatId}</strong></div>
       </div>
     </div>
 
@@ -806,8 +812,8 @@ function buildTrackerPdfHtml({ brandName, wechatId }) {
     </table>
 
     <div class="tip-footer">
-      <span>说明：前 2 行为「海外投放-深圳」与「海外达人媒介-广州」填写示范，下方预留 12 行空白供打印手写复盘。</span>
-      <span>同款电子可编辑版（CSV / Excel）可在网站 /resources 页面免费直下。</span>
+      <span>说明：前 2 行为「电商运营-杭州」与「海外达人媒介-广州」填写示范，下方预留 12 行空白供打印手写复盘。</span>
+      <span>同款电子可编辑版（CSV / Excel）可在网站 /skills 或 /pack 页面免费直下。</span>
     </div>
   </body>
   </html>`;
